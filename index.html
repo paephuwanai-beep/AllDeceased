@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All KSH Deceased - ระบบทะเบียนผู้เสียชีวิต โรงพยาบาลคอนสาร</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&family=Sarabun:wght@300;400;500;600;700&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%230f766e%22/><text x=%2250%22 y=%2268%22 font-family=%22Arial%22 font-weight=%22900%22 font-size=%2254%22 fill=%22white%22 text-anchor=%22middle%22>D</text></svg>">
+
+  <style>
+    :root {
+      --bg-room: #1b1815;
+      --glass-shell: rgba(34, 31, 29, 0.72);
+      --glass-sidebar: rgba(24, 22, 20, 0.55);
+      --glass-card: rgba(255, 255, 255, 0.06);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --accent-teal: #14b8a6;
+      --accent-teal-dark: #0f766e;
+      --accent-amber: #f59e0b;
+      --text-light: #f8fafc;
+      --text-muted-glass: rgba(248, 250, 252, 0.65);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Sarabun', sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text-light);
+      background:
+        radial-gradient(circle at 75% 25%, rgba(168, 130, 92, 0.32) 0%, transparent 48%),
+        radial-gradient(circle at 20% 80%, rgba(20, 184, 166, 0.18) 0%, transparent 45%),
+        linear-gradient(135deg, #27221e 0%, #151413 55%, #0d0f12 100%);
+      background-attachment: fixed;
+      padding: 20px;
+      padding-bottom: 105px;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, h6, .font-kanit { font-family: 'Kanit', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* =========================================================
+       SPATIAL GLASS SHELL (อ้างอิงภาพที่ 1)
+       ========================================================= */
+    .spatial-wrapper {
+      max-width: 1520px;
+      margin: 0 auto;
+      display: flex;
+      align-items: stretch;
+      gap: 18px;
+      position: relative;
+    }
+
+    /* Left Floating Vertical Pill Rail (ภาพที่ 1 ด้านซ้ายสุด) */
+    .floating-rail {
+      width: 66px;
+      flex-shrink: 0;
+      align-self: center;
+      background: rgba(38, 35, 32, 0.78);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--glass-border);
+      border-radius: 999px;
+      padding: 14px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+      z-index: 20;
+    }
+
+    .rail-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+
+    .rail-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.12);
+      transform: scale(1.06);
+    }
+
+    .rail-btn.active {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+    }
+
+    .rail-divider {
+      width: 26px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    /* Main Frosted Glass Window (ภาพที่ 1 กรอบหลัก) */
+    .glass-window {
+      flex-grow: 1;
+      min-width: 0;
+      background: var(--glass-shell);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border: 1px solid var(--glass-border);
+      border-radius: 32px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      display: flex;
+      overflow: hidden;
+      min-height: calc(100vh - 130px);
+    }
+
+    /* Inner Left Glass Sidebar (Library / Menu style ภาพที่ 1) */
+    .glass-sidebar {
+      width: 270px;
+      flex-shrink: 0;
+      background: var(--glass-sidebar);
+      border-right: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 26px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .brand-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      padding: 0 6px;
+    }
+
+    .brand-title-group h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 1.25rem;
+      margin: 0;
+      letter-spacing: -0.4px;
+      color: #fff;
+    }
+
+    .brand-title-group h4 span {
+      color: var(--accent-teal);
+    }
+
+    .brand-title-group small {
+      color: var(--text-muted-glass);
+      font-size: 0.78rem;
+      display: block;
+    }
+
+    .sidebar-more-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .sidebar-more-btn:hover { background: rgba(255, 255, 255, 0.22); }
+
+    .sidebar-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .s-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 16px;
+      border-radius: 14px;
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.74);
+      font-family: 'Kanit', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 400;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .s-nav-item i { font-size: 1.08rem; width: 20px; text-align: center; }
+
+    .s-nav-item:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+
+    .s-nav-item.active {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-weight: 500;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    }
+
+    .sidebar-section-label {
+      font-family: 'Kanit', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.85);
+      padding: 18px 12px 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .dept-quick-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-radius: 12px;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .dept-quick-item:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+
+    .dept-thumb {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-right: 10px;
+      color: #fff;
+    }
+
+    /* Main Right Content Area */
+    .glass-main {
+      flex-grow: 1;
+      min-width: 0;
+      padding: 26px 30px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .main-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .page-heading h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin: 0;
+      color: #fff;
+    }
+
+    .page-heading p {
+      margin: 2px 0 0 0;
+      font-size: 0.85rem;
+      color: var(--text-muted-glass);
+    }
+
+    /* Glass Pill Search Bar (ภาพที่ 1 ด้านบนขวา) */
+    .glass-search-bar {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 9px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+
+    .glass-search-bar input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      width: 100%;
+      font-size: 0.92rem;
+    }
+
+    .glass-search-bar input::placeholder { color: rgba(255, 255, 255, 0.5); }
+
+    /* =========================================================
+       HOME DASHBOARD (อ้างอิงภาพที่ 3 โทน Dark Teal Telemetry)
+       ========================================================= */
+    .dash-dark-card {
+      background: linear-gradient(165deg, #121819 0%, #0b0e10 100%);
+      border: 1px solid rgba(20, 184, 166, 0.22);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dash-dark-card::after {
+      content: '';
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(20, 184, 166, 0.16) 0%, transparent 70%);
+      top: -60px;
+      right: -60px;
+      pointer-events: none;
+    }
+
+    .dash-mini-tile {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 14px 16px;
+      transition: 0.25s;
+    }
+
+    .dash-mini-tile:hover {
+      border-color: rgba(20, 184, 166, 0.45);
+      transform: translateY(-2px);
+    }
+
+    /* Circular Start / Quick Register Ring (แรงบันดาลใจจากปุ่ม Start กลางภาพที่ 3) */
+    .vortex-ring-btn {
+      width: 156px;
+      height: 156px;
+      border-radius: 50%;
+      margin: 0 auto;
+      background: radial-gradient(circle, #182324 45%, #0c1113 100%);
+      border: 2px solid rgba(20, 184, 166, 0.45);
+      box-shadow:
+        0 0 0 10px rgba(20, 184, 166, 0.06),
+        0 0 35px rgba(20, 184, 166, 0.28),
+        inset 0 0 20px rgba(20, 184, 166, 0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      text-decoration: none;
+    }
+
+    .vortex-ring-btn:hover {
+      transform: scale(1.05);
+      border-color: #2dd4bf;
+      box-shadow:
+        0 0 0 14px rgba(20, 184, 166, 0.1),
+        0 0 48px rgba(20, 184, 166, 0.45);
+      color: #fff;
+    }
+
+    /* Workflow Steps Card in Home */
+    .step-row-dark {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      margin-bottom: 10px;
+    }
+
+    .step-num-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(20, 184, 166, 0.2);
+      border: 1px solid rgba(20, 184, 166, 0.5);
+      color: #5eead4;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .btn-mint-action {
+      background: #76d7c4;
+      color: #0b1917;
+      font-family: 'Kanit', sans-serif;
+      font-weight: 600;
+      border: none;
+      border-radius: 14px;
+      padding: 11px 20px;
+      transition: 0.25s;
+    }
+
+    .btn-mint-action:hover {
+      background: #5eead4;
+      color: #061311;
+      transform: translateY(-2px);
+    }
+
+    /* =========================================================
+       CLINICAL FORM STYLING (คงรูปแบบเดิมตามภาพที่ 2 100%)
+       ========================================================= */
+    .clinical-card {
+      background: #ffffff;
+      border: none;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+      border-radius: 16px;
+      overflow: hidden;
+      color: #1e293b;
+    }
+
+    .form-grid-container {
+      border: 1px solid #10b981;
+      border-radius: 4px;
+      background: #ffffff;
+      margin-bottom: 24px;
+    }
+    .c-row {
+      display: flex;
+      flex-wrap: wrap;
+      border-bottom: 1px solid #10b981;
+    }
+    .c-row:last-child { border-bottom: none; }
+    .c-col {
+      border-right: 1px solid #10b981;
+      padding: 12px 16px;
+      flex: 1 1 200px;
+    }
+    .c-col:last-child { border-right: none; }
+    .c-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #0369a1;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .c-input {
+      width: 100%;
+      border: none;
+      border-bottom: 2px dotted #94a3b8;
+      background: transparent;
+      outline: none;
+      padding: 4px 0;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #0f172a;
+      transition: border-color 0.2s;
+    }
+    .c-input:focus { border-bottom: 2px solid #0284c7; }
+    select.c-input {
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 4px center;
+      background-size: 16px;
+      padding-right: 24px;
+    }
+    .c-radio-group {
+      display: flex;
+      gap: 16px;
+      padding-top: 4px;
+      border-bottom: 2px dotted #94a3b8;
+      padding-bottom: 4px;
+    }
+    .c-radio-group label { cursor: pointer; font-weight: 500; color: #334155; }
+    .c-radio-group input[type="radio"] { margin-right: 4px; accent-color: #0f766e; }
+    .c-unit { font-size: 0.85rem; color: #64748b; margin-left: 8px; white-space: nowrap; }
+
+    .btn-primary-theme {
+      background-color: #0f766e;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+    .btn-primary-theme:hover { background-color: #115e59; color: white; }
+
+    /* =========================================================
+       BOTTOM FLOATING BAR (ภาพที่ 1 แถบลอยด้านล่าง)
+       ========================================================= */
+    .bottom-dock {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(740px, calc(100% - 24px));
+      background: rgba(42, 39, 36, 0.86);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      z-index: 1030;
+    }
+
+    .dock-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dock-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.72);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: 'Kanit', sans-serif;
+      font-size: 0.84rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+
+    .dock-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
+    .dock-btn.active {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .dock-status-pill {
+      flex-grow: 1;
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .dock-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dock-icon-link {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .dock-icon-link:hover { background: var(--accent-teal); color: #fff; }
+
+    /* PDPA Popup Styling */
+    .pdpa-swal-popup {
+      background: linear-gradient(160deg, #171c22 0%, #0f1318 100%) !important;
+      border: 1px solid rgba(245, 158, 11, 0.45) !important;
+      border-radius: 26px !important;
+      color: #f8fafc !important;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75) !important;
+    }
+
+    .pdpa-warning-box {
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      border-radius: 16px;
+      padding: 16px 18px;
+      text-align: left;
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: #fef3c7;
+    }
+
+    /* Responsive Mobile */
+    @media (max-width: 992px) {
+      body { padding: 10px; padding-bottom: 92px; }
+      .floating-rail { display: none; }
+      .glass-sidebar { display: none; }
+      .glass-window { border-radius: 24px; min-height: auto; }
+      .glass-main { padding: 18px 16px; }
+      .dock-status-pill { display: none; }
+      .bottom-dock { justify-content: space-around; padding: 8px 10px; }
+      .dock-btn span { display: inline; font-size: 0.78rem; }
+      .dock-btn { padding: 7px 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="spatial-wrapper">
+    <!-- Left Floating Pill Rail (ภาพที่ 1) -->
+    <aside class="floating-rail" aria-label="Quick Navigation Rail">
+      <button class="rail-btn active" id="rail-home" onclick="switchView('home')" title="หน้าหลัก & Dashboard">
+        <i class="bi bi-grid-1x2-fill"></i>
+      </button>
+      <button class="rail-btn" id="rail-add" onclick="switchView('add')" title="ลงทะเบียนผู้เสียชีวิต">
+        <i class="bi bi-pencil-square"></i>
+      </button>
+      <button class="rail-btn" id="rail-list" onclick="switchView('list')" title="ทะเบียนและการจัดการ">
+        <i class="bi bi-card-list"></i>
+      </button>
+      <div class="rail-divider"></div>
+      <button class="rail-btn" onclick="openExportModal()" title="ส่งออก CSV">
+        <i class="bi bi-filetype-csv"></i>
+      </button>
+      <a id="railOpenSheet" href="https://docs.google.com/spreadsheets/d/1uO8q1nghE6rYqhc_HIUd2jfpLD019VTbib85ujOV24Y/edit#gid=0" target="_blank" class="rail-btn" title="เปิดฐานข้อมูล Google Sheet">
+        <i class="bi bi-file-earmark-spreadsheet"></i>
+      </a>
+      <button class="rail-btn" onclick="showPdpaPopup()" title="ข้อควรระวัง PDPA มาตรา 26">
+        <i class="bi bi-shield-exclamation text-warning"></i>
+      </button>
+    </aside>
+
+    <!-- Main Frosted Glass Window -->
+    <div class="glass-window">
+      <!-- Inner Sidebar -->
+      <nav class="glass-sidebar">
+        <div>
+          <div class="brand-header">
+            <div class="brand-title-group">
+              <h4>All KSH <span>Deceased</span></h4>
+              <small>โรงพยาบาลคอนสาร</small>
+            </div>
+            <button class="sidebar-more-btn" onclick="showPdpaPopup()" title="ประกาศ PDPA">
+              <i class="bi bi-three-dots"></i>
+            </button>
+          </div>
+
+          <div class="sidebar-nav-list">
+            <button class="s-nav-item active" id="side-home" onclick="switchView('home')">
+              <i class="bi bi-house-door-fill"></i>
+              <span>หน้าหลัก (HOME)</span>
+            </button>
+            <button class="s-nav-item" id="side-add" onclick="switchView('add')">
+              <i class="bi bi-plus-circle-fill"></i>
+              <span>ลงทะเบียนผู้เสียชีวิต</span>
+            </button>
+            <button class="s-nav-item" id="side-list" onclick="switchView('list')">
+              <i class="bi bi-table"></i>
+              <span>ทะเบียนและการจัดการ</span>
+            </button>
+            <button class="s-nav-item" onclick="openExportModal()">
+              <i class="bi bi-download"></i>
+              <span>ส่งออกรายงาน CSV</span>
+            </button>
+            <a id="btnOpenSheet" href="https://docs.google.com/spreadsheets/d/1uO8q1nghE6rYqhc_HIUd2jfpLD019VTbib85ujOV24Y/edit#gid=0" target="_blank" class="s-nav-item text-decoration-none">
+              <i class="bi bi-file-earmark-spreadsheet-fill text-success"></i>
+              <span>ฐานข้อมูล Google Sheet</span>
+            </a>
+          </div>
+
+          <div class="sidebar-section-label">
+            <span>แยกตามแผนก</span>
+            <i class="bi bi-chevron-down small"></i>
+          </div>
+          <div id="sidebarDeptSummary">
+            <div class="dept-quick-item" onclick="filterByDept('IPD ชาย')">
+              <div><span class="dept-thumb" style="background:#0ea5e9;">M</span>IPD ชาย</div>
+              <span class="font-mono small" id="side-cnt-ipdm">0</span>
+            </div>
+            <div class="dept-quick-item" onclick="filterByDept('IPD หญิง')">
+              <div><span class="dept-thumb" style="background:#ec4899;">F</span>IPD หญิง</div>
+              <span class="font-mono small" id="side-cnt-ipdf">0</span>
+            </div>
+            <div class="dept-quick-item" onclick="filterByDept('ER')">
+              <div><span class="dept-thumb" style="background:#f59e0b;">ER</span>ห้องฉุกเฉิน ER</div>
+              <span class="font-mono small" id="side-cnt-er">0</span>
+            </div>
+            <div class="dept-quick-item" onclick="filterByDept('LR')">
+              <div><span class="dept-thumb" style="background:#10b981;">LR</span>ห้องคลอด LR</div>
+              <span class="font-mono small" id="side-cnt-lr">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-4" style="background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.28);">
+          <div class="d-flex align-items-center gap-2 text-warning fw-bold small font-kanit mb-1">
+            <i class="bi bi-shield-lock-fill"></i> PDPA มาตรา 26
+          </div>
+          <div style="font-size: 0.76rem; color: rgba(255,255,255,0.78); line-height: 1.45;">
+            ห้ามนำชื่อ-สกุล อายุ ที่อยู่ และผลวินิจฉัยโรคไปเผยแพร่โดยไม่ได้รับอนุญาต
+          </div>
+        </div>
+      </nav>
+
+      <!-- Main View Area -->
+      <main class="glass-main">
+        <!-- Header Bar -->
+        <div class="main-top-bar">
+          <div class="page-heading">
+            <h2 id="mainPageTitle">หน้าหลัก & Dashboard</h2>
+            <p id="mainPageSubtitle">ระบบทะเบียนผู้เสียชีวิต โรงพยาบาลคอนสาร • เชื่อมต่อ Google Sheets แบบเรียลไทม์</p>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <span class="badge rounded-pill px-3 py-2" style="background: rgba(20, 184, 166, 0.18); border: 1px solid rgba(20, 184, 166, 0.4); color: #5eead4;">
+              <i class="bi bi-circle-fill me-1" style="font-size: 0.55rem;"></i> <span id="syncStatusText">พร้อมใช้งาน</span>
+            </span>
+            <button class="btn btn-sm rounded-pill px-3 text-white" style="background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.18);" onclick="loadAllRecords()">
+              <i class="bi bi-arrow-clockwise"></i> รีเฟรช
+            </button>
+          </div>
+        </div>
+
+        <!-- Global Search Bar (ภาพที่ 1) -->
+        <div class="glass-search-bar">
+          <i class="bi bi-search text-white-50"></i>
+          <input type="text" id="globalSearchInput" placeholder="ค้นหาเลขที่ Dead, ชื่อ-สกุล, HN, AN หรือการวินิจฉัย..." onkeyup="handleGlobalSearch(this.value)">
+          <button class="btn btn-sm text-white-50 p-0" id="clearGlobalSearch" style="display:none;" onclick="clearGlobalSearchInput()">
+            <i class="bi bi-x-circle-fill"></i>
+          </button>
+        </div>
+
+        <!-- =====================================================
+             VIEW 1: HOME & DASHBOARD (สไตล์ภาพที่ 3 + ขั้นตอนขอเลข Dead)
+             ===================================================== -->
+        <section id="view-home">
+          <div class="row g-3 mb-3">
+            <!-- Left Telemetry Card (ภาพที่ 3 ซ้าย) -->
+            <div class="col-lg-4">
+              <div class="dash-dark-card d-flex flex-column justify-content-between">
+                <div>
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="text-white-50 small font-kanit">สถิติทะเบียนผู้เสียชีวิต</span>
+                    <span class="badge rounded-pill" style="background: rgba(20,184,166,0.18); color: #5eead4;">KSH Registry</span>
+                  </div>
+
+                  <div class="dash-mini-tile mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <span class="text-white-50 small">เลขที่ Dead ล่าสุด</span>
+                      <span class="font-mono fw-bold fs-5 text-info" id="dashLatestId">-</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <span class="text-white-50 small">ผู้เสียชีวิตเดือนนี้</span>
+                      <span class="font-mono fw-bold text-white" id="dashMonthCount">0 ราย</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span class="text-white-50 small">ยอดสะสมทั้งหมด</span>
+                      <span class="font-mono fw-bold text-warning" id="dashTotalCount">0 ราย</span>
+                    </div>
+                  </div>
+
+                  <div class="dash-mini-tile">
+                    <div class="small text-white-50 mb-2 font-kanit">สัดส่วนสถานที่เสียชีวิต</div>
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                      <span class="small"><i class="bi bi-hospital text-info me-1"></i> ในโรงพยาบาล</span>
+                      <span class="font-mono fw-bold" id="dashInHospCount">0</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span class="small"><i class="bi bi-geo-alt text-warning me-1"></i> นอกโรงพยาบาล</span>
+                      <span class="font-mono fw-bold" id="dashOutHospCount">0</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-3 pt-2 border-top border-secondary border-opacity-25 d-flex justify-content-between align-items-center">
+                  <small class="text-white-50">อัปเดตล่าสุด</small>
+                  <small class="font-mono text-info" id="dashLastUpdated">--:--</small>
+                </div>
+              </div>
+            </div>
+
+            <!-- Center Control & Quick Register Vortex (ภาพที่ 3 กลาง) -->
+            <div class="col-lg-4">
+              <div class="dash-dark-card d-flex flex-column justify-content-between text-center">
+                <div>
+                  <div class="font-kanit fw-semibold text-white mb-1">ออกเลขที่ Dead อัตโนมัติ</div>
+                  <div class="small text-white-50 mb-3">รูปแบบ ลำดับ-ปี พ.ศ. (เช่น 001-69)</div>
+
+                  <div class="my-3">
+                    <button type="button" class="vortex-ring-btn" onclick="switchView('add')">
+                      <i class="bi bi-plus-lg fs-3 text-info mb-1"></i>
+                      <span class="font-kanit fw-semibold fs-6">ลงทะเบียน</span>
+                      <small style="font-size:0.72rem; color:#5eead4;">ขอเลขที่ Dead</small>
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="row g-2 text-start mb-3">
+                    <div class="col-6">
+                      <div class="dash-mini-tile">
+                        <div class="text-warning small mb-1"><i class="bi bi-heart-pulse-fill"></i> ได้รับ CPR</div>
+                        <div class="font-mono fw-bold fs-5 text-white" id="dashCprCount">0 ราย</div>
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="dash-mini-tile">
+                        <div class="text-info small mb-1"><i class="bi bi-clipboard2-check-fill"></i> ชันสูตร</div>
+                        <div class="font-mono fw-bold fs-5 text-white" id="dashAutopsyCount">0 ราย</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="dash-mini-tile text-start">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                      <span class="small text-white-50">แนวโน้มรายเดือน</span>
+                      <span class="badge bg-dark border border-secondary text-info font-mono">Chart</span>
+                    </div>
+                    <div style="height: 85px;">
+                      <canvas id="monthlyTrendChart"></canvas>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Steps Card: ขั้นตอนการขอเลขที่ Dead (ภาพที่ 3 ขวา) -->
+            <div class="col-lg-4">
+              <div class="dash-dark-card d-flex flex-column justify-content-between">
+                <div>
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="font-kanit fw-semibold text-white">ขั้นตอนการขอเลขที่ Dead</span>
+                    <i class="bi bi-signpost-split text-info"></i>
+                  </div>
+
+                  <div class="step-row-dark">
+                    <div class="step-num-badge">1</div>
+                    <div>
+                      <div class="font-kanit fw-medium text-white small">ไปที่เมนู "ลงทะเบียนผู้เสียชีวิต"</div>
+                      <div class="text-white-50" style="font-size:0.8rem;">เลือกแท็บลงทะเบียนผู้เสียชีวิต หรือกดปุ่มวงกลมตรงกลางหน้าจอ</div>
+                    </div>
+                  </div>
+
+                  <div class="step-row-dark">
+                    <div class="step-num-badge">2</div>
+                    <div>
+                      <div class="font-kanit fw-medium text-white small">กรอกข้อมูลให้ครบถ้วนและกดบันทึก</div>
+                      <div class="text-white-50" style="font-size:0.8rem;">ระบุวันที่ เวลาตาย HN AN ชื่อ-สกุล การวินิจฉัย และข้อมูลการนำส่ง</div>
+                    </div>
+                  </div>
+
+                  <div class="step-row-dark">
+                    <div class="step-num-badge">3</div>
+                    <div>
+                      <div class="font-kanit fw-medium text-white small">ระบบออกเลขที่ Dead อัตโนมัติ (ลำดับ-ปี)</div>
+                      <div class="text-white-50" style="font-size:0.8rem;">เมื่อบันทึกสำเร็จ ระบบจะรันเลขที่ Dead ให้ทันทีและเด้งไปหน้า <strong>ทะเบียนและการจัดการ</strong></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-3">
+                  <button class="btn-mint-action w-100 mb-2" onclick="switchView('add')">
+                    <i class="bi bi-pencil-square me-1"></i> เริ่มลงทะเบียนขอเลขที่ Dead
+                  </button>
+                  <button class="btn btn-sm w-100 text-white-50" onclick="switchView('list')">
+                    ดูรายการทะเบียนทั้งหมด <i class="bi bi-arrow-right"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Records Preview Table -->
+          <div class="dash-dark-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h6 class="mb-0 font-kanit text-white"><i class="bi bi-clock-history text-info me-2"></i>รายการลงทะเบียนล่าสุด 5 รายการ</h6>
+              <button class="btn btn-sm rounded-pill px-3 text-info" style="background: rgba(20,184,166,0.12);" onclick="switchView('list')">
+                จัดการทั้งหมด
+              </button>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-dark table-hover align-middle mb-0" style="--bs-table-bg: transparent;">
+                <thead>
+                  <tr class="text-white-50 small">
+                    <th>เลขที่ Dead</th>
+                    <th>วันที่เสียชีวิต</th>
+                    <th>ชื่อ - สกุล</th>
+                    <th>แผนก</th>
+                    <th>ประเภท</th>
+                  </tr>
+                </thead>
+                <tbody id="homeRecentTableBody">
+                  <tr><td colspan="5" class="text-center py-4 text-white-50">กำลังโหลดข้อมูลจาก Google Sheets...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             VIEW 2: ฟอร์มลงทะเบียนผู้เสียชีวิต (แบบฟอร์มเดิมตามภาพที่ 2 100%)
+             ===================================================== -->
+        <section id="view-add" style="display:none;">
+          <div class="clinical-card">
+            <div class="card-body p-4">
+              <form id="addForm" onsubmit="handleFormSubmit(event, 'add')">
+                <h6 class="fw-bold text-secondary mb-3"><i class="bi bi-1-circle-fill"></i> ข้อมูลทั่วไป</h6>
+                <div class="form-grid-container">
+                  <div class="c-row">
+                    <div class="c-col" style="flex: 1.5;">
+                      <label class="c-label">วันที่เสียชีวิต <span class="text-danger">*</span></label>
+                      <input type="date" class="c-input" name="date" required>
+                    </div>
+                    <div class="c-col" style="flex: 1.5;">
+                      <label class="c-label">เวลาตาย <span class="text-danger">*</span></label>
+                      <input type="time" class="c-input" name="deathTime" required>
+                    </div>
+                    <div class="c-col" style="flex: 1.5;">
+                      <label class="c-label">HN <span class="text-danger">*</span></label>
+                      <input type="text" class="c-input" name="hn" required>
+                    </div>
+                    <div class="c-col" style="flex: 1.5;">
+                      <label class="c-label">AN <span class="text-danger">*</span></label>
+                      <input type="text" class="c-input" name="an" required>
+                    </div>
+                  </div>
+
+                  <div class="c-row">
+                    <div class="c-col" style="flex: 3;">
+                      <label class="c-label">ชื่อ - สกุล <span class="text-danger">*</span></label>
+                      <input type="text" class="c-input" name="fullName" required>
+                    </div>
+                    <div class="c-col" style="flex: 1;">
+                      <label class="c-label">อายุ <span class="text-danger">*</span></label>
+                      <div class="d-flex align-items-end">
+                        <input type="number" class="c-input" name="age" required>
+                        <span class="c-unit">ปี</span>
+                      </div>
+                    </div>
+                    <div class="c-col" style="flex: 2;">
+                      <label class="c-label">แพทย์เวร <span class="text-danger">*</span></label>
+                      <input type="text" class="c-input" name="doctor" list="docListAdd" required>
+                      <datalist id="docListAdd"><option value="พ.วิชยุตม์"><option value="พ.จิรภาพร"></datalist>
+                    </div>
+                  </div>
+
+                  <div class="c-row">
+                    <div class="c-col">
+                      <label class="c-label">ที่อยู่ <span class="text-danger">*</span></label>
+                      <input type="text" class="c-input" name="address" required>
+                    </div>
+                  </div>
+                </div>
+
+                <h6 class="fw-bold text-secondary mb-3 mt-4"><i class="bi bi-2-circle-fill"></i> รายละเอียดการเสียชีวิต</h6>
+                <div class="form-grid-container">
+                  <div class="c-row">
+                    <div class="c-col" style="flex: 3;">
+                      <label class="c-label">การวินิจฉัย <span class="text-danger">*</span></label>
+                      <input type="text" class="c-input" name="diagnosis" required>
+                    </div>
+                    <div class="c-col" style="flex: 1;">
+                      <label class="c-label">แผนก <span class="text-danger">*</span></label>
+                      <select class="c-input" name="department" required>
+                        <option value="" disabled selected>เลือก...</option>
+                        <option value="IPD หญิง">IPD หญิง</option>
+                        <option value="IPD ชาย">IPD ชาย</option>
+                        <option value="ER">ER</option>
+                        <option value="LR">LR</option>
+                        <option value="OPD">OPD</option>
+                        <option value="อื่นๆ">อื่นๆ</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="c-row">
+                    <div class="c-col">
+                      <label class="c-label">สถานที่ตาย</label>
+                      <div class="c-radio-group">
+                        <label><input type="radio" name="placeDeath" value="ใน รพ." checked> ใน รพ.</label>
+                        <label><input type="radio" name="placeDeath" value="นอก รพ."> นอก รพ.</label>
+                      </div>
+                    </div>
+                    <div class="c-col">
+                      <label class="c-label">การชันสูตร</label>
+                      <div class="c-radio-group">
+                        <label><input type="radio" name="autopsy" value="มีการชันสูตร"> มีการชันสูตร</label>
+                        <label><input type="radio" name="autopsy" value="ไม่ได้ชันสูตร" checked> ไม่ได้ชันสูตร</label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <h6 class="fw-bold text-secondary mb-3 mt-4"><i class="bi bi-3-circle-fill"></i> การดำเนินการ</h6>
+                <div class="form-grid-container">
+                  <div class="c-row">
+                    <div class="c-col" style="flex: 1;">
+                      <label class="c-label">CPR</label>
+                      <div class="c-radio-group">
+                        <label><input type="radio" name="cpr" value="ได้รับการ CPR"> ได้รับการ CPR</label>
+                        <label><input type="radio" name="cpr" value="ไม่ได้ CPR" checked> ไม่ได้ CPR</label>
+                      </div>
+                    </div>
+                    <div class="c-col" style="flex: 1.5;">
+                      <label class="c-label">ประเภทผู้ป่วย <span class="text-danger">*</span></label>
+                      <select class="c-input" name="patientType" required>
+                        <option value="" disabled selected>เลือก...</option>
+                        <option value="NR">NR</option>
+                        <option value="ได้รับการ resuscitation แล้วไม่เป็นผล">ได้รับการ resuscitation แล้วไม่เป็นผล</option>
+                        <option value="อื่นๆ">อื่นๆ</option>
+                        <option value="ไม่ระบุ">ไม่ระบุ</option>
+                      </select>
+                    </div>
+                    <div class="c-col" style="flex: 1.5;">
+                      <label class="c-label">จำหน่ายและนำส่งโดย <span class="text-danger">*</span></label>
+                      <select class="c-input" name="transport" required>
+                        <option value="" disabled selected>เลือก...</option>
+                        <option value="รถญาติมารับศพ">รถญาติมารับศพ</option>
+                        <option value="รถโรงพยาบาลนำส่ง">รถโรงพยาบาลนำส่ง</option>
+                        <option value="รถร้านสังฆภัณฑ์">รถร้านสังฆภัณฑ์</option>
+                        <option value="รถมูลนิธิกู้ภัย">รถมูลนิธิกู้ภัย</option>
+                        <option value="อื่นๆ">อื่นๆ</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="c-row">
+                    <div class="c-col">
+                      <label class="c-label">ผู้จำหน่าย <span class="text-danger">*</span></label>
+                      <input type="text" class="c-input" name="discharger" required>
+                    </div>
+                    <div class="c-col">
+                      <label class="c-label">ผู้รับศพ <span class="text-danger">*</span></label>
+                      <input type="text" class="c-input" name="receiver" required>
+                    </div>
+                    <div class="c-col">
+                      <label class="c-label">เกี่ยวข้องเป็น <span class="text-danger">*</span></label>
+                      <input type="text" class="c-input" name="relationship" required>
+                    </div>
+                  </div>
+
+                  <div class="c-row">
+                    <div class="c-col">
+                      <label class="c-label">หมายเหตุ (ถ้ามี)</label>
+                      <input type="text" class="c-input" name="note">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="d-grid mt-4">
+                  <button type="submit" class="btn btn-primary-theme fs-5">
+                    <i class="bi bi-save2-fill me-1"></i> บันทึกข้อมูลลงฐานข้อมูล (ออกเลขที่ Dead อัตโนมัติ)
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             VIEW 3: ทะเบียนและการจัดการ
+             ===================================================== -->
+        <section id="view-list" style="display:none;">
+          <div class="clinical-card">
+            <div class="card-header bg-white py-3 d-flex flex-wrap justify-content-between align-items-center border-bottom gap-2">
+              <h5 class="mb-0 fw-bold text-secondary"><i class="bi bi-list-columns-reverse"></i> รายการทะเบียนผู้เสียชีวิต</h5>
+              <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-sm btn-outline-success fw-bold px-3" onclick="openExportModal()">
+                  <i class="bi bi-filetype-csv"></i> Export CSV
+                </button>
+                <input type="text" class="form-control form-control-sm border-secondary" id="searchInput" onkeyup="filterTable()" placeholder="ค้นหาเลขที่ Dead, ชื่อ, HN..." style="width: 240px;">
+              </div>
+            </div>
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-hover align-middle text-nowrap mb-0">
+                  <thead class="table-light text-secondary">
+                    <tr>
+                      <th class="ps-4">เลขที่ Dead</th>
+                      <th>วันที่เสียชีวิต</th>
+                      <th>ชื่อ-สกุล</th>
+                      <th>แผนก</th>
+                      <th>ประเภท</th>
+                      <th class="text-center">จัดการ</th>
+                    </tr>
+                  </thead>
+                  <tbody id="registryTableBody">
+                    <tr><td colspan="6" class="text-center py-5 text-muted"><div class="spinner-border spinner-border-sm text-secondary me-2"></div> กำลังโหลดข้อมูล...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Bottom Floating Pill Dock (ภาพที่ 1 ด้านล่าง) -->
+  <div class="bottom-dock">
+    <div class="dock-nav-group">
+      <button class="dock-btn active" id="dock-home" onclick="switchView('home')">
+        <i class="bi bi-house-door-fill"></i> <span>HOME</span>
+      </button>
+      <button class="dock-btn" id="dock-add" onclick="switchView('add')">
+        <i class="bi bi-plus-circle-fill"></i> <span>ลงทะเบียน</span>
+      </button>
+      <button class="dock-btn" id="dock-list" onclick="switchView('list')">
+        <i class="bi bi-card-list"></i> <span>ทะเบียน & จัดการ</span>
+      </button>
+    </div>
+
+    <div class="dock-status-pill">
+      <div class="text-truncate small">
+        <span class="text-white-50">เลขล่าสุด:</span>
+        <strong class="font-mono text-info ms-1" id="dockLatestId">-</strong>
+      </div>
+      <span class="badge rounded-pill bg-dark text-white-50 font-mono" id="dockTotalBadge">0 ราย</span>
+    </div>
+
+    <div class="dock-actions">
+      <button class="dock-icon-link" onclick="openExportModal()" title="Export CSV">
+        <i class="bi bi-filetype-csv"></i>
+      </button>
+      <button class="dock-icon-link" onclick="showPdpaPopup()" title="คำเตือน PDPA">
+        <i class="bi bi-shield-exclamation text-warning"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal Export CSV -->
+  <div class="modal fade" id="exportModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content clinical-card border-0">
+        <div class="modal-header bg-success bg-opacity-25 border-bottom border-success">
+          <h5 class="modal-title fw-bold text-dark"><i class="bi bi-file-earmark-spreadsheet"></i> ส่งออกข้อมูล (Export CSV)</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4 bg-light">
+          <form id="exportForm" onsubmit="handleExport(event)">
+            <div class="form-grid-container mb-0">
+              <div class="c-row">
+                <div class="c-col">
+                  <label class="c-label">ตั้งแต่วันที่</label>
+                  <input type="date" class="c-input" id="export_startDate">
+                </div>
+                <div class="c-col">
+                  <label class="c-label">ถึงวันที่</label>
+                  <input type="date" class="c-input" id="export_endDate">
+                </div>
+              </div>
+              <div class="c-row">
+                <div class="c-col">
+                  <label class="c-label">แผนก (เว้นว่างเพื่อเลือกทั้งหมด)</label>
+                  <select class="c-input" id="export_department">
+                    <option value="">-- ทุกแผนก --</option>
+                    <option value="IPD หญิง">IPD หญิง</option>
+                    <option value="IPD ชาย">IPD ชาย</option>
+                    <option value="ER">ER</option>
+                    <option value="LR">LR</option>
+                    <option value="OPD">OPD</option>
+                    <option value="อื่นๆ">อื่นๆ</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="text-end mt-4">
+              <button type="button" class="btn btn-light border px-4 fw-bold" data-bs-dismiss="modal">ยกเลิก</button>
+              <button type="submit" class="btn btn-success px-4 fw-bold shadow-sm"><i class="bi bi-download"></i> ดาวน์โหลด</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal แก้ไขข้อมูล -->
+  <div class="modal fade" id="editModal" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-content clinical-card border-0">
+        <div class="modal-header bg-warning bg-opacity-25 border-bottom border-warning">
+          <h5 class="modal-title fw-bold text-dark"><i class="bi bi-pencil-square"></i> แก้ไขข้อมูลผู้เสียชีวิต</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4 bg-light">
+          <form id="editForm" onsubmit="handleFormSubmit(event, 'update')">
+            <input type="hidden" name="editId" id="edit_id">
+            <div class="form-grid-container mb-0">
+              <div class="c-row">
+                <div class="c-col bg-light"><label class="c-label">เลขที่ Dead</label><input type="text" class="c-input text-muted" id="edit_id_show" disabled></div>
+                <div class="c-col"><label class="c-label">วันที่ <span class="text-danger">*</span></label><input type="date" class="c-input" name="date" id="edit_date" required></div>
+                <div class="c-col"><label class="c-label">เวลา <span class="text-danger">*</span></label><input type="time" class="c-input" name="deathTime" id="edit_deathTime" required></div>
+                <div class="c-col"><label class="c-label">HN <span class="text-danger">*</span></label><input type="text" class="c-input" name="hn" id="edit_hn" required></div>
+                <div class="c-col"><label class="c-label">AN <span class="text-danger">*</span></label><input type="text" class="c-input" name="an" id="edit_an" required></div>
+              </div>
+              <div class="c-row">
+                <div class="c-col" style="flex: 2;"><label class="c-label">ชื่อ-สกุล <span class="text-danger">*</span></label><input type="text" class="c-input" name="fullName" id="edit_fullName" required></div>
+                <div class="c-col"><label class="c-label">อายุ <span class="text-danger">*</span></label><div class="d-flex align-items-end"><input type="number" class="c-input" name="age" id="edit_age" required><span class="c-unit">ปี</span></div></div>
+                <div class="c-col"><label class="c-label">แพทย์ <span class="text-danger">*</span></label><input type="text" class="c-input" name="doctor" id="edit_doctor" required></div>
+              </div>
+              <div class="c-row">
+                <div class="c-col" style="flex: 3;"><label class="c-label">ที่อยู่ <span class="text-danger">*</span></label><input type="text" class="c-input" name="address" id="edit_address" required></div>
+              </div>
+              <div class="c-row">
+                <div class="c-col" style="flex: 3;"><label class="c-label">การวินิจฉัย <span class="text-danger">*</span></label><input type="text" class="c-input" name="diagnosis" id="edit_diagnosis" required></div>
+                <div class="c-col" style="flex: 1;"><label class="c-label">แผนก <span class="text-danger">*</span></label>
+                  <select class="c-input" name="department" id="edit_department" required>
+                    <option value="IPD หญิง">IPD หญิง</option><option value="IPD ชาย">IPD ชาย</option><option value="ER">ER</option><option value="LR">LR</option><option value="OPD">OPD</option><option value="อื่นๆ">อื่นๆ</option>
+                  </select>
+                </div>
+              </div>
+              <div class="c-row">
+                <div class="c-col"><label class="c-label">สถานที่ตาย</label><div class="c-radio-group"><label><input type="radio" name="placeDeath" value="ใน รพ."> ใน รพ.</label><label><input type="radio" name="placeDeath" value="นอก รพ."> นอก รพ.</label></div></div>
+                <div class="c-col"><label class="c-label">ชันสูตร</label><div class="c-radio-group"><label><input type="radio" name="autopsy" value="มีการชันสูตร"> มี</label><label><input type="radio" name="autopsy" value="ไม่ได้ชันสูตร"> ไม่มี</label></div></div>
+                <div class="c-col"><label class="c-label">CPR</label><div class="c-radio-group"><label><input type="radio" name="cpr" value="ได้รับการ CPR"> ได้รับ</label><label><input type="radio" name="cpr" value="ไม่ได้ CPR"> ไม่ได้รับ</label></div></div>
+              </div>
+              <div class="c-row">
+                <div class="c-col">
+                  <label class="c-label">ประเภท <span class="text-danger">*</span></label>
+                  <select class="c-input" name="patientType" id="edit_patientType" required>
+                    <option value="NR">NR</option><option value="ได้รับการ resuscitation แล้วไม่เป็นผล">ได้รับการ resuscitation แล้วไม่เป็นผล</option><option value="อื่นๆ">อื่นๆ</option><option value="ไม่ระบุ">ไม่ระบุ</option>
+                  </select>
+                </div>
+                <div class="c-col">
+                  <label class="c-label">นำส่ง <span class="text-danger">*</span></label>
+                  <select class="c-input" name="transport" id="edit_transport" required>
+                    <option value="รถญาติมารับศพ">รถญาติมารับศพ</option><option value="รถโรงพยาบาลนำส่ง">รถโรงพยาบาลนำส่ง</option><option value="รถร้านสังฆภัณฑ์">รถร้านสังฆภัณฑ์</option><option value="รถมูลนิธิกู้ภัย">รถมูลนิธิกู้ภัย</option><option value="อื่นๆ">อื่นๆ</option>
+                  </select>
+                </div>
+              </div>
+              <div class="c-row">
+                <div class="c-col"><label class="c-label">ผู้จำหน่าย <span class="text-danger">*</span></label><input type="text" class="c-input" name="discharger" id="edit_discharger" required></div>
+                <div class="c-col"><label class="c-label">ผู้รับศพ <span class="text-danger">*</span></label><input type="text" class="c-input" name="receiver" id="edit_receiver" required></div>
+                <div class="c-col"><label class="c-label">เกี่ยวข้องเป็น <span class="text-danger">*</span></label><input type="text" class="c-input" name="relationship" id="edit_relationship" required></div>
+              </div>
+              <div class="c-row">
+                <div class="c-col"><label class="c-label">หมายเหตุ</label><input type="text" class="c-input" name="note" id="edit_note"></div>
+              </div>
+            </div>
+            <div class="text-end mt-4">
+              <button type="button" class="btn btn-light border px-4 fw-bold" data-bs-dismiss="modal">ยกเลิก</button>
+              <button type="submit" class="btn btn-warning px-4 fw-bold shadow-sm"><i class="bi bi-save"></i> บันทึกการแก้ไข</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loading" style="display:none; position:fixed; inset:0; background:rgba(15, 23, 42, 0.78); backdrop-filter:blur(6px); z-index:9999; align-items:center; justify-content:center; flex-direction: column;">
+    <div class="spinner-border" style="width: 3rem; height: 3rem; color:#14b8a6;" role="status"></div>
+    <h6 class="mt-3 fw-bold text-white font-kanit">กำลังเชื่อมต่อ กรุณารอสักครู่...</h6>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // =========================================================================
+    // ตั้งค่า URL ของ Google Apps Script Web App ที่ Deploy แล้วตรงนี้
+    // =========================================================================
+    const GAS_API_URL = "https://script.google.com/macros/s/AKfycbxna77EwmtfMFmJwGk6YOnQaipMe9mgvcOZvNHEqQ3HNeNCqtEc4_yO44-vnzC64kY/exec";
+    const SHEET_DIRECT_URL = "https://docs.google.com/spreadsheets/d/1uO8q1nghE6rYqhc_HIUd2jfpLD019VTbib85ujOV24Y/edit#gid=0";
+
+    let allRecords = [];
+    let trendChart = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // แสดง Popup เตือน PDPA ทันทีที่เปิดแอป
+      showPdpaPopup();
+
+      // ตั้งค่าวันที่และเวลาปัจจุบันในฟอร์ม
+      resetAddFormDateTime();
+
+      // โหลดข้อมูลจาก Google Sheets
+      loadAllRecords();
+    });
+
+    function resetAddFormDateTime() {
+      const today = new Date().toISOString().split('T')[0];
+      const now = new Date().toLocaleTimeString('en-GB', { hour: "2-digit", minute: "2-digit" });
+      const dateInput = document.querySelector('#addForm input[name="date"]');
+      const timeInput = document.querySelector('#addForm input[name="deathTime"]');
+      if (dateInput) dateInput.value = today;
+      if (timeInput) timeInput.value = now;
+    }
+
+    function showPdpaPopup() {
+      Swal.fire({
+        title: '<span style="font-family:Kanit,sans-serif; color:#fbbf24; font-size:1.35rem;"><i class="bi bi-shield-exclamation me-2"></i>คำเตือนการคุ้มครองข้อมูลส่วนบุคคล (PDPA)</span>',
+        html: `
+          <div class="pdpa-warning-box">
+            "การนำชุดข้อมูล <strong>ชื่อ นามสกุล อายุ ที่อยู่ และผลการวินิจฉัยโรค</strong> ของผู้อื่นไปเผยแพร่โดยไม่ได้รับอนุญาต ถือเป็นการละเมิดกฎหมายอย่างร้ายแรง เนื่องจากเป็นการนำข้อมูลส่วนบุคคลทั่วไปมารวมกับ <strong>&ldquo;ข้อมูลสุขภาพ&rdquo;</strong> ซึ่งเป็นข้อมูลส่วนบุคคลอ่อนไหว (Sensitive Data) ตาม <strong>มาตรา 26 แห่ง พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA)</strong> และยังอาจผิดกฎหมายเฉพาะด้านสาธารณสุขร่วมด้วย"
+          </div>
+          <div class="mt-3 small text-white-50 font-kanit">
+            สำหรับใช้ในการปฏิบัติงานภายในโรงพยาบาลคอนสารเท่านั้น
+          </div>
+        `,
+        confirmButtonText: '<i class="bi bi-check-circle-fill me-1"></i> รับทราบและปฏิบัติตามอย่างเคร่งครัด',
+        confirmButtonColor: '#0f766e',
+        allowOutsideClick: false,
+        customClass: {
+          popup: 'pdpa-swal-popup'
+        }
+      });
+    }
+
+    function switchView(viewName) {
+      ['home', 'add', 'list'].forEach(v => {
+        document.getElementById('view-' + v).style.display = (v === viewName) ? 'block' : 'none';
+        const rBtn = document.getElementById('rail-' + v);
+        const sBtn = document.getElementById('side-' + v);
+        const dBtn = document.getElementById('dock-' + v);
+        if (rBtn) rBtn.classList.toggle('active', v === viewName);
+        if (sBtn) sBtn.classList.toggle('active', v === viewName);
+        if (dBtn) dBtn.classList.toggle('active', v === viewName);
+      });
+
+      const titles = {
+        home: ['หน้าหลัก & Dashboard', 'ภาพรวมสถิติการลงทะเบียนผู้เสียชีวิต และขั้นตอนการขอเลขที่ Dead'],
+        add: ['ลงทะเบียนผู้เสียชีวิต', 'กรอกข้อมูลผู้เสียชีวิตให้ครบถ้วนเพื่อออกเลขที่ Dead อัตโนมัติ (ลำดับ-ปี)'],
+        list: ['ทะเบียนและการจัดการ', 'ตรวจสอบ แก้ไข ลบ และส่งออกข้อมูลทะเบียนผู้เสียชีวิต']
+      };
+      document.getElementById('mainPageTitle').innerText = titles[viewName][0];
+      document.getElementById('mainPageSubtitle').innerText = titles[viewName][1];
+    }
+
+    async function callGasApi(action, data = null) {
+      if (!GAS_API_URL || GAS_API_URL === "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL") {
+        throw new Error("กรุณานำ URL ของ Google Apps Script Web App มาใส่ในตัวแปร GAS_API_URL ก่อนใช้งาน");
+      }
+
+      if (action === 'getAll') {
+        const res = await fetch(`${GAS_API_URL}?action=getAll`);
+        const json = await res.json();
+        if (!json.success) throw new Error(json.error || 'เกิดข้อผิดพลาดในการดึงข้อมูล');
+        return json.data;
+      } else {
+        const res = await fetch(GAS_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: action, data: data })
+        });
+        const json = await res.json();
+        if (!json.success) throw new Error(json.error || 'เกิดข้อผิดพลาดในการบันทึกข้อมูล');
+        return json.data;
+      }
+    }
+
+    async function loadAllRecords() {
+      const tbody = document.getElementById('registryTableBody');
+      const homeTbody = document.getElementById('homeRecentTableBody');
+      document.getElementById('syncStatusText').innerText = 'กำลังซิงค์ข้อมูล...';
+
+      try {
+        const records = await callGasApi('getAll');
+        allRecords = Array.isArray(records) ? records : [];
+        document.getElementById('syncStatusText').innerText = 'เชื่อมต่อ Google Sheets แล้ว';
+        renderTables();
+        updateDashboard();
+      } catch (err) {
+        console.error(err);
+        document.getElementById('syncStatusText').innerText = 'รอตั้งค่า Web App URL';
+        const msg = `<tr><td colspan="6" class="text-center py-4 text-warning">${err.message}</td></tr>`;
+        if (tbody) tbody.innerHTML = msg;
+        if (homeTbody) homeTbody.innerHTML = msg;
+      }
+    }
+
+    function renderTables() {
+      const tbody = document.getElementById('registryTableBody');
+      const homeTbody = document.getElementById('homeRecentTableBody');
+      tbody.innerHTML = '';
+      homeTbody.innerHTML = '';
+
+      if (allRecords.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-secondary">ไม่พบข้อมูล</td></tr>';
+        homeTbody.innerHTML = '<tr><td colspan="5" class="text-center py-4 text-white-50">ยังไม่มีข้อมูลในระบบ</td></tr>';
+        return;
+      }
+
+      allRecords.forEach((rec, i) => {
+        const row = `
+          <tr>
+            <td class="ps-4 fw-bold font-mono" style="color:#0f766e;">${rec.id}</td>
+            <td>${rec.date}</td>
+            <td class="fw-medium">${rec.fullName}</td>
+            <td><span class="badge bg-light text-dark border">${rec.dept}</span></td>
+            <td>${rec.patientType}</td>
+            <td class="text-center">
+              <button class="btn btn-sm btn-light border text-primary me-1" onclick="openEditModal(${i})" title="แก้ไข"><i class="bi bi-pencil-fill"></i></button>
+              <button class="btn btn-sm btn-light border text-danger" onclick="confirmDelete('${rec.id}')" title="ลบ"><i class="bi bi-trash-fill"></i></button>
+            </td>
+          </tr>
+        `;
+        tbody.innerHTML += row;
+
+        if (i < 5) {
+          homeTbody.innerHTML += `
+            <tr>
+              <td class="font-mono fw-bold text-info">${rec.id}</td>
+              <td>${rec.date}</td>
+              <td>${rec.fullName}</td>
+              <td><span class="badge bg-dark border border-secondary">${rec.dept}</span></td>
+              <td class="small text-white-50">${rec.patientType}</td>
+            </tr>
+          `;
+        }
+      });
+    }
+
+    function updateDashboard() {
+      const total = allRecords.length;
+      const latestId = total > 0 ? allRecords[0].id : '-';
+
+      const now = new Date();
+      const curM = now.getMonth() + 1;
+      const curY = now.getFullYear() + 543;
+
+      let monthCount = 0;
+      let inHosp = 0;
+      let outHosp = 0;
+      let cprCount = 0;
+      let autopsyCount = 0;
+      const deptCount = { 'IPD ชาย': 0, 'IPD หญิง': 0, 'ER': 0, 'LR': 0 };
+      const monthlyBuckets = [0, 0, 0, 0, 0, 0];
+
+      allRecords.forEach(r => {
+        if (r.placeDeath === 'ใน รพ.') inHosp++;
+        else if (r.placeDeath === 'นอก รพ.') outHosp++;
+
+        if (r.cpr === 'ได้รับการ CPR') cprCount++;
+        if (r.autopsy === 'มีการชันสูตร') autopsyCount++;
+        if (deptCount[r.dept] !== undefined) deptCount[r.dept]++;
+
+        if (r.date && r.date.includes('/')) {
+          const p = r.date.split('/');
+          const m = parseInt(p[1], 10);
+          const y = parseInt(p[2], 10);
+          if (m === curM && y === curY) monthCount++;
+
+          const diffMonths = (curY - y) * 12 + (curM - m);
+          if (diffMonths >= 0 && diffMonths < 6) {
+            monthlyBuckets[5 - diffMonths]++;
+          }
+        }
+      });
+
+      document.getElementById('dashLatestId').innerText = latestId;
+      document.getElementById('dockLatestId').innerText = latestId;
+      document.getElementById('dashMonthCount').innerText = `${monthCount} ราย`;
+      document.getElementById('dashTotalCount').innerText = `${total} ราย`;
+      document.getElementById('dockTotalBadge').innerText = `${total} ราย`;
+      document.getElementById('dashInHospCount').innerText = `${inHosp} ราย`;
+      document.getElementById('dashOutHospCount').innerText = `${outHosp} ราย`;
+      document.getElementById('dashCprCount').innerText = `${cprCount} ราย`;
+      document.getElementById('dashAutopsyCount').innerText = `${autopsyCount} ราย`;
+
+      document.getElementById('side-cnt-ipdm').innerText = deptCount['IPD ชาย'];
+      document.getElementById('side-cnt-ipdf').innerText = deptCount['IPD หญิง'];
+      document.getElementById('side-cnt-er').innerText = deptCount['ER'];
+      document.getElementById('side-cnt-lr').innerText = deptCount['LR'];
+
+      document.getElementById('dashLastUpdated').innerText = now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.';
+
+      renderTrendChart(monthlyBuckets);
+    }
+
+    function renderTrendChart(buckets) {
+      const ctx = document.getElementById('monthlyTrendChart');
+      if (!ctx) return;
+
+      const thaiShortMonths = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+      const labels = [];
+      const now = new Date();
+      for (let i = 5; i >= 0; i--) {
+        const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+        labels.push(thaiShortMonths[d.getMonth()]);
+      }
+
+      if (trendChart) trendChart.destroy();
+      trendChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [{
+            data: buckets,
+            borderColor: '#5eead4',
+            backgroundColor: 'rgba(94, 234, 212, 0.14)',
+            borderWidth: 2,
+            tension: 0.4,
+            fill: true,
+            pointRadius: 2.5,
+            pointBackgroundColor: '#5eead4'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { color: 'rgba(255,255,255,0.45)', font: { size: 10 } }, grid: { display: false } },
+            y: { beginAtZero: true, ticks: { color: 'rgba(255,255,255,0.45)', font: { size: 10 }, stepSize: 1 }, grid: { color: 'rgba(255,255,255,0.06)' } }
+          }
+        }
+      });
+    }
+
+    async function handleFormSubmit(e, type) {
+      e.preventDefault();
+      document.getElementById('loading').style.display = 'flex';
+      const form = e.target;
+      const formData = new FormData(form);
+      const formObject = {};
+      formData.forEach((v, k) => formObject[k] = v);
+
+      try {
+        if (type === 'add') {
+          const res = await callGasApi('add', formObject);
+          document.getElementById('loading').style.display = 'none';
+          document.getElementById('addForm').reset();
+          resetAddFormDateTime();
+
+          await Swal.fire({
+            title: 'บันทึกสำเร็จ',
+            html: `เลขที่ Dead: <b style="color:#0f766e; font-size:1.25rem;">${res.id}</b><br>ชื่อผู้ป่วย: ${res.name}`,
+            icon: 'success',
+            confirmButtonColor: '#0f766e',
+            confirmButtonText: 'ไปยังทะเบียนและการจัดการ'
+          });
+
+          await loadAllRecords();
+          switchView('list');
+
+        } else if (type === 'update') {
+          const msg = await callGasApi('update', formObject);
+          document.getElementById('loading').style.display = 'none';
+          bootstrap.Modal.getInstance(document.getElementById('editModal')).hide();
+          Swal.fire({ title: 'เรียบร้อย', text: msg, icon: 'success', confirmButtonColor: '#0f766e' });
+          await loadAllRecords();
+        }
+      } catch (err) {
+        document.getElementById('loading').style.display = 'none';
+        Swal.fire({ title: 'เกิดข้อผิดพลาด', text: err.message, icon: 'error', confirmButtonColor: '#0f766e' });
+      }
+    }
+
+    function openEditModal(i) {
+      const r = allRecords[i];
+      if (!r) return;
+      document.getElementById('edit_id').value = r.id;
+      document.getElementById('edit_id_show').value = r.id;
+      document.getElementById('edit_hn').value = r.hn;
+      document.getElementById('edit_an').value = r.an;
+      document.getElementById('edit_fullName').value = r.fullName;
+      document.getElementById('edit_age').value = r.age;
+      document.getElementById('edit_address').value = r.address;
+      document.getElementById('edit_diagnosis').value = r.diagnosis;
+      document.getElementById('edit_department').value = r.dept;
+      document.getElementById('edit_doctor').value = r.doctor;
+      document.getElementById('edit_patientType').value = r.patientType;
+      document.getElementById('edit_transport').value = r.transport;
+      document.getElementById('edit_note').value = r.note;
+      document.getElementById('edit_deathTime').value = r.deathTime;
+      document.getElementById('edit_discharger').value = r.discharger || '';
+      document.getElementById('edit_receiver').value = r.receiver || '';
+      document.getElementById('edit_relationship').value = r.relationship || '';
+
+      if (r.date) {
+        const parts = r.date.split('/');
+        if (parts.length === 3) {
+          document.getElementById('edit_date').value = (parseInt(parts[2], 10) - 543) + '-' + parts[1] + '-' + parts[0];
+        }
+      }
+      setEditRadio('placeDeath', r.placeDeath);
+      setEditRadio('autopsy', r.autopsy);
+      setEditRadio('cpr', r.cpr);
+      new bootstrap.Modal(document.getElementById('editModal')).show();
+    }
+
+    function setEditRadio(name, val) {
+      document.querySelectorAll(`#editForm input[name="${name}"]`).forEach(el => {
+        el.checked = (el.value === val);
+      });
+    }
+
+    function confirmDelete(id) {
+      Swal.fire({
+        title: 'ยืนยันการลบข้อมูล?',
+        text: "ข้อมูลเลขที่ Dead " + id + " จะถูกลบอย่างถาวร",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#dc3545',
+        cancelButtonColor: '#f8f9fa',
+        confirmButtonText: 'ลบข้อมูล',
+        cancelButtonText: '<span class="text-dark">ยกเลิก</span>'
+      }).then(async (res) => {
+        if (res.isConfirmed) {
+          document.getElementById('loading').style.display = 'flex';
+          try {
+            await callGasApi('delete', { id: id });
+            document.getElementById('loading').style.display = 'none';
+            Swal.fire({ title: 'ลบสำเร็จ', icon: 'success', confirmButtonColor: '#0f766e' });
+            await loadAllRecords();
+          } catch (err) {
+            document.getElementById('loading').style.display = 'none';
+            Swal.fire({ title: 'เกิดข้อผิดพลาด', text: err.message, icon: 'error' });
+          }
+        }
+      });
+    }
+
+    function handleGlobalSearch(val) {
+      const clearBtn = document.getElementById('clearGlobalSearch');
+      clearBtn.style.display = val.trim() ? 'inline-block' : 'none';
+      if (val.trim()) {
+        switchView('list');
+        document.getElementById('searchInput').value = val;
+        filterTable();
+      }
+    }
+
+    function clearGlobalSearchInput() {
+      document.getElementById('globalSearchInput').value = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearGlobalSearch').style.display = 'none';
+      filterTable();
+    }
+
+    function filterByDept(dept) {
+      switchView('list');
+      document.getElementById('searchInput').value = dept;
+      filterTable();
+    }
+
+    function filterTable() {
+      const v = document.getElementById("searchInput").value.toLowerCase();
+      document.querySelectorAll("#registryTableBody tr").forEach(r => {
+        r.style.display = r.innerText.toLowerCase().indexOf(v) > -1 ? "" : "none";
+      });
+    }
+
+    function openExportModal() {
+      if (allRecords.length === 0) {
+        Swal.fire('เกิดข้อผิดพลาด', 'ยังไม่มีข้อมูลในระบบ', 'warning');
+        return;
+      }
+      new bootstrap.Modal(document.getElementById('exportModal')).show();
+    }
+
+    function parseThaiDateStr(thaiDateStr) {
+      if (!thaiDateStr) return 0;
+      const parts = thaiDateStr.split('/');
+      if (parts.length !== 3) return 0;
+      const d = parseInt(parts[0], 10);
+      const m = parseInt(parts[1], 10) - 1;
+      const y = parseInt(parts[2], 10) - 543;
+      return new Date(y, m, d).getTime();
+    }
+
+    function handleExport(e) {
+      e.preventDefault();
+      const startDateVal = document.getElementById('export_startDate').value;
+      const endDateVal = document.getElementById('export_endDate').value;
+      const deptVal = document.getElementById('export_department').value;
+
+      let startT = 0;
+      let endT = Infinity;
+
+      if (startDateVal) {
+        const s = new Date(startDateVal);
+        s.setHours(0, 0, 0, 0);
+        startT = s.getTime();
+      }
+      if (endDateVal) {
+        const en = new Date(endDateVal);
+        en.setHours(23, 59, 59, 999);
+        endT = en.getTime();
+      }
+
+      const filteredData = allRecords.filter(rec => {
+        const recT = parseThaiDateStr(rec.date);
+        let matchDate = true;
+        if (recT > 0) matchDate = (recT >= startT && recT <= endT);
+        else if (startDateVal || endDateVal) matchDate = false;
+
+        let matchDept = true;
+        if (deptVal && rec.dept !== deptVal) matchDept = false;
+
+        return matchDate && matchDept;
+      });
+
+      if (filteredData.length === 0) {
+        Swal.fire('ไม่พบข้อมูล', 'ไม่มีข้อมูลที่ตรงกับเงื่อนไขที่เลือก', 'warning');
+        return;
+      }
+
+      generateCSV(filteredData);
+      bootstrap.Modal.getInstance(document.getElementById('exportModal')).hide();
+    }
+
+    function generateCSV(data) {
+      const headers = ["เลขที่ Dead", "วันที่", "เวลา", "HN", "AN", "ชื่อ-สกุล", "อายุ", "ที่อยู่", "การวินิจฉัย", "แผนก", "สถานที่ตาย", "ชันสูตร", "CPR", "แพทย์เวร", "ประเภทผู้ป่วย", "การนำส่ง", "ผู้จำหน่าย", "ผู้รับศพ", "ความสัมพันธ์", "หมายเหตุ"];
+      let csvContent = "\uFEFF" + headers.join(",") + "\n";
+
+      data.forEach(row => {
+        const escapeCsv = (str) => `"${String(str || '').replace(/"/g, '""')}"`;
+        const rowData = [
+          escapeCsv(row.id), escapeCsv(row.date), escapeCsv(row.deathTime), escapeCsv(row.hn),
+          escapeCsv(row.an), escapeCsv(row.fullName), escapeCsv(row.age), escapeCsv(row.address),
+          escapeCsv(row.diagnosis), escapeCsv(row.dept), escapeCsv(row.placeDeath), escapeCsv(row.autopsy),
+          escapeCsv(row.cpr), escapeCsv(row.doctor), escapeCsv(row.patientType), escapeCsv(row.transport),
+          escapeCsv(row.discharger), escapeCsv(row.receiver), escapeCsv(row.relationship), escapeCsv(row.note)
+        ];
+        csvContent += rowData.join(",") + "\n";
+      });
+
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.setAttribute("href", url);
+      link.setAttribute("download", `ทะเบียนผู้เสียชีวิต_${new Date().getTime()}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  </script>
+</body>
+</html>
