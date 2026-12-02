@@ -6,7 +6,7 @@
   <title>All KSH Deceased - ระบบทะเบียนผู้เสียชีวิต โรงพยาบาลคอนสาร</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
@@ -29,10 +29,28 @@
       --border-strong: #182328;
     }
 
+    /* ฟอนต์ Anantason (ไม่มีใน Google Fonts) — วางไฟล์ฟอนต์ไว้ข้าง index.html ชื่อ Anantason.ttf / .woff2 หรือในโฟลเดอร์ fonts/ */
+    @font-face {
+      font-family: 'Anantason';
+      src: local('Anantason'), local('Anantason Regular'),
+           url('Anantason.woff2') format('woff2'), url('Anantason.ttf') format('truetype'),
+           url('fonts/Anantason.woff2') format('woff2'), url('fonts/Anantason.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
     * { box-sizing: border-box; }
 
+    /* Sarabun อักษรค่อนข้างเล็ก ขยายฐานให้อ่านง่ายขึ้น */
+    html { font-size: 17.5px; }
+    body { font-size: 1rem; line-height: 1.5; letter-spacing: 0; }
+    .form-control, .form-select, .btn, .c-input, input, select, textarea, button { font-family: inherit; }
+    .editorial-table tbody td { font-size: 0.98rem; }
+    .cell-clip { max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
     body {
-      font-family: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Sarabun', 'TH Sarabun New', 'TH SarabunPSK', -apple-system, BlinkMacSystemFont, sans-serif;
       margin: 0;
       min-height: 100vh;
       color: var(--ink-dark);
@@ -45,7 +63,7 @@
       overflow-x: hidden;
     }
 
-    .font-display { font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Thai', sans-serif; }
+    .font-display { font-family: 'Sarabun', 'TH Sarabun New', sans-serif; }
     .font-mono { font-family: 'JetBrains Mono', monospace; }
 
     .editorial-frame {
@@ -96,9 +114,9 @@
     .brand-dots span:nth-child(9) { opacity: 0; }
 
     .brand-name {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      font-size: 1.32rem;
+      font-family: 'Anantason', 'Sarabun', 'TH Sarabun New', sans-serif;
+      font-weight: 400;
+      font-size: 1.7rem;
       letter-spacing: -0.02em;
       color: #FFFFFF;
     }
@@ -222,6 +240,7 @@
       color: #FFFFFF;
       margin: 0 0 14px 0;
       letter-spacing: -0.015em;
+          font-family: 'Anantason', 'Sarabun', 'TH Sarabun New', sans-serif;
     }
 
     .hero-subtitle {
@@ -427,7 +446,7 @@
     .metric-value {
       position: relative;
       z-index: 2;
-      font-family: 'Plus Jakarta Sans', 'JetBrains Mono', sans-serif;
+      font-family: 'Sarabun', 'JetBrains Mono', sans-serif;
       font-size: 2.15rem;
       font-weight: 800;
       color: var(--ink-dark);
@@ -997,222 +1016,22 @@
               <thead>
                 <tr>
                   <th>เลขที่ Dead</th>
-                  <th>วันที่เสียชีวิต</th>
+                  <th>วันที่</th>
+                  <th>เวลา</th>
+                  <th>HN</th>
+                  <th>AN</th>
                   <th>ชื่อ - สกุล</th>
+                  <th>อายุ</th>
                   <th>แผนก</th>
-                  <th>ประเภท</th>
-                </tr>
-              </thead>
-              <tbody id="homeRecentTableBody">
-                <tr><td colspan="5" class="text-center py-4 text-muted">กำลังโหลดข้อมูลจาก Google Sheets...</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- VIEW 2: ฟอร์มลงทะเบียนผู้เสียชีวิต -->
-      <section id="view-add" style="display:none;">
-        <div class="clean-panel">
-          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pb-3 mb-4 border-bottom">
-            <div>
-              <h4 class="fw-bold mb-1">ลงทะเบียนผู้เสียชีวิต</h4>
-              <p class="text-muted small mb-0">กรอกข้อมูลผู้เสียชีวิตให้ครบถ้วนเพื่อออกเลขที่ Dead อัตโนมัติ (รูปแบบ ลำดับ-ปี พ.ศ.)</p>
-            </div>
-            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" onclick="switchView('home')">
-              <i class="bi bi-arrow-left"></i> กลับหน้าหลัก
-            </button>
-          </div>
-
-          <form id="addForm" onsubmit="handleFormSubmit(event, 'add')">
-            <h6 class="fw-bold mb-3" style="color: var(--teal-deep);"><i class="bi bi-1-circle-fill me-1"></i> ข้อมูลทั่วไป</h6>
-            <div class="form-grid-container">
-              <div class="c-row">
-                <div class="c-col" style="flex: 1.5;">
-                  <label class="c-label">วันที่เสียชีวิต <span class="text-danger">*</span></label>
-                  <input type="date" class="c-input" name="date" required>
-                </div>
-                <div class="c-col" style="flex: 1.5;">
-                  <label class="c-label">เวลาตาย <span class="text-danger">*</span></label>
-                  <input type="time" class="c-input" name="deathTime" required>
-                </div>
-                <div class="c-col" style="flex: 1.5;">
-                  <label class="c-label">HN <span class="text-danger">*</span></label>
-                  <input type="text" class="c-input" name="hn" required>
-                </div>
-                <div class="c-col" style="flex: 1.5;">
-                  <label class="c-label">AN <span class="text-danger">*</span></label>
-                  <input type="text" class="c-input" name="an" required>
-                </div>
-              </div>
-
-              <div class="c-row">
-                <div class="c-col" style="flex: 3;">
-                  <label class="c-label">ชื่อ - สกุล <span class="text-danger">*</span></label>
-                  <input type="text" class="c-input" name="fullName" required>
-                </div>
-                <div class="c-col" style="flex: 1;">
-                  <label class="c-label">อายุ <span class="text-danger">*</span></label>
-                  <div class="d-flex align-items-end">
-                    <input type="number" class="c-input" name="age" required>
-                    <span class="c-unit">ปี</span>
-                  </div>
-                </div>
-                <div class="c-col" style="flex: 2;">
-                  <label class="c-label">แพทย์เวร <span class="text-danger">*</span></label>
-                  <input type="text" class="c-input" name="doctor" list="docListAdd" required>
-                  <datalist id="docListAdd"><option value="พ.วิชยุตม์"><option value="พ.จิรภาพร"></datalist>
-                </div>
-              </div>
-
-              <div class="c-row">
-                <div class="c-col">
-                  <label class="c-label">ที่อยู่ <span class="text-danger">*</span></label>
-                  <input type="text" class="c-input" name="address" required>
-                </div>
-              </div>
-            </div>
-
-            <h6 class="fw-bold mb-3 mt-4" style="color: var(--teal-deep);"><i class="bi bi-2-circle-fill me-1"></i> รายละเอียดการเสียชีวิต</h6>
-            <div class="form-grid-container">
-              <div class="c-row">
-                <div class="c-col" style="flex: 3;">
-                  <label class="c-label">การวินิจฉัย <span class="text-danger">*</span></label>
-                  <input type="text" class="c-input" name="diagnosis" required>
-                </div>
-                <div class="c-col" style="flex: 1;">
-                  <label class="c-label">แผนก <span class="text-danger">*</span></label>
-                  <select class="c-input" name="department" required>
-                    <option value="" disabled selected>เลือก...</option>
-                    <option value="IPD หญิง">IPD หญิง</option>
-                    <option value="IPD ชาย">IPD ชาย</option>
-                    <option value="ER">ER</option>
-                    <option value="LR">LR</option>
-                    <option value="OPD">OPD</option>
-                    <option value="อื่นๆ">อื่นๆ</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="c-row">
-                <div class="c-col">
-                  <label class="c-label">สถานที่ตาย</label>
-                  <div class="c-radio-group">
-                    <label><input type="radio" name="placeDeath" value="ใน รพ." checked> ใน รพ.</label>
-                    <label><input type="radio" name="placeDeath" value="นอก รพ."> นอก รพ.</label>
-                  </div>
-                </div>
-                <div class="c-col">
-                  <label class="c-label">การชันสูตร</label>
-                  <div class="c-radio-group">
-                    <label><input type="radio" name="autopsy" value="มีการชันสูตร"> มีการชันสูตร</label>
-                    <label><input type="radio" name="autopsy" value="ไม่ได้ชันสูตร" checked> ไม่ได้ชันสูตร</label>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <h6 class="fw-bold mb-3 mt-4" style="color: var(--teal-deep);"><i class="bi bi-3-circle-fill me-1"></i> การดำเนินการ</h6>
-            <div class="form-grid-container">
-              <div class="c-row">
-                <div class="c-col" style="flex: 1;">
-                  <label class="c-label">CPR</label>
-                  <div class="c-radio-group">
-                    <label><input type="radio" name="cpr" value="ได้รับการ CPR"> ได้รับการ CPR</label>
-                    <label><input type="radio" name="cpr" value="ไม่ได้ CPR" checked> ไม่ได้ CPR</label>
-                  </div>
-                </div>
-                <div class="c-col" style="flex: 1.5;">
-                  <label class="c-label">ประเภทผู้ป่วย <span class="text-danger">*</span></label>
-                  <select class="c-input" name="patientType" required>
-                    <option value="" disabled selected>เลือก...</option>
-                    <option value="NR">NR</option>
-                    <option value="ได้รับการ resuscitation แล้วไม่เป็นผล">ได้รับการ resuscitation แล้วไม่เป็นผล</option>
-                    <option value="อื่นๆ">อื่นๆ</option>
-                    <option value="ไม่ระบุ">ไม่ระบุ</option>
-                  </select>
-                </div>
-                <div class="c-col" style="flex: 1.5;">
-                  <label class="c-label">จำหน่ายและนำส่งโดย <span class="text-danger">*</span></label>
-                  <select class="c-input" name="transport" required>
-                    <option value="" disabled selected>เลือก...</option>
-                    <option value="รถญาติมารับศพ">รถญาติมารับศพ</option>
-                    <option value="รถโรงพยาบาลนำส่ง">รถโรงพยาบาลนำส่ง</option>
-                    <option value="รถร้านสังฆภัณฑ์">รถร้านสังฆภัณฑ์</option>
-                    <option value="รถมูลนิธิกู้ภัย">รถมูลนิธิกู้ภัย</option>
-                    <option value="อื่นๆ">อื่นๆ</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="c-row">
-                <div class="c-col">
-                  <label class="c-label">ผู้จำหน่าย <span class="text-danger">*</span></label>
-                  <input type="text" class="c-input" name="discharger" required>
-                </div>
-                <div class="c-col">
-                  <label class="c-label">ผู้รับศพ <span class="text-danger">*</span></label>
-                  <input type="text" class="c-input" name="receiver" required>
-                </div>
-                <div class="c-col">
-                  <label class="c-label">เกี่ยวข้องเป็น <span class="text-danger">*</span></label>
-                  <input type="text" class="c-input" name="relationship" required>
-                </div>
-              </div>
-
-              <div class="c-row">
-                <div class="c-col">
-                  <label class="c-label">หมายเหตุ (ถ้ามี)</label>
-                  <input type="text" class="c-input" name="note">
-                </div>
-              </div>
-            </div>
-
-            <div class="d-grid mt-4">
-              <button type="submit" class="btn btn-primary-theme fs-6">
-                <i class="bi bi-save2-fill me-1"></i> บันทึกข้อมูลลงฐานข้อมูล (ออกเลขที่ Dead อัตโนมัติ)
-              </button>
-            </div>
-          </form>
-        </div>
-      </section>
-
-      <!-- VIEW 3: ทะเบียนและการจัดการ -->
-      <section id="view-list" style="display:none;">
-        <div class="clean-panel">
-          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pb-3 mb-3 border-bottom">
-            <div>
-              <h4 class="fw-bold mb-1">ทะเบียนและการจัดการ</h4>
-              <p class="text-muted small mb-0">ค้นหา ตรวจสอบ แก้ไข ลบ และส่งออกข้อมูลผู้เสียชีวิต</p>
-            </div>
-            <div class="d-flex flex-wrap align-items-center gap-2">
-              <div class="editorial-search" style="min-width: 260px;">
-                <i class="bi bi-search text-muted"></i>
-                <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="ค้นหาเลขที่ Dead, ชื่อ, HN, แผนก...">
-                <button type="button" class="btn btn-sm p-0 text-muted" id="clearSearchBtn" style="display:none;" onclick="clearSearchInput()">
-                  <i class="bi bi-x-circle-fill"></i>
-                </button>
-              </div>
-              <button class="btn btn-outline-dark rounded-pill px-3 fw-semibold" onclick="openExportModal()">
-                <i class="bi bi-filetype-csv me-1"></i> Export CSV
-              </button>
-            </div>
-          </div>
-
-          <div class="table-responsive">
-            <table class="table editorial-table align-middle text-nowrap mb-0">
-              <thead>
-                <tr>
-                  <th>เลขที่ Dead</th>
-                  <th>วันที่เสียชีวิต</th>
-                  <th>ชื่อ - สกุล</th>
-                  <th>แผนก</th>
-                  <th>ประเภท</th>
+                  <th>สถานที่ตาย</th>
+                  <th>ชันสูตร</th>
+                  <th>CPR</th>
+                  <th>ประเภทผู้ป่วย</th>
                   <th class="text-center">จัดการ</th>
                 </tr>
               </thead>
               <tbody id="registryTableBody">
-                <tr><td colspan="6" class="text-center py-5 text-muted"><div class="spinner-border spinner-border-sm text-secondary me-2"></div> กำลังโหลดข้อมูล...</td></tr>
+                <tr><td colspan="13" class="text-center py-5 text-muted"><div class="spinner-border spinner-border-sm text-secondary me-2"></div> กำลังโหลดข้อมูล...</td></tr>
               </tbody>
             </table>
           </div>
@@ -1372,7 +1191,7 @@
     // =========================================================================
     // เชื่อมต่อ Google Apps Script Web App + Fallback อ่าน Google Sheet โดยตรง
     // =========================================================================
-    const GAS_API_URL = "https://script.google.com/macros/s/AKfycbxna77EwmtfMFmJwGk6YOnQaipMe9mgvcOZvNHEqQ3HNeNCqtEc4_yO44-vnzC64kY/exec";
+    const GAS_API_URL = "https://script.google.com/macros/s/AKfycbyYNGs5fwqWQPjug0WQNvvcQt7vBp9oQ0QtcTQ4iv3piREswdTtvz-OaT7xsXK2zoQ/exec";
     const SHEET_ID = "1zugJdZM-k6ISqow-p3vACiX8bCQ-7j_NCd1zFmd1FE4";
     const SHEET_GID = "0";
     const SHEET_DIRECT_URL = `https://docs.google.com/spreadsheets/d/1zugJdZM-k6ISqow-p3vACiX8bCQ-7j_NCd1zFmd1FE4/edit?gid=0#gid=0`;
@@ -1381,8 +1200,8 @@
     let trendChart = null;
 
     document.addEventListener('DOMContentLoaded', () => {
-      showPdpaPopup();
-      resetAddFormDateTime();
+      try { showPdpaPopup(); } catch (e) { console.warn('PDPA popup error:', e); }
+      try { resetAddFormDateTime(); } catch (e) { console.warn(e); }
       loadAllRecords(false);
     });
 
@@ -1434,64 +1253,99 @@
       }, 150);
     }
 
-    // แปลงวันที่ให้เป็นรูปแบบ dd/mm/พ.ศ. อย่างสม่ำเสมอ
+    const pad2 = n => String(n).padStart(2, '0');
+    const toBE = y => (y < 2400 ? y + 543 : y);   // ปีในชีตเป็น พ.ศ. อยู่แล้ว (เช่น 2569) จึงไม่บวกซ้ำ
+
+    // แปลงวันที่ให้เป็น dd/mm/พ.ศ. อย่างสม่ำเสมอ
     function formatThaiDateValue(val) {
-      if (!val) return '';
-      if (typeof val === 'string' && val.includes('/')) {
-        return val.trim();
+      if (val === null || val === undefined || val === '') return '';
+
+      // Date object (จาก GViz)
+      if (val instanceof Date) {
+        if (isNaN(val.getTime())) return '';
+        return `${pad2(val.getDate())}/${pad2(val.getMonth() + 1)}/${toBE(val.getFullYear())}`;
       }
-      const d = new Date(val);
-      if (!isNaN(d.getTime())) {
-        const day = String(d.getDate()).padStart(2, '0');
-        const month = String(d.getMonth() + 1).padStart(2, '0');
-        const yearBE = d.getFullYear() + 543;
-        return `${day}/${month}/${yearBE}`;
+
+      const str = String(val).trim();
+
+      // รูปแบบ Date(2569,10,30) ที่ GViz บางครั้งส่งเป็นข้อความ
+      let m = str.match(/^Date\((\d+),\s*(\d+),\s*(\d+)/);
+      if (m) return `${pad2(m[3])}/${pad2(+m[2] + 1)}/${toBE(+m[1])}`;
+
+      // ISO จาก Apps Script เช่น 2569-11-29T17:00:00.000Z (UTC) -> เวลาไทย +7
+      if (/^\d{4}-\d{2}-\d{2}T/.test(str)) {
+        const d = new Date(str);
+        if (!isNaN(d.getTime())) {
+          const t = new Date(d.getTime() + 7 * 3600 * 1000);
+          return `${pad2(t.getUTCDate())}/${pad2(t.getUTCMonth() + 1)}/${toBE(t.getUTCFullYear())}`;
+        }
       }
-      return String(val).trim();
+
+      // dd/mm/yyyy
+      m = str.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+      if (m) return `${pad2(m[1])}/${pad2(m[2])}/${toBE(+m[3])}`;
+
+      return str;
     }
 
     // แปลงเวลาให้เป็น HH:mm
     function formatTimeValue(val) {
-      if (!val) return '';
+      if (val === null || val === undefined || val === '') return '';
+      if (Array.isArray(val)) return `${pad2(val[0])}:${pad2(val[1] || 0)}`;        // timeofday ของ GViz
+      if (val instanceof Date) return `${pad2(val.getHours())}:${pad2(val.getMinutes())}`;
       const str = String(val).trim();
-      const match = str.match(/(\d{1,2}):(\d{2})/);
-      if (match) {
-        return `${match[1].padStart(2, '0')}:${match[2]}`;
+      // ISO ของเวลาในชีต (วันที่ 1899/1900) ให้แปลงตามเขตเวลา Asia/Bangkok
+      if (/^(1899|1900)-\d{2}-\d{2}T/.test(str)) {
+        const d = new Date(str);
+        if (!isNaN(d.getTime())) return d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Bangkok' });
       }
-      const d = new Date(val);
-      if (!isNaN(d.getTime())) {
-        return d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-      }
+      const match = str.match(/(\d{1,2})[:.](\d{2})/);
+      if (match) return `${pad2(match[1])}:${match[2]}`;
       return str;
     }
 
-    // ทำความสะอาดออบเจกต์ข้อมูลจาก GAS ให้ตรงฟิลด์ทั้งหมด
+    // ลำดับคอลัมน์ในชีต (ตามหัวตารางจริง) — ใช้อ่านตามตำแหน่ง ไม่ขึ้นกับตัวสะกดหัวคอลัมน์
+    const SHEET_COLUMNS = ['id', 'date', 'hn', 'an', 'fullName', 'age', 'address', 'diagnosis', 'dept',
+      'placeDeath', 'autopsy', 'deathTime', 'doctor', 'cpr', 'patientType', 'transport', 'note',
+      'discharger', 'receiver', 'relationship'];
+
+    // ทำความสะอาดออบเจกต์ข้อมูลให้ตรงฟิลด์ทั้งหมด (รองรับชื่อคีย์ได้หลายแบบ)
     function normalizeRecord(raw) {
+      const r = {};
+      Object.keys(raw).forEach(k => { r[k.replace(/\s+/g, '')] = raw[k]; });
+      const g = (...names) => {
+        for (const n of names) {
+          const v = r[n.replace(/\s+/g, '')];
+          if (v !== undefined && v !== null && v !== '') return v;
+        }
+        return '';
+      };
+      const txt = v => String(v ?? '').trim();
       return {
-        id: String(raw.id ?? raw['เลขที่ Dead'] ?? raw.deadId ?? '').trim(),
-        date: formatThaiDateValue(raw.date ?? raw['วันที่'] ?? raw['วันที่เสียชีวิต'] ?? ''),
-        deathTime: formatTimeValue(raw.deathTime ?? raw.time ?? raw['เวลา'] ?? raw['เวลาตาย'] ?? ''),
-        hn: String(raw.hn ?? raw['HN'] ?? '').trim(),
-        an: String(raw.an ?? raw['AN'] ?? '').trim(),
-        fullName: String(raw.fullName ?? raw.name ?? raw['ชื่อ-สกุล'] ?? raw['ชื่อ - สกุล'] ?? '').trim(),
-        age: String(raw.age ?? raw['อายุ'] ?? '').trim(),
-        address: String(raw.address ?? raw['ที่อยู่'] ?? '').trim(),
-        diagnosis: String(raw.diagnosis ?? raw['การวินิจฉัย'] ?? '').trim(),
-        dept: String(raw.dept ?? raw.department ?? raw['แผนก'] ?? '').trim(),
-        placeDeath: String(raw.placeDeath ?? raw['สถานที่ตาย'] ?? '').trim(),
-        autopsy: String(raw.autopsy ?? raw['ชันสูตร'] ?? raw['การชันสูตร'] ?? '').trim(),
-        cpr: String(raw.cpr ?? raw['CPR'] ?? '').trim(),
-        doctor: String(raw.doctor ?? raw['แพทย์เวร'] ?? raw['แพทย์'] ?? '').trim(),
-        patientType: String(raw.patientType ?? raw['ประเภทผู้ป่วย'] ?? raw['ประเภท'] ?? '').trim(),
-        transport: String(raw.transport ?? raw['การนำส่ง'] ?? raw['จำหน่ายและนำส่งโดย'] ?? '').trim(),
-        discharger: String(raw.discharger ?? raw['ผู้จำหน่าย'] ?? '').trim(),
-        receiver: String(raw.receiver ?? raw['ผู้รับศพ'] ?? '').trim(),
-        relationship: String(raw.relationship ?? raw['ความสัมพันธ์'] ?? raw['เกี่ยวข้องเป็น'] ?? '').trim(),
-        note: String(raw.note ?? raw['หมายเหตุ'] ?? '').trim()
+        id: txt(g('id', 'เลขที่ Dead', 'deadId', 'ลำดับ')),
+        date: formatThaiDateValue(g('date', 'วันที่', 'วันที่เสียชีวิต', 'ว.ด.ป')),
+        deathTime: formatTimeValue(g('deathTime', 'time', 'เวลา', 'เวลาตาย')),
+        hn: txt(g('hn', 'HN')),
+        an: txt(g('an', 'AN', 'AN(case admit)')),
+        fullName: txt(g('fullName', 'name', 'ชื่อ-สกุล', 'ชื่อ - สกุล')),
+        age: txt(g('age', 'อายุ', 'อายุ(ปี)')),
+        address: txt(g('address', 'ที่อยู่')),
+        diagnosis: txt(g('diagnosis', 'การวินิจฉัย')),
+        dept: txt(g('dept', 'department', 'แผนก')),
+        placeDeath: txt(g('placeDeath', 'สถานที่ตาย')),
+        autopsy: txt(g('autopsy', 'ชันสูตร', 'การชันสูตร')),
+        cpr: txt(g('cpr', 'CPR', 'กิจกรรม CPR', 'กิจกรรมCPR')),
+        doctor: txt(g('doctor', 'แพทย์เวร', 'แพทย์')),
+        patientType: txt(g('patientType', 'ประเภทผู้ป่วย', 'ประเภท')),
+        transport: txt(g('transport', 'การนำส่ง', 'จำหน่ายและนำส่งโดย')),
+        discharger: txt(g('discharger', 'ผู้จำหน่าย')),
+        receiver: txt(g('receiver', 'ผู้รับศพ')),
+        relationship: txt(g('relationship', 'ความสัมพันธ์', 'เกี่ยวข้องเป็น')),
+        note: txt(g('note', 'หมายเหตุ'))
       };
     }
 
-    // สำรอง: ดึงข้อมูลตรงจาก Google Visualization JSONP/GViz API หาก GAS ไม่ส่งกลับหรือติด CORS
+    // อ่านตรงจาก Google Sheet (GViz JSONP) — แผ่นงานต้องแชร์เป็น "ทุกคนที่มีลิงก์ดูได้"
     function fetchFromGoogleSheetGviz() {
       return new Promise((resolve, reject) => {
         const cbName = '__gvizCb_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
@@ -1499,7 +1353,7 @@
         const timeout = setTimeout(() => {
           cleanup();
           reject(new Error('หมดเวลาการเชื่อมต่อ Google Sheet'));
-        }, 9000);
+        }, 12000);
 
         function cleanup() {
           clearTimeout(timeout);
@@ -1507,29 +1361,34 @@
           if (script.parentNode) script.parentNode.removeChild(script);
         }
 
-        window[cbName] = function(resp) {
+        window[cbName] = function (resp) {
           cleanup();
           try {
-            const cols = resp.table.cols.map(c => (c.label || '').trim());
+            if (!resp || resp.status === 'error' || !resp.table) {
+              const m = resp && resp.errors && resp.errors[0] && (resp.errors[0].detailed_message || resp.errors[0].message);
+              throw new Error(m || 'Google Sheet ไม่อนุญาตให้อ่านข้อมูล (ตรวจสอบการแชร์)');
+            }
             const rows = resp.table.rows || [];
+            const numericKeys = ['hn', 'an', 'age'];
             const mapped = rows.map(r => {
               const cells = r.c || [];
               const obj = {};
-              cols.forEach((col, idx) => {
+              SHEET_COLUMNS.forEach((key, idx) => {
                 const cell = cells[idx];
-                obj[col] = cell ? (cell.f ?? cell.v ?? '') : '';
+                if (!cell) { obj[key] = ''; return; }
+                if (numericKeys.includes(key) && typeof cell.v === 'number') obj[key] = String(cell.v);   // กัน HN เป็น 116,729
+                else obj[key] = (cell.f !== undefined && cell.f !== null && cell.f !== '') ? cell.f : (cell.v ?? '');
               });
               return normalizeRecord(obj);
             }).filter(item => item.id || item.fullName);
 
-            // เรียงลำดับจากรายการล่าสุดขึ้นก่อน
-            resolve(mapped.reverse());
+            resolve(mapped.reverse());   // ล่าสุดขึ้นก่อน
           } catch (err) {
             reject(err);
           }
         };
 
-        script.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?gid=${SHEET_GID}&tqx=responseHandler:${cbName}`;
+        script.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?gid=${SHEET_GID}&headers=1&tqx=responseHandler:${cbName}&_t=${Date.now()}`;
         script.onerror = () => {
           cleanup();
           reject(new Error('ไม่สามารถอ่านข้อมูลจาก Google Sheet โดยตรงได้'));
@@ -1540,17 +1399,33 @@
 
     async function callGasApi(action, data = null) {
       if (action === 'getAll') {
+        const errors = [];
+
+        // 1) Apps Script Web App
         try {
-          const res = await fetch(`${GAS_API_URL}?action=getAll&_t=${Date.now()}`, { cache: 'no-store' });
-          const json = await res.json();
-          if (json && json.success && Array.isArray(json.data)) {
-            return json.data.map(normalizeRecord).filter(item => item.id || item.fullName);
-          }
-          throw new Error((json && json.error) || 'GAS getAll returned empty/error');
-        } catch (gasErr) {
-          console.warn('GAS getAll fallback to Sheet GViz:', gasErr.message);
-          return await fetchFromGoogleSheetGviz();
-        }
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 20000);
+          const res = await fetch(`${GAS_API_URL}?action=getAll&_t=${Date.now()}`, { cache: 'no-store', signal: ctrl.signal });
+          clearTimeout(timer);
+          const text = await res.text();
+          let json;
+          try { json = JSON.parse(text); }
+          catch (e) { throw new Error('Apps Script ไม่ได้ส่ง JSON กลับมา (ตรวจสอบว่า Deploy เป็น Web app และตั้งสิทธิ์ "Anyone")'); }
+          if (!(json && json.success && Array.isArray(json.data))) throw new Error((json && json.error) || 'Apps Script ตอบกลับไม่ถูกต้อง');
+          const recs = json.data.map(normalizeRecord).filter(item => item.id || item.fullName);
+          if (!recordsLookValid(recs)) throw new Error('ข้อมูลจาก Apps Script จับคอลัมน์ไม่ตรง (ควรใช้ Code.gs ฉบับใหม่)');
+          window.__dataSource = 'Apps Script';
+          return recs;
+        } catch (e) { errors.push('Apps Script: ' + e.message); console.warn(e); }
+
+        // 2) อ่านตรงจากชีต
+        try {
+          const recs = await fetchFromGoogleSheetGviz();
+          window.__dataSource = 'Google Sheet โดยตรง';
+          return recs;
+        } catch (e) { errors.push('Google Sheet: ' + e.message); console.warn(e); }
+
+        throw new Error(errors.join(' | '));
       } else {
         const res = await fetch(GAS_API_URL, {
           method: 'POST',
@@ -1572,13 +1447,13 @@
       try {
         const records = await callGasApi('getAll');
         allRecords = Array.isArray(records) ? records : [];
-        document.getElementById('syncStatusText').innerText = `เชื่อมต่อ Google Sheets เรียบร้อย (${allRecords.length} รายการ)`;
+        document.getElementById('syncStatusText').innerText = `เชื่อมต่อ Google Sheets เรียบร้อย (${allRecords.length} รายการ • ${window.__dataSource || ''})`;
         renderTables();
         updateDashboard();
       } catch (err) {
         console.error(err);
         document.getElementById('syncStatusText').innerText = 'ตรวจสอบสิทธิ์การเข้าถึง Google Sheets';
-        const msg = `<tr><td colspan="6" class="text-center py-4 text-danger">${err.message} — <a href="${SHEET_DIRECT_URL}" target="_blank">เปิดชีตตรวจสอบ</a></td></tr>`;
+        const msg = `<tr><td colspan="13" class="text-center py-4 text-danger">${err.message} — <a href="${SHEET_DIRECT_URL}" target="_blank">เปิดชีตตรวจสอบ</a></td></tr>`;
         if (tbody) tbody.innerHTML = msg;
         if (homeTbody) homeTbody.innerHTML = `<tr><td colspan="5" class="text-center py-4 text-danger">${err.message}</td></tr>`;
       } finally {
@@ -1586,46 +1461,86 @@
       }
     }
 
+    function recordsLookValid(recs) {
+      if (!recs.length) return true;
+      const bad = recs.filter(r => /รพ\./.test(r.dept) || /^\d+$/.test(r.fullName)).length;
+      return bad / recs.length < 0.3;
+    }
+
+    const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
     function renderTables() {
       const tbody = document.getElementById('registryTableBody');
       const homeTbody = document.getElementById('homeRecentTableBody');
-      tbody.innerHTML = '';
-      homeTbody.innerHTML = '';
 
       if (allRecords.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-muted">ไม่พบข้อมูลในระบบ</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="13" class="text-center py-4 text-muted">ไม่พบข้อมูลในระบบ</td></tr>';
         homeTbody.innerHTML = '<tr><td colspan="5" class="text-center py-4 text-muted">ยังไม่มีข้อมูลในระบบ</td></tr>';
         return;
       }
 
+      let regHtml = '';
+      let homeHtml = '';
       allRecords.forEach((rec, i) => {
-        const row = `
+        const cprBadge = rec.cpr === 'ได้รับการ CPR'
+          ? '<span class="badge rounded-pill bg-danger-subtle text-danger-emphasis">ได้รับ CPR</span>'
+          : '<span class="text-muted">ไม่ได้ CPR</span>';
+        const autopsyBadge = rec.autopsy === 'มีการชันสูตร'
+          ? '<span class="badge rounded-pill bg-warning-subtle text-warning-emphasis">ชันสูตร</span>'
+          : '<span class="text-muted">-</span>';
+
+        regHtml += `
           <tr>
-            <td class="fw-bold font-mono" style="color: var(--teal-deep);">${rec.id}</td>
-            <td>${rec.date}</td>
-            <td class="fw-semibold">${rec.fullName}</td>
-            <td><span class="badge rounded-pill text-dark border" style="background: var(--bg-cream);">${rec.dept}</span></td>
-            <td>${rec.patientType}</td>
+            <td class="fw-bold font-mono" style="color: var(--teal-deep);">${esc(rec.id)}</td>
+            <td>${esc(rec.date)}</td>
+            <td>${esc(rec.deathTime)}</td>
+            <td>${esc(rec.hn)}</td>
+            <td>${esc(rec.an)}</td>
+            <td class="fw-semibold">${esc(rec.fullName)}</td>
+            <td>${esc(rec.age)}</td>
+            <td><span class="badge rounded-pill text-dark border" style="background: var(--bg-cream);">${esc(rec.dept)}</span></td>
+            <td>${esc(rec.placeDeath)}</td>
+            <td>${autopsyBadge}</td>
+            <td>${cprBadge}</td>
+            <td>${esc(rec.patientType)}</td>
             <td class="text-center">
+              <button class="btn btn-sm btn-light border rounded-pill px-2 text-secondary me-1" onclick="showDetail(${i})" title="ดูรายละเอียด"><i class="bi bi-eye-fill"></i></button>
               <button class="btn btn-sm btn-light border rounded-pill px-2 text-primary me-1" onclick="openEditModal(${i})" title="แก้ไข"><i class="bi bi-pencil-fill"></i></button>
-              <button class="btn btn-sm btn-light border rounded-pill px-2 text-danger" onclick="confirmDelete('${rec.id}')" title="ลบ"><i class="bi bi-trash-fill"></i></button>
+              <button class="btn btn-sm btn-light border rounded-pill px-2 text-danger" onclick="confirmDelete('${esc(rec.id)}')" title="ลบ"><i class="bi bi-trash-fill"></i></button>
             </td>
-          </tr>
-        `;
-        tbody.innerHTML += row;
+          </tr>`;
 
         if (i < 5) {
-          homeTbody.innerHTML += `
+          homeHtml += `
             <tr>
-              <td class="font-mono fw-bold" style="color: var(--teal-deep);">${rec.id}</td>
-              <td>${rec.date}</td>
-              <td class="fw-semibold">${rec.fullName}</td>
-              <td><span class="badge rounded-pill text-dark border" style="background: var(--bg-cream);">${rec.dept}</span></td>
-              <td class="small text-muted">${rec.patientType}</td>
-            </tr>
-          `;
+              <td class="font-mono fw-bold" style="color: var(--teal-deep);">${esc(rec.id)}</td>
+              <td>${esc(rec.date)}</td>
+              <td class="fw-semibold">${esc(rec.fullName)}</td>
+              <td><span class="badge rounded-pill text-dark border" style="background: var(--bg-cream);">${esc(rec.dept)}</span></td>
+              <td class="small text-muted">${esc(rec.patientType)}</td>
+            </tr>`;
         }
       });
+      tbody.innerHTML = regHtml;
+      homeTbody.innerHTML = homeHtml;
+      if (document.getElementById('searchInput').value) filterTable();
+    }
+
+    // ดูรายละเอียดครบทุกช่อง
+    function showDetail(i) {
+      const r = allRecords[i];
+      if (!r) return;
+      const rows = [
+        ['เลขที่ Dead', r.id], ['วันที่ / เวลาตาย', `${r.date} ${r.deathTime}`.trim()], ['HN / AN', `${r.hn} / ${r.an || '-'}`],
+        ['ชื่อ-สกุล', r.fullName], ['อายุ', r.age ? r.age + ' ปี' : ''], ['ที่อยู่', r.address], ['การวินิจฉัย', r.diagnosis],
+        ['แผนก', r.dept], ['สถานที่ตาย', r.placeDeath], ['การชันสูตร', r.autopsy], ['กิจกรรม CPR', r.cpr],
+        ['แพทย์เวร', r.doctor], ['ประเภทผู้ป่วย', r.patientType], ['จำหน่ายและนำส่งโดย', r.transport],
+        ['ผู้จำหน่าย', r.discharger], ['ผู้รับศพ', r.receiver], ['เกี่ยวข้องเป็น', r.relationship], ['หมายเหตุ', r.note]
+      ];
+      const html = '<div class="text-start" style="font-size:1rem;">' + rows.map(([k, v]) =>
+        `<div class="d-flex border-bottom py-1"><div class="text-muted" style="width:38%;flex:none;">${k}</div><div class="fw-semibold" style="word-break:break-word;">${esc(v) || '-'}</div></div>`
+      ).join('') + '</div>';
+      Swal.fire({ title: 'รายละเอียดผู้เสียชีวิต', html, width: 640, confirmButtonColor: '#182328', confirmButtonText: 'ปิด' });
     }
 
     function updateDashboard() {
@@ -1911,8 +1826,7 @@
 
     function generateCSV(data) {
       const headers = ["เลขที่ Dead", "วันที่", "เวลา", "HN", "AN", "ชื่อ-สกุล", "อายุ", "ที่อยู่", "การวินิจฉัย", "แผนก", "สถานที่ตาย", "ชันสูตร", "CPR", "แพทย์เวร", "ประเภทผู้ป่วย", "การนำส่ง", "ผู้จำหน่าย", "ผู้รับศพ", "ความสัมพันธ์", "หมายเหตุ"];
-      let csvContent = "﻿" + headers.join(",") + "
-";
+      let csvContent = "\ufeff" + headers.join(",") + "\n";
 
       data.forEach(row => {
         const escapeCsv = (str) => `"${String(str || '').replace(/"/g, '""')}"`;
@@ -1923,8 +1837,7 @@
           escapeCsv(row.cpr), escapeCsv(row.doctor), escapeCsv(row.patientType), escapeCsv(row.transport),
           escapeCsv(row.discharger), escapeCsv(row.receiver), escapeCsv(row.relationship), escapeCsv(row.note)
         ];
-        csvContent += rowData.join(",") + "
-";
+        csvContent += rowData.join(",") + "\n";
       });
 
       const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
@@ -1939,4 +1852,3 @@
   </script>
 </body>
 </html>
-กำลังวิเคราะห์
