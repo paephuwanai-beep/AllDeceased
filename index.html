@@ -6,13 +6,13 @@
   <title>All KSH Deceased - ระบบทะเบียนผู้เสียชีวิต โรงพยาบาลคอนสาร</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <!-- Favicon ไม้กางเขน -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23182328%22/><rect x=%2241%22 y=%2218%22 width=%2218%22 height=%2264%22 rx=%224%22 fill=%22%23F4C4AE%22/><rect x=%2222%22 y=%2235%22 width=%2256%22 height=%2217%22 rx=%224%22 fill=%22%23F4C4AE%22/></svg>">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23182328'/%3E%3Crect x='41' y='18' width='18' height='64' rx='4' fill='%23F4C4AE'/%3E%3Crect x='22' y='35' width='56' height='17' rx='4' fill='%23F4C4AE'/%3E%3C/svg%3E">
 
   <style>
     :root {
@@ -29,28 +29,10 @@
       --border-strong: #182328;
     }
 
-    /* ฟอนต์ Anantason (ไม่มีใน Google Fonts) — วางไฟล์ฟอนต์ไว้ข้าง index.html ชื่อ Anantason.ttf / .woff2 หรือในโฟลเดอร์ fonts/ */
-    @font-face {
-      font-family: 'Anantason';
-      src: local('Anantason'), local('Anantason Regular'),
-           url('Anantason.woff2') format('woff2'), url('Anantason.ttf') format('truetype'),
-           url('fonts/Anantason.woff2') format('woff2'), url('fonts/Anantason.ttf') format('truetype');
-      font-weight: 100 900;
-      font-style: normal;
-      font-display: swap;
-    }
-
     * { box-sizing: border-box; }
 
-    /* Sarabun อักษรค่อนข้างเล็ก ขยายฐานให้อ่านง่ายขึ้น */
-    html { font-size: 17.5px; }
-    body { font-size: 1rem; line-height: 1.5; letter-spacing: 0; }
-    .form-control, .form-select, .btn, .c-input, input, select, textarea, button { font-family: inherit; }
-    .editorial-table tbody td { font-size: 0.98rem; }
-    .cell-clip { max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
     body {
-      font-family: 'Sarabun', 'TH Sarabun New', 'TH SarabunPSK', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
       margin: 0;
       min-height: 100vh;
       color: var(--ink-dark);
@@ -63,7 +45,7 @@
       overflow-x: hidden;
     }
 
-    .font-display { font-family: 'Sarabun', 'TH Sarabun New', sans-serif; }
+    .font-display { font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Thai', sans-serif; }
     .font-mono { font-family: 'JetBrains Mono', monospace; }
 
     .editorial-frame {
@@ -114,9 +96,9 @@
     .brand-dots span:nth-child(9) { opacity: 0; }
 
     .brand-name {
-      font-family: 'Anantason', 'Sarabun', 'TH Sarabun New', sans-serif;
-      font-weight: 400;
-      font-size: 1.7rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.32rem;
       letter-spacing: -0.02em;
       color: #FFFFFF;
     }
@@ -240,7 +222,6 @@
       color: #FFFFFF;
       margin: 0 0 14px 0;
       letter-spacing: -0.015em;
-          font-family: 'Anantason', 'Sarabun', 'TH Sarabun New', sans-serif;
     }
 
     .hero-subtitle {
@@ -446,7 +427,7 @@
     .metric-value {
       position: relative;
       z-index: 2;
-      font-family: 'Sarabun', 'JetBrains Mono', sans-serif;
+      font-family: 'Plus Jakarta Sans', 'JetBrains Mono', sans-serif;
       font-size: 2.15rem;
       font-weight: 800;
       color: var(--ink-dark);
@@ -741,7 +722,7 @@
 
   <div class="editorial-frame">
     <header class="editorial-navbar">
-      <div class="brand-mark" onclick="switchView('home')">
+      <div class="brand-mark" id="brandHomeBtn">
         <div class="brand-dots" aria-hidden="true">
           <span></span><span></span><span></span>
           <span></span><span></span><span></span>
@@ -754,23 +735,23 @@
       </div>
 
       <nav class="nav-links-center" aria-label="Main Navigation">
-        <button class="nav-link-pill active" id="top-home" onclick="switchView('home')">หน้าหลัก & สถิติ</button>
-        <button class="nav-link-pill" id="top-add" onclick="switchView('add')">ลงทะเบียนผู้เสียชีวิต</button>
-        <button class="nav-link-pill" id="top-list" onclick="switchView('list')">ทะเบียนและการจัดการ</button>
-        <button class="nav-link-pill" onclick="openExportModal()">ส่งออก CSV</button>
+        <button type="button" class="nav-link-pill active" id="top-home" data-view="home">หน้าหลัก & สถิติ</button>
+        <button type="button" class="nav-link-pill" id="top-add" data-view="add">ลงทะเบียนผู้เสียชีวิต</button>
+        <button type="button" class="nav-link-pill" id="top-list" data-view="list">ทะเบียนและการจัดการ</button>
+        <button type="button" class="nav-link-pill" id="top-export-btn">ส่งออก CSV</button>
       </nav>
 
       <div class="nav-actions-right">
-        <button class="btn-icon-ghost" onclick="focusGlobalSearch()" title="ค้นหาข้อมูล">
+        <button type="button" class="btn-icon-ghost" id="headerSearchBtn" title="ค้นหาข้อมูล">
           <i class="bi bi-search"></i>
         </button>
-        <a href="https://docs.google.com/spreadsheets/d/1zugJdZM-k6ISqow-p3vACiX8bCQ-7j_NCd1zFmd1FE4/edit?gid=0#gid=0" target="_blank" class="btn-icon-ghost" title="เปิดฐานข้อมูล Google Sheets">
+        <a href="https://docs.google.com/spreadsheets/d/1zugJdZM-k6ISqow-p3vACiX8bCQ-7j_NCd1zFmd1FE4/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer" class="btn-icon-ghost" title="เปิดฐานข้อมูล Google Sheets">
           <i class="bi bi-file-earmark-spreadsheet"></i>
         </a>
-        <button class="btn-icon-ghost" onclick="showPdpaPopup()" title="ข้อควรระวัง PDPA มาตรา 26">
+        <button type="button" class="btn-icon-ghost" id="headerPdpaBtn" title="ข้อควรระวัง PDPA มาตรา 26">
           <i class="bi bi-shield-check"></i>
         </button>
-        <button class="btn-pill-white" onclick="switchView('add')">
+        <button type="button" class="btn-pill-white" id="headerNewRegBtn">
           <i class="bi bi-plus-lg"></i> ลงทะเบียนใหม่
         </button>
       </div>
@@ -787,56 +768,37 @@
           บันทึกข้อมูลการเสียชีวิต ออกเลขที่ Dead อัตโนมัติ (รูปแบบ ลำดับ-ปี พ.ศ.) ตรวจสอบย้อนหลัง และส่งออกรายงาน CSV ได้ทันทีในที่เดียว
         </p>
         <div class="hero-cta-row">
-          <button class="btn-peach-cta" onclick="switchView('add')">
+          <button type="button" class="btn-peach-cta" id="heroAddBtn">
             ลงทะเบียนขอเลขที่ Dead <i class="bi bi-arrow-right"></i>
           </button>
-          <button class="btn-outline-light-pill" onclick="switchView('list')">
+          <button type="button" class="btn-outline-light-pill" id="heroListBtn">
             ดูทะเบียนทั้งหมด (<span id="heroTotalBadge">0</span>)
           </button>
         </div>
       </div>
 
-      <!-- ภาพประกอบลายเส้นดอกบัว (แทนภาพเดิม) -->
+      <!-- ภาพประกอบลายเส้นดอกบัว -->
       <div class="hero-illustration-wrap" aria-hidden="true">
         <svg class="hero-svg-art" viewBox="0 0 420 290" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Warm Peach Halo Aura -->
           <circle cx="210" cy="142" r="96" fill="#F4C4AE" fill-opacity="0.28"/>
           <circle cx="210" cy="142" r="74" stroke="#FAF3EE" stroke-width="1.3" stroke-dasharray="5 5" stroke-opacity="0.75"/>
-
-          <!-- Floating Dewdrops & Petals Accent -->
           <circle cx="116" cy="88" r="7" fill="#F4C4AE" stroke="#182328" stroke-width="1.5"/>
           <circle cx="308" cy="82" r="5" fill="#FAF3EE" stroke="#182328" stroke-width="1.5"/>
           <path d="M318 118C324 112 332 115 330 123C328 129 318 127 318 118Z" fill="#F4C4AE" stroke="#182328" stroke-width="1.4"/>
-
-          <!-- Water Ripples Base -->
           <ellipse cx="210" cy="236" rx="126" ry="18" fill="#182328" fill-opacity="0.12"/>
           <ellipse cx="210" cy="234" rx="104" ry="12" stroke="#FAF3EE" stroke-width="1.5" stroke-opacity="0.7"/>
           <ellipse cx="210" cy="234" rx="68" ry="7" stroke="#182328" stroke-width="1.4" stroke-opacity="0.55"/>
-
-          <!-- Left & Right Lotus Pads -->
           <path d="M92 222C92 211 116 204 142 206L134 218L148 220C142 229 120 233 102 230C95 229 92 226 92 222Z" fill="#6495A6" stroke="#182328" stroke-width="1.7" stroke-linejoin="round"/>
           <path d="M328 222C328 211 304 204 278 206L286 218L272 220C278 229 300 233 318 230C325 229 328 226 328 222Z" fill="#6495A6" stroke="#182328" stroke-width="1.7" stroke-linejoin="round"/>
-
-          <!-- Center Lotus Pedestal Leaf -->
           <path d="M148 218C168 204 252 204 272 218C254 232 166 232 148 218Z" fill="#FAF3EE" stroke="#182328" stroke-width="1.8" stroke-linejoin="round"/>
-
-          <!-- Outer Left & Right Lotus Petals -->
           <path d="M164 210C128 204 106 176 116 146C142 154 164 178 172 208" fill="#F4C4AE" stroke="#182328" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M256 210C292 204 314 176 304 146C278 154 256 178 248 208" fill="#F4C4AE" stroke="#182328" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-
-          <!-- Mid Left & Right Lotus Petals -->
           <path d="M178 208C152 184 144 144 162 112C182 130 192 166 192 206" fill="#FAF3EE" stroke="#182328" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M242 208C268 184 276 144 258 112C238 130 228 166 228 206" fill="#FAF3EE" stroke="#182328" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-
-          <!-- Inner Left & Right Petals -->
           <path d="M192 206C178 174 180 124 196 92C206 118 208 162 205 206" fill="#F4C4AE" stroke="#182328" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M228 206C242 174 240 124 224 92C214 118 212 162 215 206" fill="#F4C4AE" stroke="#182328" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-
-          <!-- Center Crown Petal -->
           <path d="M210 72C194 104 192 158 210 206C228 158 226 104 210 72Z" fill="#FAF3EE" stroke="#182328" stroke-width="1.9" stroke-linejoin="round"/>
           <line x1="210" y1="96" x2="210" y2="196" stroke="#182328" stroke-width="1.3" stroke-dasharray="3 3"/>
-
-          <!-- Golden/Peach Lotus Seed Pod Core -->
           <ellipse cx="210" cy="192" rx="15" ry="9" fill="#ECAFA0" stroke="#182328" stroke-width="1.6"/>
           <circle cx="205" cy="191" r="1.8" fill="#182328"/>
           <circle cx="210" cy="189" r="1.8" fill="#182328"/>
@@ -848,19 +810,19 @@
     <div class="dept-strip">
       <span class="dept-strip-label">สรุปแยกตามแผนก</span>
       <div class="dept-chips-group">
-        <button class="dept-chip" onclick="filterByDept('IPD ชาย')">
+        <button type="button" class="dept-chip" data-dept="IPD ชาย">
           IPD ชาย <span class="cnt" id="chip-cnt-ipdm">0</span>
         </button>
-        <button class="dept-chip" onclick="filterByDept('IPD หญิง')">
+        <button type="button" class="dept-chip" data-dept="IPD หญิง">
           IPD หญิง <span class="cnt" id="chip-cnt-ipdf">0</span>
         </button>
-        <button class="dept-chip" onclick="filterByDept('ER')">
+        <button type="button" class="dept-chip" data-dept="ER">
           ห้องฉุกเฉิน ER <span class="cnt" id="chip-cnt-er">0</span>
         </button>
-        <button class="dept-chip" onclick="filterByDept('LR')">
+        <button type="button" class="dept-chip" data-dept="LR">
           ห้องคลอด LR <span class="cnt" id="chip-cnt-lr">0</span>
         </button>
-        <button class="dept-chip" onclick="loadAllRecords(true)" title="ซิงค์ข้อมูลล่าสุด">
+        <button type="button" class="dept-chip" id="refreshDataBtn" title="ซิงค์ข้อมูลล่าสุด">
           <i class="bi bi-arrow-clockwise"></i> รีเฟรช
         </button>
       </div>
@@ -990,10 +952,10 @@
               </div>
 
               <div class="d-flex gap-2 mt-2">
-                <button class="btn-peach-cta flex-grow-1 justify-content-center" onclick="switchView('add')">
+                <button type="button" class="btn-peach-cta flex-grow-1 justify-content-center" id="panelAddBtn">
                   <i class="bi bi-pencil-square"></i> เริ่มลงทะเบียนขอเลขที่ Dead
                 </button>
-                <button class="btn btn-outline-dark rounded-pill px-4 fw-semibold" onclick="switchView('list')">
+                <button type="button" class="btn btn-outline-dark rounded-pill px-4 fw-semibold" id="panelListBtn">
                   ดูรายการทั้งหมด
                 </button>
               </div>
@@ -1007,7 +969,7 @@
               <div class="panel-title mb-0">รายการลงทะเบียนล่าสุด 5 รายการ</div>
               <div class="small text-muted">คลิก "จัดการทั้งหมด" เพื่อค้นหา แก้ไข หรือลบข้อมูล</div>
             </div>
-            <button class="btn btn-sm btn-dark rounded-pill px-3" onclick="switchView('list')">
+            <button type="button" class="btn btn-sm btn-dark rounded-pill px-3" id="recentManageAllBtn">
               จัดการทั้งหมด <i class="bi bi-arrow-right ms-1"></i>
             </button>
           </div>
@@ -1016,22 +978,222 @@
               <thead>
                 <tr>
                   <th>เลขที่ Dead</th>
-                  <th>วันที่</th>
-                  <th>เวลา</th>
-                  <th>HN</th>
-                  <th>AN</th>
+                  <th>วันที่เสียชีวิต</th>
                   <th>ชื่อ - สกุล</th>
-                  <th>อายุ</th>
                   <th>แผนก</th>
-                  <th>สถานที่ตาย</th>
-                  <th>ชันสูตร</th>
-                  <th>CPR</th>
-                  <th>ประเภทผู้ป่วย</th>
+                  <th>ประเภท</th>
+                </tr>
+              </thead>
+              <tbody id="homeRecentTableBody">
+                <tr><td colspan="5" class="text-center py-4 text-muted">กำลังโหลดข้อมูลจาก Google Sheets...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: ฟอร์มลงทะเบียนผู้เสียชีวิต -->
+      <section id="view-add" style="display:none;">
+        <div class="clean-panel">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pb-3 mb-4 border-bottom">
+            <div>
+              <h4 class="fw-bold mb-1">ลงทะเบียนผู้เสียชีวิต</h4>
+              <p class="text-muted small mb-0">กรอกข้อมูลผู้เสียชีวิตให้ครบถ้วนเพื่อออกเลขที่ Dead อัตโนมัติ (รูปแบบ ลำดับ-ปี พ.ศ.)</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" id="backFromAddBtn">
+              <i class="bi bi-arrow-left"></i> กลับหน้าหลัก
+            </button>
+          </div>
+
+          <form id="addForm">
+            <h6 class="fw-bold mb-3" style="color: var(--teal-deep);"><i class="bi bi-1-circle-fill me-1"></i> ข้อมูลทั่วไป</h6>
+            <div class="form-grid-container">
+              <div class="c-row">
+                <div class="c-col" style="flex: 1.5;">
+                  <label class="c-label">วันที่เสียชีวิต <span class="text-danger">*</span></label>
+                  <input type="date" class="c-input" name="date" required>
+                </div>
+                <div class="c-col" style="flex: 1.5;">
+                  <label class="c-label">เวลาตาย <span class="text-danger">*</span></label>
+                  <input type="time" class="c-input" name="deathTime" required>
+                </div>
+                <div class="c-col" style="flex: 1.5;">
+                  <label class="c-label">HN <span class="text-danger">*</span></label>
+                  <input type="text" class="c-input" name="hn" required>
+                </div>
+                <div class="c-col" style="flex: 1.5;">
+                  <label class="c-label">AN <span class="text-danger">*</span></label>
+                  <input type="text" class="c-input" name="an" required>
+                </div>
+              </div>
+
+              <div class="c-row">
+                <div class="c-col" style="flex: 3;">
+                  <label class="c-label">ชื่อ - สกุล <span class="text-danger">*</span></label>
+                  <input type="text" class="c-input" name="fullName" required>
+                </div>
+                <div class="c-col" style="flex: 1;">
+                  <label class="c-label">อายุ <span class="text-danger">*</span></label>
+                  <div class="d-flex align-items-end">
+                    <input type="number" class="c-input" name="age" required>
+                    <span class="c-unit">ปี</span>
+                  </div>
+                </div>
+                <div class="c-col" style="flex: 2;">
+                  <label class="c-label">แพทย์เวร <span class="text-danger">*</span></label>
+                  <input type="text" class="c-input" name="doctor" list="docListAdd" required>
+                  <datalist id="docListAdd"><option value="พ.วิชยุตม์"><option value="พ.จิรภาพร"></datalist>
+                </div>
+              </div>
+
+              <div class="c-row">
+                <div class="c-col">
+                  <label class="c-label">ที่อยู่ <span class="text-danger">*</span></label>
+                  <input type="text" class="c-input" name="address" required>
+                </div>
+              </div>
+            </div>
+
+            <h6 class="fw-bold mb-3 mt-4" style="color: var(--teal-deep);"><i class="bi bi-2-circle-fill me-1"></i> รายละเอียดการเสียชีวิต</h6>
+            <div class="form-grid-container">
+              <div class="c-row">
+                <div class="c-col" style="flex: 3;">
+                  <label class="c-label">การวินิจฉัย <span class="text-danger">*</span></label>
+                  <input type="text" class="c-input" name="diagnosis" required>
+                </div>
+                <div class="c-col" style="flex: 1;">
+                  <label class="c-label">แผนก <span class="text-danger">*</span></label>
+                  <select class="c-input" name="department" required>
+                    <option value="" disabled selected>เลือก...</option>
+                    <option value="IPD หญิง">IPD หญิง</option>
+                    <option value="IPD ชาย">IPD ชาย</option>
+                    <option value="ER">ER</option>
+                    <option value="LR">LR</option>
+                    <option value="OPD">OPD</option>
+                    <option value="อื่นๆ">อื่นๆ</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="c-row">
+                <div class="c-col">
+                  <label class="c-label">สถานที่ตาย</label>
+                  <div class="c-radio-group">
+                    <label><input type="radio" name="placeDeath" value="ใน รพ." checked> ใน รพ.</label>
+                    <label><input type="radio" name="placeDeath" value="นอก รพ."> นอก รพ.</label>
+                  </div>
+                </div>
+                <div class="c-col">
+                  <label class="c-label">การชันสูตร</label>
+                  <div class="c-radio-group">
+                    <label><input type="radio" name="autopsy" value="มีการชันสูตร"> มีการชันสูตร</label>
+                    <label><input type="radio" name="autopsy" value="ไม่ได้ชันสูตร" checked> ไม่ได้ชันสูตร</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <h6 class="fw-bold mb-3 mt-4" style="color: var(--teal-deep);"><i class="bi bi-3-circle-fill me-1"></i> การดำเนินการ</h6>
+            <div class="form-grid-container">
+              <div class="c-row">
+                <div class="c-col" style="flex: 1;">
+                  <label class="c-label">CPR</label>
+                  <div class="c-radio-group">
+                    <label><input type="radio" name="cpr" value="ได้รับการ CPR"> ได้รับการ CPR</label>
+                    <label><input type="radio" name="cpr" value="ไม่ได้ CPR" checked> ไม่ได้ CPR</label>
+                  </div>
+                </div>
+                <div class="c-col" style="flex: 1.5;">
+                  <label class="c-label">ประเภทผู้ป่วย <span class="text-danger">*</span></label>
+                  <select class="c-input" name="patientType" required>
+                    <option value="" disabled selected>เลือก...</option>
+                    <option value="NR">NR</option>
+                    <option value="ได้รับการ resuscitation แล้วไม่เป็นผล">ได้รับการ resuscitation แล้วไม่เป็นผล</option>
+                    <option value="อื่นๆ">อื่นๆ</option>
+                    <option value="ไม่ระบุ">ไม่ระบุ</option>
+                  </select>
+                </div>
+                <div class="c-col" style="flex: 1.5;">
+                  <label class="c-label">จำหน่ายและนำส่งโดย <span class="text-danger">*</span></label>
+                  <select class="c-input" name="transport" required>
+                    <option value="" disabled selected>เลือก...</option>
+                    <option value="รถญาติมารับศพ">รถญาติมารับศพ</option>
+                    <option value="รถโรงพยาบาลนำส่ง">รถโรงพยาบาลนำส่ง</option>
+                    <option value="รถร้านสังฆภัณฑ์">รถร้านสังฆภัณฑ์</option>
+                    <option value="รถมูลนิธิกู้ภัย">รถมูลนิธิกู้ภัย</option>
+                    <option value="อื่นๆ">อื่นๆ</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="c-row">
+                <div class="c-col">
+                  <label class="c-label">ผู้จำหน่าย <span class="text-danger">*</span></label>
+                  <input type="text" class="c-input" name="discharger" required>
+                </div>
+                <div class="c-col">
+                  <label class="c-label">ผู้รับศพ <span class="text-danger">*</span></label>
+                  <input type="text" class="c-input" name="receiver" required>
+                </div>
+                <div class="c-col">
+                  <label class="c-label">เกี่ยวข้องเป็น <span class="text-danger">*</span></label>
+                  <input type="text" class="c-input" name="relationship" required>
+                </div>
+              </div>
+
+              <div class="c-row">
+                <div class="c-col">
+                  <label class="c-label">หมายเหตุ (ถ้ามี)</label>
+                  <input type="text" class="c-input" name="note">
+                </div>
+              </div>
+            </div>
+
+            <div class="d-grid mt-4">
+              <button type="submit" class="btn btn-primary-theme fs-6">
+                <i class="bi bi-save2-fill me-1"></i> บันทึกข้อมูลลงฐานข้อมูล (ออกเลขที่ Dead อัตโนมัติ)
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- VIEW 3: ทะเบียนและการจัดการ -->
+      <section id="view-list" style="display:none;">
+        <div class="clean-panel">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pb-3 mb-3 border-bottom">
+            <div>
+              <h4 class="fw-bold mb-1">ทะเบียนและการจัดการ</h4>
+              <p class="text-muted small mb-0">ค้นหา ตรวจสอบ แก้ไข ลบ และส่งออกข้อมูลผู้เสียชีวิต</p>
+            </div>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <div class="editorial-search" style="min-width: 260px;">
+                <i class="bi bi-search text-muted"></i>
+                <input type="text" id="searchInput" placeholder="ค้นหาเลขที่ Dead, ชื่อ, HN, แผนก...">
+                <button type="button" class="btn btn-sm p-0 text-muted" id="clearSearchBtn" style="display:none;">
+                  <i class="bi bi-x-circle-fill"></i>
+                </button>
+              </div>
+              <button type="button" class="btn btn-outline-dark rounded-pill px-3 fw-semibold" id="listExportBtn">
+                <i class="bi bi-filetype-csv me-1"></i> Export CSV
+              </button>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table editorial-table align-middle text-nowrap mb-0">
+              <thead>
+                <tr>
+                  <th>เลขที่ Dead</th>
+                  <th>วันที่เสียชีวิต</th>
+                  <th>ชื่อ - สกุล</th>
+                  <th>แผนก</th>
+                  <th>ประเภท</th>
                   <th class="text-center">จัดการ</th>
                 </tr>
               </thead>
               <tbody id="registryTableBody">
-                <tr><td colspan="13" class="text-center py-5 text-muted"><div class="spinner-border spinner-border-sm text-secondary me-2"></div> กำลังโหลดข้อมูล...</td></tr>
+                <tr><td colspan="6" class="text-center py-5 text-muted"><div class="spinner-border spinner-border-sm text-secondary me-2"></div> กำลังโหลดข้อมูล...</td></tr>
               </tbody>
             </table>
           </div>
@@ -1043,19 +1205,19 @@
 
   <!-- Mobile Bottom Navigation Bar -->
   <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
-    <button class="m-nav-btn active" id="mob-home" onclick="switchView('home')">
+    <button type="button" class="m-nav-btn active" id="mob-home" data-view="home">
       <i class="bi bi-house-door-fill"></i>
       <span>หน้าหลัก</span>
     </button>
-    <button class="m-nav-btn" id="mob-add" onclick="switchView('add')">
+    <button type="button" class="m-nav-btn" id="mob-add" data-view="add">
       <i class="bi bi-plus-circle-fill"></i>
       <span>ลงทะเบียน</span>
     </button>
-    <button class="m-nav-btn" id="mob-list" onclick="switchView('list')">
+    <button type="button" class="m-nav-btn" id="mob-list" data-view="list">
       <i class="bi bi-table"></i>
       <span>ทะเบียน</span>
     </button>
-    <button class="m-nav-btn" onclick="openExportModal()">
+    <button type="button" class="m-nav-btn" id="mob-export-btn">
       <i class="bi bi-download"></i>
       <span>Export</span>
     </button>
@@ -1070,7 +1232,7 @@
           <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
         </div>
         <div class="modal-body p-4 bg-white">
-          <form id="exportForm" onsubmit="handleExport(event)">
+          <form id="exportForm">
             <div class="form-grid-container mb-0">
               <div class="c-row">
                 <div class="c-col">
@@ -1116,7 +1278,7 @@
           <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
         </div>
         <div class="modal-body p-4 bg-white">
-          <form id="editForm" onsubmit="handleFormSubmit(event, 'update')">
+          <form id="editForm">
             <input type="hidden" name="editId" id="edit_id">
             <div class="form-grid-container mb-0">
               <div class="c-row">
@@ -1188,667 +1350,662 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   <script>
-    // =========================================================================
-    // เชื่อมต่อ Google Apps Script Web App + Fallback อ่าน Google Sheet โดยตรง
-    // =========================================================================
-    const GAS_API_URL = "https://script.google.com/macros/s/AKfycbyYNGs5fwqWQPjug0WQNvvcQt7vBp9oQ0QtcTQ4iv3piREswdTtvz-OaT7xsXK2zoQ/exec";
-    const SHEET_ID = "1zugJdZM-k6ISqow-p3vACiX8bCQ-7j_NCd1zFmd1FE4";
-    const SHEET_GID = "0";
-    const SHEET_DIRECT_URL = `https://docs.google.com/spreadsheets/d/1zugJdZM-k6ISqow-p3vACiX8bCQ-7j_NCd1zFmd1FE4/edit?gid=0#gid=0`;
+    (function() {
+      const GAS_API_URL = "https://script.google.com/macros/s/AKfycbxna77EwmtfMFmJwGk6YOnQaipMe9mgvcOZvNHEqQ3HNeNCqtEc4_yO44-vnzC64kY/exec";
+      const SHEET_ID = "1zugJdZM-k6ISqow-p3vACiX8bCQ-7j_NCd1zFmd1FE4";
+      const SHEET_GID = "0";
+      const SHEET_DIRECT_URL = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/edit?gid=" + SHEET_GID + "#gid=" + SHEET_GID;
 
-    let allRecords = [];
-    let trendChart = null;
+      let allRecords = [];
+      let trendChart = null;
 
-    document.addEventListener('DOMContentLoaded', () => {
-      try { showPdpaPopup(); } catch (e) { console.warn('PDPA popup error:', e); }
-      try { resetAddFormDateTime(); } catch (e) { console.warn(e); }
-      loadAllRecords(false);
-    });
-
-    function resetAddFormDateTime() {
-      const today = new Date().toISOString().split('T')[0];
-      const now = new Date().toLocaleTimeString('en-GB', { hour: "2-digit", minute: "2-digit" });
-      const dateInput = document.querySelector('#addForm input[name="date"]');
-      const timeInput = document.querySelector('#addForm input[name="deathTime"]');
-      if (dateInput) dateInput.value = today;
-      if (timeInput) timeInput.value = now;
-    }
-
-    function showPdpaPopup() {
-      Swal.fire({
-        title: '<span style="color:#182328; font-size:1.3rem; font-weight:700;"><i class="bi bi-shield-exclamation text-warning me-2"></i>คำเตือนการคุ้มครองข้อมูลส่วนบุคคล (PDPA)</span>',
-        html: `
-          <div class="pdpa-warning-box">
-            "การนำชุดข้อมูล <strong>ชื่อ นามสกุล อายุ ที่อยู่ และผลการวินิจฉัยโรค</strong> ของผู้อื่นไปเผยแพร่โดยไม่ได้รับอนุญาต ถือเป็นการละเมิดกฎหมายอย่างร้ายแรง เนื่องจากเป็นการนำข้อมูลส่วนบุคคลทั่วไปมารวมกับ <strong>&ldquo;ข้อมูลสุขภาพ&rdquo;</strong> ซึ่งเป็นข้อมูลส่วนบุคคลอ่อนไหว (Sensitive Data) ตาม <strong>มาตรา 26 แห่ง พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA)</strong> และยังอาจผิดกฎหมายเฉพาะด้านสาธารณสุขร่วมด้วย"
-          </div>
-          <div class="mt-3 small text-muted">
-            สำหรับใช้ในการปฏิบัติงานภายในโรงพยาบาลคอนสารเท่านั้น
-          </div>
-        `,
-        confirmButtonText: '<i class="bi bi-check-circle-fill me-1"></i> รับทราบและปฏิบัติตามอย่างเคร่งครัด',
-        confirmButtonColor: '#182328',
-        allowOutsideClick: false,
-        customClass: {
-          popup: 'pdpa-swal-popup'
-        }
-      });
-    }
-
-    function switchView(viewName) {
-      ['home', 'add', 'list'].forEach(v => {
-        document.getElementById('view-' + v).style.display = (v === viewName) ? 'block' : 'none';
-        const tBtn = document.getElementById('top-' + v);
-        const mBtn = document.getElementById('mob-' + v);
-        if (tBtn) tBtn.classList.toggle('active', v === viewName);
-        if (mBtn) mBtn.classList.toggle('active', v === viewName);
-      });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function focusGlobalSearch() {
-      switchView('list');
-      setTimeout(() => {
-        const input = document.getElementById('searchInput');
-        if (input) input.focus();
-      }, 150);
-    }
-
-    const pad2 = n => String(n).padStart(2, '0');
-    const toBE = y => (y < 2400 ? y + 543 : y);   // ปีในชีตเป็น พ.ศ. อยู่แล้ว (เช่น 2569) จึงไม่บวกซ้ำ
-
-    // แปลงวันที่ให้เป็น dd/mm/พ.ศ. อย่างสม่ำเสมอ
-    function formatThaiDateValue(val) {
-      if (val === null || val === undefined || val === '') return '';
-
-      // Date object (จาก GViz)
-      if (val instanceof Date) {
-        if (isNaN(val.getTime())) return '';
-        return `${pad2(val.getDate())}/${pad2(val.getMonth() + 1)}/${toBE(val.getFullYear())}`;
-      }
-
-      const str = String(val).trim();
-
-      // รูปแบบ Date(2569,10,30) ที่ GViz บางครั้งส่งเป็นข้อความ
-      let m = str.match(/^Date\((\d+),\s*(\d+),\s*(\d+)/);
-      if (m) return `${pad2(m[3])}/${pad2(+m[2] + 1)}/${toBE(+m[1])}`;
-
-      // ISO จาก Apps Script เช่น 2569-11-29T17:00:00.000Z (UTC) -> เวลาไทย +7
-      if (/^\d{4}-\d{2}-\d{2}T/.test(str)) {
-        const d = new Date(str);
-        if (!isNaN(d.getTime())) {
-          const t = new Date(d.getTime() + 7 * 3600 * 1000);
-          return `${pad2(t.getUTCDate())}/${pad2(t.getUTCMonth() + 1)}/${toBE(t.getUTCFullYear())}`;
-        }
-      }
-
-      // dd/mm/yyyy
-      m = str.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
-      if (m) return `${pad2(m[1])}/${pad2(m[2])}/${toBE(+m[3])}`;
-
-      return str;
-    }
-
-    // แปลงเวลาให้เป็น HH:mm
-    function formatTimeValue(val) {
-      if (val === null || val === undefined || val === '') return '';
-      if (Array.isArray(val)) return `${pad2(val[0])}:${pad2(val[1] || 0)}`;        // timeofday ของ GViz
-      if (val instanceof Date) return `${pad2(val.getHours())}:${pad2(val.getMinutes())}`;
-      const str = String(val).trim();
-      // ISO ของเวลาในชีต (วันที่ 1899/1900) ให้แปลงตามเขตเวลา Asia/Bangkok
-      if (/^(1899|1900)-\d{2}-\d{2}T/.test(str)) {
-        const d = new Date(str);
-        if (!isNaN(d.getTime())) return d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Bangkok' });
-      }
-      const match = str.match(/(\d{1,2})[:.](\d{2})/);
-      if (match) return `${pad2(match[1])}:${match[2]}`;
-      return str;
-    }
-
-    // ลำดับคอลัมน์ในชีต (ตามหัวตารางจริง) — ใช้อ่านตามตำแหน่ง ไม่ขึ้นกับตัวสะกดหัวคอลัมน์
-    const SHEET_COLUMNS = ['id', 'date', 'hn', 'an', 'fullName', 'age', 'address', 'diagnosis', 'dept',
-      'placeDeath', 'autopsy', 'deathTime', 'doctor', 'cpr', 'patientType', 'transport', 'note',
-      'discharger', 'receiver', 'relationship'];
-
-    // ทำความสะอาดออบเจกต์ข้อมูลให้ตรงฟิลด์ทั้งหมด (รองรับชื่อคีย์ได้หลายแบบ)
-    function normalizeRecord(raw) {
-      const r = {};
-      Object.keys(raw).forEach(k => { r[k.replace(/\s+/g, '')] = raw[k]; });
-      const g = (...names) => {
-        for (const n of names) {
-          const v = r[n.replace(/\s+/g, '')];
-          if (v !== undefined && v !== null && v !== '') return v;
-        }
-        return '';
-      };
-      const txt = v => String(v ?? '').trim();
-      return {
-        id: txt(g('id', 'เลขที่ Dead', 'deadId', 'ลำดับ')),
-        date: formatThaiDateValue(g('date', 'วันที่', 'วันที่เสียชีวิต', 'ว.ด.ป')),
-        deathTime: formatTimeValue(g('deathTime', 'time', 'เวลา', 'เวลาตาย')),
-        hn: txt(g('hn', 'HN')),
-        an: txt(g('an', 'AN', 'AN(case admit)')),
-        fullName: txt(g('fullName', 'name', 'ชื่อ-สกุล', 'ชื่อ - สกุล')),
-        age: txt(g('age', 'อายุ', 'อายุ(ปี)')),
-        address: txt(g('address', 'ที่อยู่')),
-        diagnosis: txt(g('diagnosis', 'การวินิจฉัย')),
-        dept: txt(g('dept', 'department', 'แผนก')),
-        placeDeath: txt(g('placeDeath', 'สถานที่ตาย')),
-        autopsy: txt(g('autopsy', 'ชันสูตร', 'การชันสูตร')),
-        cpr: txt(g('cpr', 'CPR', 'กิจกรรม CPR', 'กิจกรรมCPR')),
-        doctor: txt(g('doctor', 'แพทย์เวร', 'แพทย์')),
-        patientType: txt(g('patientType', 'ประเภทผู้ป่วย', 'ประเภท')),
-        transport: txt(g('transport', 'การนำส่ง', 'จำหน่ายและนำส่งโดย')),
-        discharger: txt(g('discharger', 'ผู้จำหน่าย')),
-        receiver: txt(g('receiver', 'ผู้รับศพ')),
-        relationship: txt(g('relationship', 'ความสัมพันธ์', 'เกี่ยวข้องเป็น')),
-        note: txt(g('note', 'หมายเหตุ'))
-      };
-    }
-
-    // อ่านตรงจาก Google Sheet (GViz JSONP) — แผ่นงานต้องแชร์เป็น "ทุกคนที่มีลิงก์ดูได้"
-    function fetchFromGoogleSheetGviz() {
-      return new Promise((resolve, reject) => {
-        const cbName = '__gvizCb_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
-        const script = document.createElement('script');
-        const timeout = setTimeout(() => {
-          cleanup();
-          reject(new Error('หมดเวลาการเชื่อมต่อ Google Sheet'));
-        }, 12000);
-
-        function cleanup() {
-          clearTimeout(timeout);
-          delete window[cbName];
-          if (script.parentNode) script.parentNode.removeChild(script);
-        }
-
-        window[cbName] = function (resp) {
-          cleanup();
-          try {
-            if (!resp || resp.status === 'error' || !resp.table) {
-              const m = resp && resp.errors && resp.errors[0] && (resp.errors[0].detailed_message || resp.errors[0].message);
-              throw new Error(m || 'Google Sheet ไม่อนุญาตให้อ่านข้อมูล (ตรวจสอบการแชร์)');
-            }
-            const rows = resp.table.rows || [];
-            const numericKeys = ['hn', 'an', 'age'];
-            const mapped = rows.map(r => {
-              const cells = r.c || [];
-              const obj = {};
-              SHEET_COLUMNS.forEach((key, idx) => {
-                const cell = cells[idx];
-                if (!cell) { obj[key] = ''; return; }
-                if (numericKeys.includes(key) && typeof cell.v === 'number') obj[key] = String(cell.v);   // กัน HN เป็น 116,729
-                else obj[key] = (cell.f !== undefined && cell.f !== null && cell.f !== '') ? cell.f : (cell.v ?? '');
-              });
-              return normalizeRecord(obj);
-            }).filter(item => item.id || item.fullName);
-
-            resolve(mapped.reverse());   // ล่าสุดขึ้นก่อน
-          } catch (err) {
-            reject(err);
-          }
-        };
-
-        script.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?gid=${SHEET_GID}&headers=1&tqx=responseHandler:${cbName}&_t=${Date.now()}`;
-        script.onerror = () => {
-          cleanup();
-          reject(new Error('ไม่สามารถอ่านข้อมูลจาก Google Sheet โดยตรงได้'));
-        };
-        document.body.appendChild(script);
-      });
-    }
-
-    async function callGasApi(action, data = null) {
-      if (action === 'getAll') {
-        const errors = [];
-
-        // 1) Apps Script Web App
-        try {
-          const ctrl = new AbortController();
-          const timer = setTimeout(() => ctrl.abort(), 20000);
-          const res = await fetch(`${GAS_API_URL}?action=getAll&_t=${Date.now()}`, { cache: 'no-store', signal: ctrl.signal });
-          clearTimeout(timer);
-          const text = await res.text();
-          let json;
-          try { json = JSON.parse(text); }
-          catch (e) { throw new Error('Apps Script ไม่ได้ส่ง JSON กลับมา (ตรวจสอบว่า Deploy เป็น Web app และตั้งสิทธิ์ "Anyone")'); }
-          if (!(json && json.success && Array.isArray(json.data))) throw new Error((json && json.error) || 'Apps Script ตอบกลับไม่ถูกต้อง');
-          const recs = json.data.map(normalizeRecord).filter(item => item.id || item.fullName);
-          if (!recordsLookValid(recs)) throw new Error('ข้อมูลจาก Apps Script จับคอลัมน์ไม่ตรง (ควรใช้ Code.gs ฉบับใหม่)');
-          window.__dataSource = 'Apps Script';
-          return recs;
-        } catch (e) { errors.push('Apps Script: ' + e.message); console.warn(e); }
-
-        // 2) อ่านตรงจากชีต
-        try {
-          const recs = await fetchFromGoogleSheetGviz();
-          window.__dataSource = 'Google Sheet โดยตรง';
-          return recs;
-        } catch (e) { errors.push('Google Sheet: ' + e.message); console.warn(e); }
-
-        throw new Error(errors.join(' | '));
-      } else {
-        const res = await fetch(GAS_API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: action, data: data })
+      function bindEvents() {
+        document.querySelectorAll('[data-view]').forEach(btn => {
+          btn.addEventListener('click', () => switchView(btn.getAttribute('data-view')));
         });
-        const json = await res.json();
-        if (!json.success) throw new Error(json.error || 'เกิดข้อผิดพลาดในการบันทึกข้อมูล');
-        return json.data;
-      }
-    }
 
-    async function loadAllRecords(showOverlay = false) {
-      const tbody = document.getElementById('registryTableBody');
-      const homeTbody = document.getElementById('homeRecentTableBody');
-      document.getElementById('syncStatusText').innerText = 'กำลังซิงค์ข้อมูลจาก Google Sheets...';
-      if (showOverlay) document.getElementById('loading').style.display = 'flex';
+        const brandBtn = document.getElementById('brandHomeBtn');
+        if (brandBtn) brandBtn.addEventListener('click', () => switchView('home'));
 
-      try {
-        const records = await callGasApi('getAll');
-        allRecords = Array.isArray(records) ? records : [];
-        document.getElementById('syncStatusText').innerText = `เชื่อมต่อ Google Sheets เรียบร้อย (${allRecords.length} รายการ • ${window.__dataSource || ''})`;
-        renderTables();
-        updateDashboard();
-      } catch (err) {
-        console.error(err);
-        document.getElementById('syncStatusText').innerText = 'ตรวจสอบสิทธิ์การเข้าถึง Google Sheets';
-        const msg = `<tr><td colspan="13" class="text-center py-4 text-danger">${err.message} — <a href="${SHEET_DIRECT_URL}" target="_blank">เปิดชีตตรวจสอบ</a></td></tr>`;
-        if (tbody) tbody.innerHTML = msg;
-        if (homeTbody) homeTbody.innerHTML = `<tr><td colspan="5" class="text-center py-4 text-danger">${err.message}</td></tr>`;
-      } finally {
-        if (showOverlay) document.getElementById('loading').style.display = 'none';
-      }
-    }
+        const headerNewRegBtn = document.getElementById('headerNewRegBtn');
+        if (headerNewRegBtn) headerNewRegBtn.addEventListener('click', () => switchView('add'));
 
-    function recordsLookValid(recs) {
-      if (!recs.length) return true;
-      const bad = recs.filter(r => /รพ\./.test(r.dept) || /^\d+$/.test(r.fullName)).length;
-      return bad / recs.length < 0.3;
-    }
+        const heroAddBtn = document.getElementById('heroAddBtn');
+        if (heroAddBtn) heroAddBtn.addEventListener('click', () => switchView('add'));
 
-    const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const heroListBtn = document.getElementById('heroListBtn');
+        if (heroListBtn) heroListBtn.addEventListener('click', () => switchView('list'));
 
-    function renderTables() {
-      const tbody = document.getElementById('registryTableBody');
-      const homeTbody = document.getElementById('homeRecentTableBody');
+        const panelAddBtn = document.getElementById('panelAddBtn');
+        if (panelAddBtn) panelAddBtn.addEventListener('click', () => switchView('add'));
 
-      if (allRecords.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="13" class="text-center py-4 text-muted">ไม่พบข้อมูลในระบบ</td></tr>';
-        homeTbody.innerHTML = '<tr><td colspan="5" class="text-center py-4 text-muted">ยังไม่มีข้อมูลในระบบ</td></tr>';
-        return;
-      }
+        const panelListBtn = document.getElementById('panelListBtn');
+        if (panelListBtn) panelListBtn.addEventListener('click', () => switchView('list'));
 
-      let regHtml = '';
-      let homeHtml = '';
-      allRecords.forEach((rec, i) => {
-        const cprBadge = rec.cpr === 'ได้รับการ CPR'
-          ? '<span class="badge rounded-pill bg-danger-subtle text-danger-emphasis">ได้รับ CPR</span>'
-          : '<span class="text-muted">ไม่ได้ CPR</span>';
-        const autopsyBadge = rec.autopsy === 'มีการชันสูตร'
-          ? '<span class="badge rounded-pill bg-warning-subtle text-warning-emphasis">ชันสูตร</span>'
-          : '<span class="text-muted">-</span>';
+        const recentManageAllBtn = document.getElementById('recentManageAllBtn');
+        if (recentManageAllBtn) recentManageAllBtn.addEventListener('click', () => switchView('list'));
 
-        regHtml += `
-          <tr>
-            <td class="fw-bold font-mono" style="color: var(--teal-deep);">${esc(rec.id)}</td>
-            <td>${esc(rec.date)}</td>
-            <td>${esc(rec.deathTime)}</td>
-            <td>${esc(rec.hn)}</td>
-            <td>${esc(rec.an)}</td>
-            <td class="fw-semibold">${esc(rec.fullName)}</td>
-            <td>${esc(rec.age)}</td>
-            <td><span class="badge rounded-pill text-dark border" style="background: var(--bg-cream);">${esc(rec.dept)}</span></td>
-            <td>${esc(rec.placeDeath)}</td>
-            <td>${autopsyBadge}</td>
-            <td>${cprBadge}</td>
-            <td>${esc(rec.patientType)}</td>
-            <td class="text-center">
-              <button class="btn btn-sm btn-light border rounded-pill px-2 text-secondary me-1" onclick="showDetail(${i})" title="ดูรายละเอียด"><i class="bi bi-eye-fill"></i></button>
-              <button class="btn btn-sm btn-light border rounded-pill px-2 text-primary me-1" onclick="openEditModal(${i})" title="แก้ไข"><i class="bi bi-pencil-fill"></i></button>
-              <button class="btn btn-sm btn-light border rounded-pill px-2 text-danger" onclick="confirmDelete('${esc(rec.id)}')" title="ลบ"><i class="bi bi-trash-fill"></i></button>
-            </td>
-          </tr>`;
+        const backFromAddBtn = document.getElementById('backFromAddBtn');
+        if (backFromAddBtn) backFromAddBtn.addEventListener('click', () => switchView('home'));
 
-        if (i < 5) {
-          homeHtml += `
-            <tr>
-              <td class="font-mono fw-bold" style="color: var(--teal-deep);">${esc(rec.id)}</td>
-              <td>${esc(rec.date)}</td>
-              <td class="fw-semibold">${esc(rec.fullName)}</td>
-              <td><span class="badge rounded-pill text-dark border" style="background: var(--bg-cream);">${esc(rec.dept)}</span></td>
-              <td class="small text-muted">${esc(rec.patientType)}</td>
-            </tr>`;
-        }
-      });
-      tbody.innerHTML = regHtml;
-      homeTbody.innerHTML = homeHtml;
-      if (document.getElementById('searchInput').value) filterTable();
-    }
+        const headerSearchBtn = document.getElementById('headerSearchBtn');
+        if (headerSearchBtn) headerSearchBtn.addEventListener('click', focusGlobalSearch);
 
-    // ดูรายละเอียดครบทุกช่อง
-    function showDetail(i) {
-      const r = allRecords[i];
-      if (!r) return;
-      const rows = [
-        ['เลขที่ Dead', r.id], ['วันที่ / เวลาตาย', `${r.date} ${r.deathTime}`.trim()], ['HN / AN', `${r.hn} / ${r.an || '-'}`],
-        ['ชื่อ-สกุล', r.fullName], ['อายุ', r.age ? r.age + ' ปี' : ''], ['ที่อยู่', r.address], ['การวินิจฉัย', r.diagnosis],
-        ['แผนก', r.dept], ['สถานที่ตาย', r.placeDeath], ['การชันสูตร', r.autopsy], ['กิจกรรม CPR', r.cpr],
-        ['แพทย์เวร', r.doctor], ['ประเภทผู้ป่วย', r.patientType], ['จำหน่ายและนำส่งโดย', r.transport],
-        ['ผู้จำหน่าย', r.discharger], ['ผู้รับศพ', r.receiver], ['เกี่ยวข้องเป็น', r.relationship], ['หมายเหตุ', r.note]
-      ];
-      const html = '<div class="text-start" style="font-size:1rem;">' + rows.map(([k, v]) =>
-        `<div class="d-flex border-bottom py-1"><div class="text-muted" style="width:38%;flex:none;">${k}</div><div class="fw-semibold" style="word-break:break-word;">${esc(v) || '-'}</div></div>`
-      ).join('') + '</div>';
-      Swal.fire({ title: 'รายละเอียดผู้เสียชีวิต', html, width: 640, confirmButtonColor: '#182328', confirmButtonText: 'ปิด' });
-    }
+        const headerPdpaBtn = document.getElementById('headerPdpaBtn');
+        if (headerPdpaBtn) headerPdpaBtn.addEventListener('click', showPdpaPopup);
 
-    function updateDashboard() {
-      const total = allRecords.length;
-      const latestId = total > 0 ? allRecords[0].id : '-';
+        const refreshDataBtn = document.getElementById('refreshDataBtn');
+        if (refreshDataBtn) refreshDataBtn.addEventListener('click', () => loadAllRecords(true));
 
-      const now = new Date();
-      const curM = now.getMonth() + 1;
-      const curY = now.getFullYear() + 543;
+        ['top-export-btn', 'listExportBtn', 'mob-export-btn'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener('click', openExportModal);
+        });
 
-      let monthCount = 0;
-      let inHosp = 0;
-      let outHosp = 0;
-      let cprCount = 0;
-      let autopsyCount = 0;
-      const deptCount = { 'IPD ชาย': 0, 'IPD หญิง': 0, 'ER': 0, 'LR': 0 };
-      const monthlyBuckets = [0, 0, 0, 0, 0, 0];
+        document.querySelectorAll('.dept-chip[data-dept]').forEach(chip => {
+          chip.addEventListener('click', () => filterByDept(chip.getAttribute('data-dept')));
+        });
 
-      allRecords.forEach(r => {
-        if (r.placeDeath === 'ใน รพ.') inHosp++;
-        else if (r.placeDeath === 'นอก รพ.') outHosp++;
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput) searchInput.addEventListener('input', filterTable);
 
-        if (r.cpr === 'ได้รับการ CPR') cprCount++;
-        if (r.autopsy === 'มีการชันสูตร') autopsyCount++;
-        if (deptCount[r.dept] !== undefined) deptCount[r.dept]++;
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+        if (clearSearchBtn) clearSearchBtn.addEventListener('click', clearSearchInput);
 
-        if (r.date && r.date.includes('/')) {
-          const p = r.date.split('/');
-          const m = parseInt(p[1], 10);
-          const y = parseInt(p[2], 10);
-          if (m === curM && y === curY) monthCount++;
+        const addForm = document.getElementById('addForm');
+        if (addForm) addForm.addEventListener('submit', e => handleFormSubmit(e, 'add'));
 
-          const diffMonths = (curY - y) * 12 + (curM - m);
-          if (diffMonths >= 0 && diffMonths < 6) {
-            monthlyBuckets[5 - diffMonths]++;
-          }
-        }
-      });
+        const editForm = document.getElementById('editForm');
+        if (editForm) editForm.addEventListener('submit', e => handleFormSubmit(e, 'update'));
 
-      document.getElementById('dashLatestId').innerText = latestId;
-      document.getElementById('dashMonthCount').innerText = monthCount;
-      document.getElementById('dashTotalCount').innerText = total;
-      document.getElementById('heroTotalBadge').innerText = `${total} ราย`;
-      document.getElementById('dashInHospCount').innerText = `${inHosp} ราย`;
-      document.getElementById('dashOutHospCount').innerText = `${outHosp} ราย`;
-      document.getElementById('dashCprCount').innerText = `${cprCount} ราย`;
-      document.getElementById('dashAutopsyCount').innerText = `${autopsyCount} ราย`;
+        const exportForm = document.getElementById('exportForm');
+        if (exportForm) exportForm.addEventListener('submit', handleExport);
 
-      document.getElementById('chip-cnt-ipdm').innerText = deptCount['IPD ชาย'];
-      document.getElementById('chip-cnt-ipdf').innerText = deptCount['IPD หญิง'];
-      document.getElementById('chip-cnt-er').innerText = deptCount['ER'];
-      document.getElementById('chip-cnt-lr').innerText = deptCount['LR'];
-
-      document.getElementById('dashLastUpdated').innerText = 'อัปเดต ' + now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.';
-
-      renderTrendChart(monthlyBuckets);
-    }
-
-    function renderTrendChart(buckets) {
-      const ctx = document.getElementById('monthlyTrendChart');
-      if (!ctx) return;
-
-      const thaiShortMonths = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
-      const labels = [];
-      const now = new Date();
-      for (let i = 5; i >= 0; i--) {
-        const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
-        labels.push(thaiShortMonths[d.getMonth()]);
-      }
-
-      if (trendChart) trendChart.destroy();
-      trendChart = new Chart(ctx, {
-        type: 'line',
-        data: {
-          labels: labels,
-          datasets: [{
-            data: buckets,
-            borderColor: '#287B94',
-            backgroundColor: 'rgba(244, 196, 174, 0.45)',
-            borderWidth: 2.5,
-            tension: 0.38,
-            fill: true,
-            pointRadius: 3.5,
-            pointBackgroundColor: '#182328'
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
-          scales: {
-            x: { ticks: { color: '#52646D', font: { size: 11 } }, grid: { display: false } },
-            y: { beginAtZero: true, ticks: { color: '#52646D', font: { size: 11 }, stepSize: 1 }, grid: { color: 'rgba(24,35,40,0.06)' } }
-          }
-        }
-      });
-    }
-
-    async function handleFormSubmit(e, type) {
-      e.preventDefault();
-      document.getElementById('loading').style.display = 'flex';
-      const form = e.target;
-      const formData = new FormData(form);
-      const formObject = {};
-      formData.forEach((v, k) => formObject[k] = v);
-
-      try {
-        if (type === 'add') {
-          const res = await callGasApi('add', formObject);
-          document.getElementById('loading').style.display = 'none';
-          document.getElementById('addForm').reset();
-          resetAddFormDateTime();
-
-          await Swal.fire({
-            title: 'บันทึกสำเร็จ',
-            html: `เลขที่ Dead: <b style="color:#287B94; font-size:1.3rem;">${res.id || ''}</b><br>ชื่อผู้ป่วย: ${res.name || formObject.fullName || ''}`,
-            icon: 'success',
-            confirmButtonColor: '#182328',
-            confirmButtonText: 'ไปยังทะเบียนและการจัดการ'
+        // Event delegation สำหรับปุ่มแก้ไข/ลบในตาราง
+        const registryTableBody = document.getElementById('registryTableBody');
+        if (registryTableBody) {
+          registryTableBody.addEventListener('click', e => {
+            const editBtn = e.target.closest('.btn-edit-record');
+            if (editBtn) {
+              const idx = parseInt(editBtn.getAttribute('data-index'), 10);
+              openEditModal(idx);
+              return;
+            }
+            const delBtn = e.target.closest('.btn-delete-record');
+            if (delBtn) {
+              const id = delBtn.getAttribute('data-id');
+              confirmDelete(id);
+            }
           });
-
-          await loadAllRecords(false);
-          switchView('list');
-
-        } else if (type === 'update') {
-          const msg = await callGasApi('update', formObject);
-          document.getElementById('loading').style.display = 'none';
-          bootstrap.Modal.getInstance(document.getElementById('editModal')).hide();
-          Swal.fire({ title: 'เรียบร้อย', text: typeof msg === 'string' ? msg : 'อัปเดตข้อมูลเรียบร้อย', icon: 'success', confirmButtonColor: '#182328' });
-          await loadAllRecords(false);
-        }
-      } catch (err) {
-        document.getElementById('loading').style.display = 'none';
-        Swal.fire({ title: 'เกิดข้อผิดพลาด', text: err.message, icon: 'error', confirmButtonColor: '#182328' });
-      }
-    }
-
-    function openEditModal(i) {
-      const r = allRecords[i];
-      if (!r) return;
-      document.getElementById('edit_id').value = r.id;
-      document.getElementById('edit_id_show').value = r.id;
-      document.getElementById('edit_hn').value = r.hn;
-      document.getElementById('edit_an').value = r.an;
-      document.getElementById('edit_fullName').value = r.fullName;
-      document.getElementById('edit_age').value = r.age;
-      document.getElementById('edit_address').value = r.address;
-      document.getElementById('edit_diagnosis').value = r.diagnosis;
-      document.getElementById('edit_department').value = r.dept;
-      document.getElementById('edit_doctor').value = r.doctor;
-      document.getElementById('edit_patientType').value = r.patientType;
-      document.getElementById('edit_transport').value = r.transport;
-      document.getElementById('edit_note').value = r.note;
-      document.getElementById('edit_deathTime').value = r.deathTime;
-      document.getElementById('edit_discharger').value = r.discharger || '';
-      document.getElementById('edit_receiver').value = r.receiver || '';
-      document.getElementById('edit_relationship').value = r.relationship || '';
-
-      if (r.date) {
-        const parts = r.date.split('/');
-        if (parts.length === 3) {
-          document.getElementById('edit_date').value = (parseInt(parts[2], 10) - 543) + '-' + parts[1].padStart(2, '0') + '-' + parts[0].padStart(2, '0');
         }
       }
-      setEditRadio('placeDeath', r.placeDeath);
-      setEditRadio('autopsy', r.autopsy);
-      setEditRadio('cpr', r.cpr);
-      new bootstrap.Modal(document.getElementById('editModal')).show();
-    }
 
-    function setEditRadio(name, val) {
-      document.querySelectorAll(`#editForm input[name="${name}"]`).forEach(el => {
-        el.checked = (el.value === val);
-      });
-    }
+      function resetAddFormDateTime() {
+        const today = new Date().toISOString().split('T')[0];
+        const now = new Date().toLocaleTimeString('en-GB', { hour: "2-digit", minute: "2-digit" });
+        const dateInput = document.querySelector('#addForm input[name="date"]');
+        const timeInput = document.querySelector('#addForm input[name="deathTime"]');
+        if (dateInput) dateInput.value = today;
+        if (timeInput) timeInput.value = now;
+      }
 
-    function confirmDelete(id) {
-      Swal.fire({
-        title: 'ยืนยันการลบข้อมูล?',
-        text: "ข้อมูลเลขที่ Dead " + id + " จะถูกลบอย่างถาวร",
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonColor: '#dc3545',
-        cancelButtonColor: '#f8f9fa',
-        confirmButtonText: 'ลบข้อมูล',
-        cancelButtonText: '<span class="text-dark">ยกเลิก</span>'
-      }).then(async (res) => {
-        if (res.isConfirmed) {
-          document.getElementById('loading').style.display = 'flex';
+      function showPdpaPopup() {
+        if (typeof Swal === 'undefined') return;
+        Swal.fire({
+          title: '<span style="color:#182328; font-size:1.25rem; font-weight:700;"><i class="bi bi-shield-exclamation text-warning me-2"></i>คำเตือนการคุ้มครองข้อมูลส่วนบุคคล (PDPA)</span>',
+          html: `
+            <div class="pdpa-warning-box">
+              "การนำชุดข้อมูล <strong>ชื่อ นามสกุล อายุ ที่อยู่ และผลการวินิจฉัยโรค</strong> ของผู้อื่นไปเผยแพร่โดยไม่ได้รับอนุญาต ถือเป็นการละเมิดกฎหมายอย่างร้ายแรง เนื่องจากเป็นการนำข้อมูลส่วนบุคคลทั่วไปมารวมกับ <strong>&ldquo;ข้อมูลสุขภาพ&rdquo;</strong> ซึ่งเป็นข้อมูลส่วนบุคคลอ่อนไหว (Sensitive Data) ตาม <strong>มาตรา 26 แห่ง พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA)</strong> และยังอาจผิดกฎหมายเฉพาะด้านสาธารณสุขร่วมด้วย"
+            </div>
+            <div class="mt-3 small text-muted">
+              สำหรับใช้ในการปฏิบัติงานภายในโรงพยาบาลคอนสารเท่านั้น
+            </div>
+          `,
+          confirmButtonText: '<i class="bi bi-check-circle-fill me-1"></i> รับทราบและปฏิบัติตามอย่างเคร่งครัด',
+          confirmButtonColor: '#182328',
+          allowOutsideClick: true,
+          customClass: { popup: 'pdpa-swal-popup' }
+        });
+      }
+
+      function switchView(viewName) {
+        ['home', 'add', 'list'].forEach(v => {
+          const sec = document.getElementById('view-' + v);
+          if (sec) sec.style.display = (v === viewName) ? 'block' : 'none';
+          const tBtn = document.getElementById('top-' + v);
+          const mBtn = document.getElementById('mob-' + v);
+          if (tBtn) tBtn.classList.toggle('active', v === viewName);
+          if (mBtn) mBtn.classList.toggle('active', v === viewName);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function focusGlobalSearch() {
+        switchView('list');
+        setTimeout(() => {
+          const input = document.getElementById('searchInput');
+          if (input) input.focus();
+        }, 150);
+      }
+
+      function formatThaiDateValue(val) {
+        if (!val) return '';
+        if (typeof val === 'string' && val.includes('/')) {
+          return val.trim();
+        }
+        const d = new Date(val);
+        if (!isNaN(d.getTime())) {
+          const day = String(d.getDate()).padStart(2, '0');
+          const month = String(d.getMonth() + 1).padStart(2, '0');
+          const yearBE = d.getFullYear() + 543;
+          return `${day}/${month}/${yearBE}`;
+        }
+        return String(val).trim();
+      }
+
+      function formatTimeValue(val) {
+        if (!val) return '';
+        const str = String(val).trim();
+        const match = str.match(/(\d{1,2}):(\d{2})/);
+        if (match) {
+          return `${match[1].padStart(2, '0')}:${match[2]}`;
+        }
+        const d = new Date(val);
+        if (!isNaN(d.getTime())) {
+          return d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+        }
+        return str;
+      }
+
+      function normalizeRecord(raw) {
+        if (!raw || typeof raw !== 'object') return null;
+        return {
+          id: String(raw.id ?? raw['เลขที่ Dead'] ?? raw.deadId ?? '').trim(),
+          date: formatThaiDateValue(raw.date ?? raw['วันที่'] ?? raw['วันที่เสียชีวิต'] ?? ''),
+          deathTime: formatTimeValue(raw.deathTime ?? raw.time ?? raw['เวลา'] ?? raw['เวลาตาย'] ?? ''),
+          hn: String(raw.hn ?? raw['HN'] ?? '').trim(),
+          an: String(raw.an ?? raw['AN'] ?? '').trim(),
+          fullName: String(raw.fullName ?? raw.name ?? raw['ชื่อ-สกุล'] ?? raw['ชื่อ - สกุล'] ?? '').trim(),
+          age: String(raw.age ?? raw['อายุ'] ?? '').trim(),
+          address: String(raw.address ?? raw['ที่อยู่'] ?? '').trim(),
+          diagnosis: String(raw.diagnosis ?? raw['การวินิจฉัย'] ?? '').trim(),
+          dept: String(raw.dept ?? raw.department ?? raw['แผนก'] ?? '').trim(),
+          placeDeath: String(raw.placeDeath ?? raw['สถานที่ตาย'] ?? '').trim(),
+          autopsy: String(raw.autopsy ?? raw['ชันสูตร'] ?? raw['การชันสูตร'] ?? '').trim(),
+          cpr: String(raw.cpr ?? raw['CPR'] ?? '').trim(),
+          doctor: String(raw.doctor ?? raw['แพทย์เวร'] ?? raw['แพทย์'] ?? '').trim(),
+          patientType: String(raw.patientType ?? raw['ประเภทผู้ป่วย'] ?? raw['ประเภท'] ?? '').trim(),
+          transport: String(raw.transport ?? raw['การนำส่ง'] ?? raw['จำหน่ายและนำส่งโดย'] ?? '').trim(),
+          discharger: String(raw.discharger ?? raw['ผู้จำหน่าย'] ?? '').trim(),
+          receiver: String(raw.receiver ?? raw['ผู้รับศพ'] ?? '').trim(),
+          relationship: String(raw.relationship ?? raw['ความสัมพันธ์'] ?? raw['เกี่ยวข้องเป็น'] ?? '').trim(),
+          note: String(raw.note ?? raw['หมายเหตุ'] ?? '').trim()
+        };
+      }
+
+      function fetchFromGoogleSheetGviz() {
+        return new Promise((resolve, reject) => {
+          const cbName = '__gvizCb_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+          const script = document.createElement('script');
+          const timeout = setTimeout(() => {
+            cleanup();
+            reject(new Error('หมดเวลาการเชื่อมต่อ Google Sheet'));
+          }, 9000);
+
+          function cleanup() {
+            clearTimeout(timeout);
+            try { delete window[cbName]; } catch (e) {}
+            if (script.parentNode) script.parentNode.removeChild(script);
+          }
+
+          window[cbName] = function(resp) {
+            cleanup();
+            try {
+              const cols = (resp.table && resp.table.cols ? resp.table.cols : []).map(c => (c.label || '').trim());
+              const rows = (resp.table && resp.table.rows) ? resp.table.rows : [];
+              const mapped = rows.map(r => {
+                const cells = r.c || [];
+                const obj = {};
+                cols.forEach((col, idx) => {
+                  const cell = cells[idx];
+                  obj[col] = cell ? (cell.f ?? cell.v ?? '') : '';
+                });
+                return normalizeRecord(obj);
+              }).filter(item => item && (item.id || item.fullName));
+
+              resolve(mapped.reverse());
+            } catch (err) {
+              reject(err);
+            }
+          };
+
+          script.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?gid=${SHEET_GID}&tqx=responseHandler:${cbName}`;
+          script.onerror = () => {
+            cleanup();
+            reject(new Error('ไม่สามารถอ่านข้อมูลจาก Google Sheet โดยตรงได้'));
+          };
+          document.body.appendChild(script);
+        });
+      }
+
+      async function callGasApi(action, data = null) {
+        if (action === 'getAll') {
           try {
-            await callGasApi('delete', { id: id });
+            const res = await fetch(`${GAS_API_URL}?action=getAll&_t=${Date.now()}`, { cache: 'no-store' });
+            const text = await res.text();
+            const json = JSON.parse(text);
+            const list = Array.isArray(json) ? json : (Array.isArray(json.data) ? json.data : null);
+            if ((json.success === true || Array.isArray(json)) && Array.isArray(list)) {
+              return list.map(normalizeRecord).filter(item => item && (item.id || item.fullName));
+            }
+            throw new Error((json && json.error) || 'GAS getAll returned empty/error');
+          } catch (gasErr) {
+            console.warn('GAS getAll fallback to Sheet GViz:', gasErr.message);
+            return await fetchFromGoogleSheetGviz();
+          }
+        } else {
+          const res = await fetch(GAS_API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: action, data: data })
+          });
+          const text = await res.text();
+          const json = JSON.parse(text);
+          if (json.success === false) {
+            throw new Error(json.error || 'เกิดข้อผิดพลาดในการบันทึกข้อมูล');
+          }
+          return json.data !== undefined ? json.data : json;
+        }
+      }
+
+      async function loadAllRecords(showOverlay = false) {
+        const tbody = document.getElementById('registryTableBody');
+        const homeTbody = document.getElementById('homeRecentTableBody');
+        const statusEl = document.getElementById('syncStatusText');
+        if (statusEl) statusEl.innerText = 'กำลังซิงค์ข้อมูลจาก Google Sheets...';
+        if (showOverlay) document.getElementById('loading').style.display = 'flex';
+
+        try {
+          const records = await callGasApi('getAll');
+          allRecords = Array.isArray(records) ? records : [];
+          if (statusEl) statusEl.innerText = `เชื่อมต่อ Google Sheets เรียบร้อย (${allRecords.length} รายการ)`;
+          renderTables();
+          updateDashboard();
+        } catch (err) {
+          console.error(err);
+          if (statusEl) statusEl.innerText = 'ตรวจสอบสิทธิ์การเข้าถึง Google Sheets';
+          const msg = `<tr><td colspan="6" class="text-center py-4 text-danger">${err.message} — <a href="${SHEET_DIRECT_URL}" target="_blank" rel="noopener noreferrer">เปิดชีตตรวจสอบ</a></td></tr>`;
+          if (tbody) tbody.innerHTML = msg;
+          if (homeTbody) homeTbody.innerHTML = `<tr><td colspan="5" class="text-center py-4 text-danger">${err.message}</td></tr>`;
+        } finally {
+          if (showOverlay) document.getElementById('loading').style.display = 'none';
+        }
+      }
+
+      function renderTables() {
+        const tbody = document.getElementById('registryTableBody');
+        const homeTbody = document.getElementById('homeRecentTableBody');
+        if (!tbody || !homeTbody) return;
+
+        tbody.innerHTML = '';
+        homeTbody.innerHTML = '';
+
+        if (allRecords.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-muted">ไม่พบข้อมูลในระบบ</td></tr>';
+          homeTbody.innerHTML = '<tr><td colspan="5" class="text-center py-4 text-muted">ยังไม่มีข้อมูลในระบบ</td></tr>';
+          return;
+        }
+
+        allRecords.forEach((rec, i) => {
+          const row = `
+            <tr>
+              <td class="fw-bold font-mono" style="color: var(--teal-deep);">${rec.id}</td>
+              <td>${rec.date}</td>
+              <td class="fw-semibold">${rec.fullName}</td>
+              <td><span class="badge rounded-pill text-dark border" style="background: var(--bg-cream);">${rec.dept}</span></td>
+              <td>${rec.patientType}</td>
+              <td class="text-center">
+                <button type="button" class="btn btn-sm btn-light border rounded-pill px-2 text-primary me-1 btn-edit-record" data-index="${i}" title="แก้ไข"><i class="bi bi-pencil-fill"></i></button>
+                <button type="button" class="btn btn-sm btn-light border rounded-pill px-2 text-danger btn-delete-record" data-id="${rec.id}" title="ลบ"><i class="bi bi-trash-fill"></i></button>
+              </td>
+            </tr>
+          `;
+          tbody.innerHTML += row;
+
+          if (i < 5) {
+            homeTbody.innerHTML += `
+              <tr>
+                <td class="font-mono fw-bold" style="color: var(--teal-deep);">${rec.id}</td>
+                <td>${rec.date}</td>
+                <td class="fw-semibold">${rec.fullName}</td>
+                <td><span class="badge rounded-pill text-dark border" style="background: var(--bg-cream);">${rec.dept}</span></td>
+                <td class="small text-muted">${rec.patientType}</td>
+              </tr>
+            `;
+          }
+        });
+      }
+
+      function updateDashboard() {
+        const total = allRecords.length;
+        const latestId = total > 0 ? allRecords[0].id : '-';
+
+        const now = new Date();
+        const curM = now.getMonth() + 1;
+        const curY = now.getFullYear() + 543;
+
+        let monthCount = 0;
+        let inHosp = 0;
+        let outHosp = 0;
+        let cprCount = 0;
+        let autopsyCount = 0;
+        const deptCount = { 'IPD ชาย': 0, 'IPD หญิง': 0, 'ER': 0, 'LR': 0 };
+        const monthlyBuckets = [0, 0, 0, 0, 0, 0];
+
+        allRecords.forEach(r => {
+          if (r.placeDeath === 'ใน รพ.') inHosp++;
+          else if (r.placeDeath === 'นอก รพ.') outHosp++;
+
+          if (r.cpr === 'ได้รับการ CPR') cprCount++;
+          if (r.autopsy === 'มีการชันสูตร') autopsyCount++;
+          if (deptCount[r.dept] !== undefined) deptCount[r.dept]++;
+
+          if (r.date && r.date.includes('/')) {
+            const p = r.date.split('/');
+            const m = parseInt(p[1], 10);
+            const y = parseInt(p[2], 10);
+            if (m === curM && y === curY) monthCount++;
+
+            const diffMonths = (curY - y) * 12 + (curM - m);
+            if (diffMonths >= 0 && diffMonths < 6) {
+              monthlyBuckets[5 - diffMonths]++;
+            }
+          }
+        });
+
+        document.getElementById('dashLatestId').innerText = latestId;
+        document.getElementById('dashMonthCount').innerText = monthCount;
+        document.getElementById('dashTotalCount').innerText = total;
+        document.getElementById('heroTotalBadge').innerText = `${total} ราย`;
+        document.getElementById('dashInHospCount').innerText = `${inHosp} ราย`;
+        document.getElementById('dashOutHospCount').innerText = `${outHosp} ราย`;
+        document.getElementById('dashCprCount').innerText = `${cprCount} ราย`;
+        document.getElementById('dashAutopsyCount').innerText = `${autopsyCount} ราย`;
+
+        document.getElementById('chip-cnt-ipdm').innerText = deptCount['IPD ชาย'];
+        document.getElementById('chip-cnt-ipdf').innerText = deptCount['IPD หญิง'];
+        document.getElementById('chip-cnt-er').innerText = deptCount['ER'];
+        document.getElementById('chip-cnt-lr').innerText = deptCount['LR'];
+
+        document.getElementById('dashLastUpdated').innerText = 'อัปเดต ' + now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.';
+
+        renderTrendChart(monthlyBuckets);
+      }
+
+      function renderTrendChart(buckets) {
+        const ctx = document.getElementById('monthlyTrendChart');
+        if (!ctx || typeof Chart === 'undefined') return;
+
+        const thaiShortMonths = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+        const labels = [];
+        const now = new Date();
+        for (let i = 5; i >= 0; i--) {
+          const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+          labels.push(thaiShortMonths[d.getMonth()]);
+        }
+
+        if (trendChart) trendChart.destroy();
+        trendChart = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: labels,
+            datasets: [{
+              data: buckets,
+              borderColor: '#287B94',
+              backgroundColor: 'rgba(244, 196, 174, 0.45)',
+              borderWidth: 2.5,
+              tension: 0.38,
+              fill: true,
+              pointRadius: 3.5,
+              pointBackgroundColor: '#182328'
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { ticks: { color: '#52646D', font: { size: 11 } }, grid: { display: false } },
+              y: { beginAtZero: true, ticks: { color: '#52646D', font: { size: 11 }, stepSize: 1 }, grid: { color: 'rgba(24,35,40,0.06)' } }
+            }
+          }
+        });
+      }
+
+      async function handleFormSubmit(e, type) {
+        e.preventDefault();
+        document.getElementById('loading').style.display = 'flex';
+        const form = e.target;
+        const formData = new FormData(form);
+        const formObject = {};
+        formData.forEach((v, k) => formObject[k] = v);
+
+        try {
+          if (type === 'add') {
+            const res = await callGasApi('add', formObject);
             document.getElementById('loading').style.display = 'none';
-            Swal.fire({ title: 'ลบสำเร็จ', icon: 'success', confirmButtonColor: '#182328' });
+            document.getElementById('addForm').reset();
+            resetAddFormDateTime();
+
+            await Swal.fire({
+              title: 'บันทึกสำเร็จ',
+              html: `เลขที่ Dead: <b style="color:#287B94; font-size:1.3rem;">${(res && res.id) || ''}</b><br>ชื่อผู้ป่วย: ${(res && res.name) || formObject.fullName || ''}`,
+              icon: 'success',
+              confirmButtonColor: '#182328',
+              confirmButtonText: 'ไปยังทะเบียนและการจัดการ'
+            });
+
             await loadAllRecords(false);
-          } catch (err) {
+            switchView('list');
+
+          } else if (type === 'update') {
+            const msg = await callGasApi('update', formObject);
             document.getElementById('loading').style.display = 'none';
-            Swal.fire({ title: 'เกิดข้อผิดพลาด', text: err.message, icon: 'error' });
+            bootstrap.Modal.getInstance(document.getElementById('editModal')).hide();
+            Swal.fire({ title: 'เรียบร้อย', text: typeof msg === 'string' ? msg : 'อัปเดตข้อมูลเรียบร้อย', icon: 'success', confirmButtonColor: '#182328' });
+            await loadAllRecords(false);
+          }
+        } catch (err) {
+          document.getElementById('loading').style.display = 'none';
+          Swal.fire({ title: 'เกิดข้อผิดพลาด', text: err.message, icon: 'error', confirmButtonColor: '#182328' });
+        }
+      }
+
+      function openEditModal(i) {
+        const r = allRecords[i];
+        if (!r) return;
+        document.getElementById('edit_id').value = r.id;
+        document.getElementById('edit_id_show').value = r.id;
+        document.getElementById('edit_hn').value = r.hn;
+        document.getElementById('edit_an').value = r.an;
+        document.getElementById('edit_fullName').value = r.fullName;
+        document.getElementById('edit_age').value = r.age;
+        document.getElementById('edit_address').value = r.address;
+        document.getElementById('edit_diagnosis').value = r.diagnosis;
+        document.getElementById('edit_department').value = r.dept;
+        document.getElementById('edit_doctor').value = r.doctor;
+        document.getElementById('edit_patientType').value = r.patientType;
+        document.getElementById('edit_transport').value = r.transport;
+        document.getElementById('edit_note').value = r.note;
+        document.getElementById('edit_deathTime').value = r.deathTime;
+        document.getElementById('edit_discharger').value = r.discharger || '';
+        document.getElementById('edit_receiver').value = r.receiver || '';
+        document.getElementById('edit_relationship').value = r.relationship || '';
+
+        if (r.date) {
+          const parts = r.date.split('/');
+          if (parts.length === 3) {
+            document.getElementById('edit_date').value = (parseInt(parts[2], 10) - 543) + '-' + parts[1].padStart(2, '0') + '-' + parts[0].padStart(2, '0');
           }
         }
-      });
-    }
-
-    function filterByDept(dept) {
-      switchView('list');
-      const input = document.getElementById('searchInput');
-      input.value = dept;
-      filterTable();
-    }
-
-    function clearSearchInput() {
-      const input = document.getElementById('searchInput');
-      input.value = '';
-      filterTable();
-    }
-
-    function filterTable() {
-      const input = document.getElementById("searchInput");
-      const v = input.value.toLowerCase();
-      document.getElementById("clearSearchBtn").style.display = v.trim() ? "inline-block" : "none";
-      document.querySelectorAll("#registryTableBody tr").forEach(r => {
-        r.style.display = r.innerText.toLowerCase().indexOf(v) > -1 ? "" : "none";
-      });
-    }
-
-    function openExportModal() {
-      if (allRecords.length === 0) {
-        Swal.fire('ไม่พบข้อมูล', 'ยังไม่มีข้อมูลในระบบ', 'warning');
-        return;
-      }
-      new bootstrap.Modal(document.getElementById('exportModal')).show();
-    }
-
-    function parseThaiDateStr(thaiDateStr) {
-      if (!thaiDateStr) return 0;
-      const parts = thaiDateStr.split('/');
-      if (parts.length !== 3) return 0;
-      const d = parseInt(parts[0], 10);
-      const m = parseInt(parts[1], 10) - 1;
-      const y = parseInt(parts[2], 10) - 543;
-      return new Date(y, m, d).getTime();
-    }
-
-    function handleExport(e) {
-      e.preventDefault();
-      const startDateVal = document.getElementById('export_startDate').value;
-      const endDateVal = document.getElementById('export_endDate').value;
-      const deptVal = document.getElementById('export_department').value;
-
-      let startT = 0;
-      let endT = Infinity;
-
-      if (startDateVal) {
-        const s = new Date(startDateVal);
-        s.setHours(0, 0, 0, 0);
-        startT = s.getTime();
-      }
-      if (endDateVal) {
-        const en = new Date(endDateVal);
-        en.setHours(23, 59, 59, 999);
-        endT = en.getTime();
+        setEditRadio('placeDeath', r.placeDeath);
+        setEditRadio('autopsy', r.autopsy);
+        setEditRadio('cpr', r.cpr);
+        new bootstrap.Modal(document.getElementById('editModal')).show();
       }
 
-      const filteredData = allRecords.filter(rec => {
-        const recT = parseThaiDateStr(rec.date);
-        let matchDate = true;
-        if (recT > 0) matchDate = (recT >= startT && recT <= endT);
-        else if (startDateVal || endDateVal) matchDate = false;
-
-        let matchDept = true;
-        if (deptVal && rec.dept !== deptVal) matchDept = false;
-
-        return matchDate && matchDept;
-      });
-
-      if (filteredData.length === 0) {
-        Swal.fire('ไม่พบข้อมูล', 'ไม่มีข้อมูลที่ตรงกับเงื่อนไขที่เลือก', 'warning');
-        return;
+      function setEditRadio(name, val) {
+        document.querySelectorAll(`#editForm input[name="${name}"]`).forEach(el => {
+          el.checked = (el.value === val);
+        });
       }
 
-      generateCSV(filteredData);
-      bootstrap.Modal.getInstance(document.getElementById('exportModal')).hide();
-    }
+      function confirmDelete(id) {
+        Swal.fire({
+          title: 'ยืนยันการลบข้อมูล?',
+          text: "ข้อมูลเลขที่ Dead " + id + " จะถูกลบอย่างถาวร",
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonColor: '#dc3545',
+          cancelButtonColor: '#f8f9fa',
+          confirmButtonText: 'ลบข้อมูล',
+          cancelButtonText: '<span class="text-dark">ยกเลิก</span>'
+        }).then(async (res) => {
+          if (res.isConfirmed) {
+            document.getElementById('loading').style.display = 'flex';
+            try {
+              await callGasApi('delete', { id: id });
+              document.getElementById('loading').style.display = 'none';
+              Swal.fire({ title: 'ลบสำเร็จ', icon: 'success', confirmButtonColor: '#182328' });
+              await loadAllRecords(false);
+            } catch (err) {
+              document.getElementById('loading').style.display = 'none';
+              Swal.fire({ title: 'เกิดข้อผิดพลาด', text: err.message, icon: 'error' });
+            }
+          }
+        });
+      }
 
-    function generateCSV(data) {
-      const headers = ["เลขที่ Dead", "วันที่", "เวลา", "HN", "AN", "ชื่อ-สกุล", "อายุ", "ที่อยู่", "การวินิจฉัย", "แผนก", "สถานที่ตาย", "ชันสูตร", "CPR", "แพทย์เวร", "ประเภทผู้ป่วย", "การนำส่ง", "ผู้จำหน่าย", "ผู้รับศพ", "ความสัมพันธ์", "หมายเหตุ"];
-      let csvContent = "\ufeff" + headers.join(",") + "\n";
+      function filterByDept(dept) {
+        switchView('list');
+        const input = document.getElementById('searchInput');
+        if (input) {
+          input.value = dept;
+          filterTable();
+        }
+      }
 
-      data.forEach(row => {
-        const escapeCsv = (str) => `"${String(str || '').replace(/"/g, '""')}"`;
-        const rowData = [
-          escapeCsv(row.id), escapeCsv(row.date), escapeCsv(row.deathTime), escapeCsv(row.hn),
-          escapeCsv(row.an), escapeCsv(row.fullName), escapeCsv(row.age), escapeCsv(row.address),
-          escapeCsv(row.diagnosis), escapeCsv(row.dept), escapeCsv(row.placeDeath), escapeCsv(row.autopsy),
-          escapeCsv(row.cpr), escapeCsv(row.doctor), escapeCsv(row.patientType), escapeCsv(row.transport),
-          escapeCsv(row.discharger), escapeCsv(row.receiver), escapeCsv(row.relationship), escapeCsv(row.note)
-        ];
-        csvContent += rowData.join(",") + "\n";
+      function clearSearchInput() {
+        const input = document.getElementById('searchInput');
+        if (input) {
+          input.value = '';
+          filterTable();
+        }
+      }
+
+      function filterTable() {
+        const input = document.getElementById("searchInput");
+        if (!input) return;
+        const v = input.value.toLowerCase();
+        const clearBtn = document.getElementById("clearSearchBtn");
+        if (clearBtn) clearBtn.style.display = v.trim() ? "inline-block" : "none";
+        document.querySelectorAll("#registryTableBody tr").forEach(r => {
+          r.style.display = r.innerText.toLowerCase().indexOf(v) > -1 ? "" : "none";
+        });
+      }
+
+      function openExportModal() {
+        if (allRecords.length === 0) {
+          Swal.fire('ไม่พบข้อมูล', 'ยังไม่มีข้อมูลในระบบ', 'warning');
+          return;
+        }
+        new bootstrap.Modal(document.getElementById('exportModal')).show();
+      }
+
+      function parseThaiDateStr(thaiDateStr) {
+        if (!thaiDateStr) return 0;
+        const parts = thaiDateStr.split('/');
+        if (parts.length !== 3) return 0;
+        const d = parseInt(parts[0], 10);
+        const m = parseInt(parts[1], 10) - 1;
+        const y = parseInt(parts[2], 10) - 543;
+        return new Date(y, m, d).getTime();
+      }
+
+      function handleExport(e) {
+        e.preventDefault();
+        const startDateVal = document.getElementById('export_startDate').value;
+        const endDateVal = document.getElementById('export_endDate').value;
+        const deptVal = document.getElementById('export_department').value;
+
+        let startT = 0;
+        let endT = Infinity;
+
+        if (startDateVal) {
+          const s = new Date(startDateVal);
+          s.setHours(0, 0, 0, 0);
+          startT = s.getTime();
+        }
+        if (endDateVal) {
+          const en = new Date(endDateVal);
+          en.setHours(23, 59, 59, 999);
+          endT = en.getTime();
+        }
+
+        const filteredData = allRecords.filter(rec => {
+          const recT = parseThaiDateStr(rec.date);
+          let matchDate = true;
+          if (recT > 0) matchDate = (recT >= startT && recT <= endT);
+          else if (startDateVal || endDateVal) matchDate = false;
+
+          let matchDept = true;
+          if (deptVal && rec.dept !== deptVal) matchDept = false;
+
+          return matchDate && matchDept;
+        });
+
+        if (filteredData.length === 0) {
+          Swal.fire('ไม่พบข้อมูล', 'ไม่มีข้อมูลที่ตรงกับเงื่อนไขที่เลือก', 'warning');
+          return;
+        }
+
+        generateCSV(filteredData);
+        bootstrap.Modal.getInstance(document.getElementById('exportModal')).hide();
+      }
+
+      function generateCSV(data) {
+        const headers = ["เลขที่ Dead", "วันที่", "เวลา", "HN", "AN", "ชื่อ-สกุล", "อายุ", "ที่อยู่", "การวินิจฉัย", "แผนก", "สถานที่ตาย", "ชันสูตร", "CPR", "แพทย์เวร", "ประเภทผู้ป่วย", "การนำส่ง", "ผู้จำหน่าย", "ผู้รับศพ", "ความสัมพันธ์", "หมายเหตุ"];
+        let csvContent = "\uFEFF" + headers.join(",") + "\n";
+
+        data.forEach(row => {
+          const escapeCsv = (str) => `"${String(str || '').replace(/"/g, '""')}"`;
+          const rowData = [
+            escapeCsv(row.id), escapeCsv(row.date), escapeCsv(row.deathTime), escapeCsv(row.hn),
+            escapeCsv(row.an), escapeCsv(row.fullName), escapeCsv(row.age), escapeCsv(row.address),
+            escapeCsv(row.diagnosis), escapeCsv(row.dept), escapeCsv(row.placeDeath), escapeCsv(row.autopsy),
+            escapeCsv(row.cpr), escapeCsv(row.doctor), escapeCsv(row.patientType), escapeCsv(row.transport),
+            escapeCsv(row.discharger), escapeCsv(row.receiver), escapeCsv(row.relationship), escapeCsv(row.note)
+          ];
+          csvContent += rowData.join(",") + "\n";
+        });
+
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.setAttribute("href", url);
+        link.setAttribute("download", `ทะเบียนผู้เสียชีวิต_${new Date().getTime()}.csv`);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        bindEvents();
+        resetAddFormDateTime();
+        loadAllRecords(false);
+        showPdpaPopup();
       });
-
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.setAttribute("href", url);
-      link.setAttribute("download", `ทะเบียนผู้เสียชีวิต_${new Date().getTime()}.csv`);
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    }
+    })();
   </script>
 </body>
 </html>
