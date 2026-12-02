@@ -11,7 +11,8 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23287B94%22/><text x=%2250%22 y=%2268%22 font-family=%22Arial%22 font-weight=%22900%22 font-size=%2254%22 fill=%22white%22 text-anchor=%22middle%22>D</text></svg>">
+  <!-- Favicon ไม้กางเขน -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23182328%22/><rect x=%2241%22 y=%2218%22 width=%2218%22 height=%2264%22 rx=%224%22 fill=%22%23F4C4AE%22/><rect x=%2222%22 y=%2235%22 width=%2256%22 height=%2217%22 rx=%224%22 fill=%22%23F4C4AE%22/></svg>">
 
   <style>
     :root {
@@ -35,7 +36,6 @@
       margin: 0;
       min-height: 100vh;
       color: var(--ink-dark);
-      /* Warm Editorial Split-Gradient Canvas inspired by reference */
       background:
         radial-gradient(circle at 12% 18%, rgba(40, 123, 148, 0.92) 0%, transparent 55%),
         radial-gradient(circle at 88% 82%, rgba(240, 198, 180, 0.95) 0%, transparent 58%),
@@ -48,9 +48,6 @@
     .font-display { font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Thai', sans-serif; }
     .font-mono { font-family: 'JetBrains Mono', monospace; }
 
-    /* =========================================================
-       MAIN EDITORIAL FRAME (อ้างอิงโครงสร้างกรอบเส้นคมชัด + โทนสีภาพตัวอย่าง)
-       ========================================================= */
     .editorial-frame {
       max-width: 1320px;
       margin: 0 auto;
@@ -63,7 +60,6 @@
       position: relative;
     }
 
-    /* Top Navigation Header */
     .editorial-navbar {
       display: flex;
       align-items: center;
@@ -197,9 +193,6 @@
       background: #FAF3EE;
     }
 
-    /* =========================================================
-       HERO SECTION (โทน Teal-to-Peach + ปุ่ม Peach CTA + ภาพประกอบ Vector)
-       ========================================================= */
     .hero-band {
       padding: 18px 44px 36px 44px;
       display: grid;
@@ -290,7 +283,6 @@
       color: #FFFFFF;
     }
 
-    /* Editorial Line-Art Illustration Card */
     .hero-illustration-wrap {
       display: flex;
       justify-content: center;
@@ -302,10 +294,9 @@
       width: 100%;
       max-width: 390px;
       height: auto;
-      filter: drop-shadow(0 12px 24px rgba(24, 35, 40, 0.08));
+      filter: drop-shadow(0 12px 24px rgba(24, 35, 40, 0.12));
     }
 
-    /* Department Quick Filter Strip (เหมือนแถบพาร์ทเนอร์ในภาพตัวอย่าง) */
     .dept-strip {
       padding: 10px 44px 24px 44px;
       display: flex;
@@ -364,9 +355,6 @@
       color: var(--ink-dark);
     }
 
-    /* =========================================================
-       CREAM SURFACE SHEET (การ์ดครีมนวลด้านล่างตามภาพตัวอย่าง)
-       ========================================================= */
     .cream-surface {
       background: var(--bg-cream);
       border-radius: 32px 32px 0 0;
@@ -376,7 +364,6 @@
       min-height: 460px;
     }
 
-    /* 3-Column Metrics Row with Peach Blob Accent (อ้างอิงแถวตัวเลข 200+ / 150+ / 10k+) */
     .metrics-trio {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -460,7 +447,6 @@
       line-height: 1.5;
     }
 
-    /* Clean White Content Cards inside Cream Surface */
     .clean-panel {
       background: #FFFFFF;
       border: 1px solid var(--border-soft);
@@ -486,7 +472,6 @@
       margin-bottom: 18px;
     }
 
-    /* Workflow Steps (Editorial Clean List) */
     .workflow-step {
       display: flex;
       align-items: flex-start;
@@ -514,7 +499,6 @@
       margin-top: 1px;
     }
 
-    /* Stat Pill Row */
     .stat-line {
       display: flex;
       align-items: center;
@@ -526,7 +510,6 @@
       font-size: 0.88rem;
     }
 
-    /* Global Search Bar inside Cream Surface */
     .editorial-search {
       background: #FFFFFF;
       border: 1.5px solid rgba(24, 35, 40, 0.14);
@@ -552,7 +535,6 @@
       color: var(--ink-dark);
     }
 
-    /* Table Styling */
     .editorial-table thead th {
       background: var(--bg-cream);
       color: var(--ink-muted);
@@ -575,9 +557,6 @@
       background: rgba(244, 196, 174, 0.16);
     }
 
-    /* =========================================================
-       CLINICAL FORM STYLING (รักษาฟอร์มตารางเส้นสีเขียวเดิมครบ 100%)
-       ========================================================= */
     .form-grid-container {
       border: 1.5px solid #287B94;
       border-radius: 8px;
@@ -653,9 +632,6 @@
       transform: translateY(-1px);
     }
 
-    /* =========================================================
-       MOBILE BOTTOM NAVIGATION BAR (ใช้งานสะดวกบนมือถือ)
-       ========================================================= */
     .mobile-bottom-nav {
       display: none;
       position: fixed;
@@ -696,7 +672,6 @@
       color: var(--ink-dark);
     }
 
-    /* PDPA Popup Styling */
     .pdpa-swal-popup {
       background: var(--bg-cream) !important;
       border: 3px solid var(--ink-dark) !important;
@@ -717,7 +692,6 @@
       color: var(--ink-dark);
     }
 
-    /* Responsive Adjustments */
     @media (max-width: 992px) {
       .hero-band {
         grid-template-columns: 1fr;
@@ -747,7 +721,6 @@
 <body>
 
   <div class="editorial-frame">
-    <!-- Top Editorial Navigation -->
     <header class="editorial-navbar">
       <div class="brand-mark" onclick="switchView('home')">
         <div class="brand-dots" aria-hidden="true">
@@ -784,7 +757,6 @@
       </div>
     </header>
 
-    <!-- Editorial Split-Tone Hero Banner -->
     <section class="hero-band">
       <div>
         <div class="hero-eyebrow">
@@ -805,61 +777,55 @@
         </div>
       </div>
 
-      <!-- Custom Editorial Line-Art Vector Illustration (สไตล์ภาพตัวอย่าง) -->
+      <!-- ภาพประกอบลายเส้นดอกบัว (แทนภาพเดิม) -->
       <div class="hero-illustration-wrap" aria-hidden="true">
         <svg class="hero-svg-art" viewBox="0 0 420 290" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Floating Paper Plane -->
-          <path d="M368 48L398 40L382 64L377 53L368 48Z" fill="#F4C4AE" stroke="#182328" stroke-width="1.6" stroke-linejoin="round"/>
-          <path d="M377 53L398 40" stroke="#182328" stroke-width="1.4"/>
-          <!-- Orbit Node Graphic -->
-          <circle cx="196" cy="54" r="18" stroke="#182328" stroke-width="1.5"/>
-          <circle cx="196" cy="54" r="7" fill="#287B94"/>
-          <circle cx="182" cy="64" r="5" fill="#F4C4AE"/>
-          <circle cx="209" cy="42" r="3.5" fill="#182328"/>
-          <!-- Armchair Back -->
-          <path d="M236 126C236 108 252 94 270 94H310C328 94 342 108 342 126V176C342 194 328 208 310 208H246V126Z" fill="#FAF3EE" stroke="#182328" stroke-width="1.8"/>
-          <!-- Chair Legs -->
-          <line x1="258" y1="208" x2="246" y2="258" stroke="#182328" stroke-width="2" stroke-linecap="round"/>
-          <line x1="322" y1="208" x2="334" y2="258" stroke="#182328" stroke-width="2" stroke-linecap="round"/>
-          <!-- Person Torso (Peach Shirt + Suspenders) -->
-          <path d="M262 114C262 102 272 94 284 94H298C310 94 320 102 320 114L328 168H254L262 114Z" fill="#F4C4AE" stroke="#182328" stroke-width="1.8"/>
-          <path d="M274 95L268 168" stroke="#182328" stroke-width="3"/>
-          <path d="M306 95L312 168" stroke="#182328" stroke-width="3"/>
-          <!-- Person Head & Hair -->
-          <circle cx="288" cy="68" r="17" fill="#FAF3EE" stroke="#182328" stroke-width="1.8"/>
-          <path d="M272 62C272 48 286 42 300 47C309 50 312 58 308 65C302 60 290 58 272 62Z" fill="#FAF3EE" stroke="#182328" stroke-width="1.8"/>
-          <!-- Raised Left Arm -->
-          <path d="M262 118L226 126L210 102" stroke="#F4C4AE" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M262 118L226 126L210 102" stroke="#182328" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- Trousers & Shoes -->
-          <path d="M254 168H318L302 204H244L224 246H206L230 184C234 174 244 168 254 168Z" fill="#182328"/>
-          <path d="M272 186L248 246H230L254 186H272Z" fill="#182328"/>
-          <rect x="192" y="246" width="32" height="12" rx="6" fill="#FAF3EE" stroke="#182328" stroke-width="1.8"/>
-          <rect x="218" y="246" width="32" height="12" rx="6" fill="#FAF3EE" stroke="#182328" stroke-width="1.8"/>
-          <!-- Laptop on Lap -->
-          <path d="M188 124H252L262 166H198L188 124Z" fill="#FAF3EE" stroke="#182328" stroke-width="1.8" stroke-linejoin="round"/>
-          <circle cx="225" cy="145" r="6" fill="#F4C4AE"/>
-          <line x1="196" y1="166" x2="284" y2="166" stroke="#182328" stroke-width="2.4" stroke-linecap="round"/>
-          <!-- Side Table & Cup -->
-          <rect x="148" y="176" width="54" height="5" rx="2.5" fill="#F4C4AE" stroke="#182328" stroke-width="1.5"/>
-          <line x1="175" y1="181" x2="175" y2="258" stroke="#182328" stroke-width="1.8"/>
-          <path d="M164 164H186L183 176H167L164 164Z" fill="#FAF3EE" stroke="#182328" stroke-width="1.6"/>
-          <!-- Minimalist Plant Pot -->
-          <path d="M138 228H166L162 258H142L138 228Z" fill="#FAF3EE" stroke="#182328" stroke-width="1.6"/>
-          <path d="M152 228L138 196M152 228L152 190M152 228L166 198" stroke="#F4C4AE" stroke-width="3" stroke-linecap="round"/>
-          <path d="M152 228L138 196M152 228L152 190M152 228L166 198" stroke="#182328" stroke-width="1.3" stroke-linecap="round"/>
-          <!-- Vase & Stylus Pens -->
-          <rect x="352" y="210" width="22" height="48" rx="8" fill="#FAF3EE" stroke="#182328" stroke-width="1.6"/>
-          <line x1="358" y1="210" x2="352" y2="180" stroke="#182328" stroke-width="1.6" stroke-linecap="round"/>
-          <line x1="363" y1="210" x2="364" y2="176" stroke="#F4C4AE" stroke-width="2.5" stroke-linecap="round"/>
-          <line x1="368" y1="210" x2="375" y2="182" stroke="#182328" stroke-width="1.6" stroke-linecap="round"/>
-          <!-- Floor Baseline -->
-          <line x1="118" y1="258" x2="395" y2="258" stroke="#182328" stroke-width="1.8" stroke-linecap="round"/>
+          <!-- Warm Peach Halo Aura -->
+          <circle cx="210" cy="142" r="96" fill="#F4C4AE" fill-opacity="0.28"/>
+          <circle cx="210" cy="142" r="74" stroke="#FAF3EE" stroke-width="1.3" stroke-dasharray="5 5" stroke-opacity="0.75"/>
+
+          <!-- Floating Dewdrops & Petals Accent -->
+          <circle cx="116" cy="88" r="7" fill="#F4C4AE" stroke="#182328" stroke-width="1.5"/>
+          <circle cx="308" cy="82" r="5" fill="#FAF3EE" stroke="#182328" stroke-width="1.5"/>
+          <path d="M318 118C324 112 332 115 330 123C328 129 318 127 318 118Z" fill="#F4C4AE" stroke="#182328" stroke-width="1.4"/>
+
+          <!-- Water Ripples Base -->
+          <ellipse cx="210" cy="236" rx="126" ry="18" fill="#182328" fill-opacity="0.12"/>
+          <ellipse cx="210" cy="234" rx="104" ry="12" stroke="#FAF3EE" stroke-width="1.5" stroke-opacity="0.7"/>
+          <ellipse cx="210" cy="234" rx="68" ry="7" stroke="#182328" stroke-width="1.4" stroke-opacity="0.55"/>
+
+          <!-- Left & Right Lotus Pads -->
+          <path d="M92 222C92 211 116 204 142 206L134 218L148 220C142 229 120 233 102 230C95 229 92 226 92 222Z" fill="#6495A6" stroke="#182328" stroke-width="1.7" stroke-linejoin="round"/>
+          <path d="M328 222C328 211 304 204 278 206L286 218L272 220C278 229 300 233 318 230C325 229 328 226 328 222Z" fill="#6495A6" stroke="#182328" stroke-width="1.7" stroke-linejoin="round"/>
+
+          <!-- Center Lotus Pedestal Leaf -->
+          <path d="M148 218C168 204 252 204 272 218C254 232 166 232 148 218Z" fill="#FAF3EE" stroke="#182328" stroke-width="1.8" stroke-linejoin="round"/>
+
+          <!-- Outer Left & Right Lotus Petals -->
+          <path d="M164 210C128 204 106 176 116 146C142 154 164 178 172 208" fill="#F4C4AE" stroke="#182328" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M256 210C292 204 314 176 304 146C278 154 256 178 248 208" fill="#F4C4AE" stroke="#182328" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Mid Left & Right Lotus Petals -->
+          <path d="M178 208C152 184 144 144 162 112C182 130 192 166 192 206" fill="#FAF3EE" stroke="#182328" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M242 208C268 184 276 144 258 112C238 130 228 166 228 206" fill="#FAF3EE" stroke="#182328" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Inner Left & Right Petals -->
+          <path d="M192 206C178 174 180 124 196 92C206 118 208 162 205 206" fill="#F4C4AE" stroke="#182328" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M228 206C242 174 240 124 224 92C214 118 212 162 215 206" fill="#F4C4AE" stroke="#182328" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Center Crown Petal -->
+          <path d="M210 72C194 104 192 158 210 206C228 158 226 104 210 72Z" fill="#FAF3EE" stroke="#182328" stroke-width="1.9" stroke-linejoin="round"/>
+          <line x1="210" y1="96" x2="210" y2="196" stroke="#182328" stroke-width="1.3" stroke-dasharray="3 3"/>
+
+          <!-- Golden/Peach Lotus Seed Pod Core -->
+          <ellipse cx="210" cy="192" rx="15" ry="9" fill="#ECAFA0" stroke="#182328" stroke-width="1.6"/>
+          <circle cx="205" cy="191" r="1.8" fill="#182328"/>
+          <circle cx="210" cy="189" r="1.8" fill="#182328"/>
+          <circle cx="215" cy="191" r="1.8" fill="#182328"/>
         </svg>
       </div>
     </section>
 
-    <!-- Department Quick Filter Strip (สไตล์แถบโลโก้พาร์ทเนอร์ในภาพตัวอย่าง) -->
     <div class="dept-strip">
       <span class="dept-strip-label">สรุปแยกตามแผนก</span>
       <div class="dept-chips-group">
@@ -875,20 +841,16 @@
         <button class="dept-chip" onclick="filterByDept('LR')">
           ห้องคลอด LR <span class="cnt" id="chip-cnt-lr">0</span>
         </button>
-        <button class="dept-chip" onclick="loadAllRecords()" title="ซิงค์ข้อมูลล่าสุด">
+        <button class="dept-chip" onclick="loadAllRecords(true)" title="ซิงค์ข้อมูลล่าสุด">
           <i class="bi bi-arrow-clockwise"></i> รีเฟรช
         </button>
       </div>
     </div>
 
-    <!-- =========================================================
-         CREAM EDITORIAL WORKSPACE SHEET
-         ========================================================= -->
     <main class="cream-surface">
 
       <!-- VIEW 1: HOME & DASHBOARD -->
       <section id="view-home">
-        <!-- 3-Column Metrics Trio (สไตล์ 200+ / 150+ / 10k+ พร้อม Peach Organic Blob) -->
         <div class="metrics-trio">
           <div class="metric-item">
             <div class="metric-blob-wrap">
@@ -924,7 +886,6 @@
           </div>
         </div>
 
-        <!-- Middle 2-Column Editorial Grid: Statistics + Workflow Steps -->
         <div class="row g-4 mb-4">
           <div class="col-lg-6">
             <div class="clean-panel d-flex flex-column justify-content-between">
@@ -1021,7 +982,6 @@
           </div>
         </div>
 
-        <!-- Recent 5 Records Table -->
         <div class="clean-panel">
           <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
             <div>
@@ -1051,7 +1011,7 @@
         </div>
       </section>
 
-      <!-- VIEW 2: ฟอร์มลงทะเบียนผู้เสียชีวิต (ครบทุกฟิลด์ตามต้นฉบับ) -->
+      <!-- VIEW 2: ฟอร์มลงทะเบียนผู้เสียชีวิต -->
       <section id="view-add" style="display:none;">
         <div class="clean-panel">
           <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pb-3 mb-4 border-bottom">
@@ -1410,10 +1370,12 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   <script>
     // =========================================================================
-    // เชื่อมต่อ Google Apps Script Web App และฐานข้อมูล Google Sheets ที่ระบุ
+    // เชื่อมต่อ Google Apps Script Web App + Fallback อ่าน Google Sheet โดยตรง
     // =========================================================================
     const GAS_API_URL = "https://script.google.com/macros/s/AKfycbxna77EwmtfMFmJwGk6YOnQaipMe9mgvcOZvNHEqQ3HNeNCqtEc4_yO44-vnzC64kY/exec";
-    const SHEET_DIRECT_URL = "https://docs.google.com/spreadsheets/d/1zugJdZM-k6ISqow-p3vACiX8bCQ-7j_NCd1zFmd1FE4/edit?gid=0#gid=0";
+    const SHEET_ID = "1zugJdZM-k6ISqow-p3vACiX8bCQ-7j_NCd1zFmd1FE4";
+    const SHEET_GID = "0";
+    const SHEET_DIRECT_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit?gid=${SHEET_GID}#gid=${SHEET_GID}`;
 
     let allRecords = [];
     let trendChart = null;
@@ -1421,7 +1383,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       showPdpaPopup();
       resetAddFormDateTime();
-      loadAllRecords();
+      loadAllRecords(false);
     });
 
     function resetAddFormDateTime() {
@@ -1472,12 +1434,123 @@
       }, 150);
     }
 
+    // แปลงวันที่ให้เป็นรูปแบบ dd/mm/พ.ศ. อย่างสม่ำเสมอ
+    function formatThaiDateValue(val) {
+      if (!val) return '';
+      if (typeof val === 'string' && val.includes('/')) {
+        return val.trim();
+      }
+      const d = new Date(val);
+      if (!isNaN(d.getTime())) {
+        const day = String(d.getDate()).padStart(2, '0');
+        const month = String(d.getMonth() + 1).padStart(2, '0');
+        const yearBE = d.getFullYear() + 543;
+        return `${day}/${month}/${yearBE}`;
+      }
+      return String(val).trim();
+    }
+
+    // แปลงเวลาให้เป็น HH:mm
+    function formatTimeValue(val) {
+      if (!val) return '';
+      const str = String(val).trim();
+      const match = str.match(/(\d{1,2}):(\d{2})/);
+      if (match) {
+        return `${match[1].padStart(2, '0')}:${match[2]}`;
+      }
+      const d = new Date(val);
+      if (!isNaN(d.getTime())) {
+        return d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+      }
+      return str;
+    }
+
+    // ทำความสะอาดออบเจกต์ข้อมูลจาก GAS ให้ตรงฟิลด์ทั้งหมด
+    function normalizeRecord(raw) {
+      return {
+        id: String(raw.id ?? raw['เลขที่ Dead'] ?? raw.deadId ?? '').trim(),
+        date: formatThaiDateValue(raw.date ?? raw['วันที่'] ?? raw['วันที่เสียชีวิต'] ?? ''),
+        deathTime: formatTimeValue(raw.deathTime ?? raw.time ?? raw['เวลา'] ?? raw['เวลาตาย'] ?? ''),
+        hn: String(raw.hn ?? raw['HN'] ?? '').trim(),
+        an: String(raw.an ?? raw['AN'] ?? '').trim(),
+        fullName: String(raw.fullName ?? raw.name ?? raw['ชื่อ-สกุล'] ?? raw['ชื่อ - สกุล'] ?? '').trim(),
+        age: String(raw.age ?? raw['อายุ'] ?? '').trim(),
+        address: String(raw.address ?? raw['ที่อยู่'] ?? '').trim(),
+        diagnosis: String(raw.diagnosis ?? raw['การวินิจฉัย'] ?? '').trim(),
+        dept: String(raw.dept ?? raw.department ?? raw['แผนก'] ?? '').trim(),
+        placeDeath: String(raw.placeDeath ?? raw['สถานที่ตาย'] ?? '').trim(),
+        autopsy: String(raw.autopsy ?? raw['ชันสูตร'] ?? raw['การชันสูตร'] ?? '').trim(),
+        cpr: String(raw.cpr ?? raw['CPR'] ?? '').trim(),
+        doctor: String(raw.doctor ?? raw['แพทย์เวร'] ?? raw['แพทย์'] ?? '').trim(),
+        patientType: String(raw.patientType ?? raw['ประเภทผู้ป่วย'] ?? raw['ประเภท'] ?? '').trim(),
+        transport: String(raw.transport ?? raw['การนำส่ง'] ?? raw['จำหน่ายและนำส่งโดย'] ?? '').trim(),
+        discharger: String(raw.discharger ?? raw['ผู้จำหน่าย'] ?? '').trim(),
+        receiver: String(raw.receiver ?? raw['ผู้รับศพ'] ?? '').trim(),
+        relationship: String(raw.relationship ?? raw['ความสัมพันธ์'] ?? raw['เกี่ยวข้องเป็น'] ?? '').trim(),
+        note: String(raw.note ?? raw['หมายเหตุ'] ?? '').trim()
+      };
+    }
+
+    // สำรอง: ดึงข้อมูลตรงจาก Google Visualization JSONP/GViz API หาก GAS ไม่ส่งกลับหรือติด CORS
+    function fetchFromGoogleSheetGviz() {
+      return new Promise((resolve, reject) => {
+        const cbName = '__gvizCb_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+        const script = document.createElement('script');
+        const timeout = setTimeout(() => {
+          cleanup();
+          reject(new Error('หมดเวลาการเชื่อมต่อ Google Sheet'));
+        }, 9000);
+
+        function cleanup() {
+          clearTimeout(timeout);
+          delete window[cbName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+        }
+
+        window[cbName] = function(resp) {
+          cleanup();
+          try {
+            const cols = resp.table.cols.map(c => (c.label || '').trim());
+            const rows = resp.table.rows || [];
+            const mapped = rows.map(r => {
+              const cells = r.c || [];
+              const obj = {};
+              cols.forEach((col, idx) => {
+                const cell = cells[idx];
+                obj[col] = cell ? (cell.f ?? cell.v ?? '') : '';
+              });
+              return normalizeRecord(obj);
+            }).filter(item => item.id || item.fullName);
+
+            // เรียงลำดับจากรายการล่าสุดขึ้นก่อน
+            resolve(mapped.reverse());
+          } catch (err) {
+            reject(err);
+          }
+        };
+
+        script.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?gid=${SHEET_GID}&tqx=responseHandler:${cbName}`;
+        script.onerror = () => {
+          cleanup();
+          reject(new Error('ไม่สามารถอ่านข้อมูลจาก Google Sheet โดยตรงได้'));
+        };
+        document.body.appendChild(script);
+      });
+    }
+
     async function callGasApi(action, data = null) {
       if (action === 'getAll') {
-        const res = await fetch(`${GAS_API_URL}?action=getAll`);
-        const json = await res.json();
-        if (!json.success) throw new Error(json.error || 'เกิดข้อผิดพลาดในการดึงข้อมูล');
-        return json.data;
+        try {
+          const res = await fetch(`${GAS_API_URL}?action=getAll&_t=${Date.now()}`, { cache: 'no-store' });
+          const json = await res.json();
+          if (json && json.success && Array.isArray(json.data)) {
+            return json.data.map(normalizeRecord).filter(item => item.id || item.fullName);
+          }
+          throw new Error((json && json.error) || 'GAS getAll returned empty/error');
+        } catch (gasErr) {
+          console.warn('GAS getAll fallback to Sheet GViz:', gasErr.message);
+          return await fetchFromGoogleSheetGviz();
+        }
       } else {
         const res = await fetch(GAS_API_URL, {
           method: 'POST',
@@ -1490,23 +1563,26 @@
       }
     }
 
-    async function loadAllRecords() {
+    async function loadAllRecords(showOverlay = false) {
       const tbody = document.getElementById('registryTableBody');
       const homeTbody = document.getElementById('homeRecentTableBody');
       document.getElementById('syncStatusText').innerText = 'กำลังซิงค์ข้อมูลจาก Google Sheets...';
+      if (showOverlay) document.getElementById('loading').style.display = 'flex';
 
       try {
         const records = await callGasApi('getAll');
         allRecords = Array.isArray(records) ? records : [];
-        document.getElementById('syncStatusText').innerText = 'เชื่อมต่อฐานข้อมูล Google Sheets เรียบร้อย';
+        document.getElementById('syncStatusText').innerText = `เชื่อมต่อ Google Sheets เรียบร้อย (${allRecords.length} รายการ)`;
         renderTables();
         updateDashboard();
       } catch (err) {
         console.error(err);
-        document.getElementById('syncStatusText').innerText = 'ไม่สามารถเชื่อมต่อฐานข้อมูลได้';
-        const msg = `<tr><td colspan="6" class="text-center py-4 text-danger">${err.message}</td></tr>`;
+        document.getElementById('syncStatusText').innerText = 'ตรวจสอบสิทธิ์การเข้าถึง Google Sheets';
+        const msg = `<tr><td colspan="6" class="text-center py-4 text-danger">${err.message} — <a href="${SHEET_DIRECT_URL}" target="_blank">เปิดชีตตรวจสอบ</a></td></tr>`;
         if (tbody) tbody.innerHTML = msg;
-        if (homeTbody) homeTbody.innerHTML = msg;
+        if (homeTbody) homeTbody.innerHTML = `<tr><td colspan="5" class="text-center py-4 text-danger">${err.message}</td></tr>`;
+      } finally {
+        if (showOverlay) document.getElementById('loading').style.display = 'none';
       }
     }
 
@@ -1665,21 +1741,21 @@
 
           await Swal.fire({
             title: 'บันทึกสำเร็จ',
-            html: `เลขที่ Dead: <b style="color:#287B94; font-size:1.3rem;">${res.id}</b><br>ชื่อผู้ป่วย: ${res.name}`,
+            html: `เลขที่ Dead: <b style="color:#287B94; font-size:1.3rem;">${res.id || ''}</b><br>ชื่อผู้ป่วย: ${res.name || formObject.fullName || ''}`,
             icon: 'success',
             confirmButtonColor: '#182328',
             confirmButtonText: 'ไปยังทะเบียนและการจัดการ'
           });
 
-          await loadAllRecords();
+          await loadAllRecords(false);
           switchView('list');
 
         } else if (type === 'update') {
           const msg = await callGasApi('update', formObject);
           document.getElementById('loading').style.display = 'none';
           bootstrap.Modal.getInstance(document.getElementById('editModal')).hide();
-          Swal.fire({ title: 'เรียบร้อย', text: msg, icon: 'success', confirmButtonColor: '#182328' });
-          await loadAllRecords();
+          Swal.fire({ title: 'เรียบร้อย', text: typeof msg === 'string' ? msg : 'อัปเดตข้อมูลเรียบร้อย', icon: 'success', confirmButtonColor: '#182328' });
+          await loadAllRecords(false);
         }
       } catch (err) {
         document.getElementById('loading').style.display = 'none';
@@ -1711,7 +1787,7 @@
       if (r.date) {
         const parts = r.date.split('/');
         if (parts.length === 3) {
-          document.getElementById('edit_date').value = (parseInt(parts[2], 10) - 543) + '-' + parts[1] + '-' + parts[0];
+          document.getElementById('edit_date').value = (parseInt(parts[2], 10) - 543) + '-' + parts[1].padStart(2, '0') + '-' + parts[0].padStart(2, '0');
         }
       }
       setEditRadio('placeDeath', r.placeDeath);
@@ -1743,7 +1819,7 @@
             await callGasApi('delete', { id: id });
             document.getElementById('loading').style.display = 'none';
             Swal.fire({ title: 'ลบสำเร็จ', icon: 'success', confirmButtonColor: '#182328' });
-            await loadAllRecords();
+            await loadAllRecords(false);
           } catch (err) {
             document.getElementById('loading').style.display = 'none';
             Swal.fire({ title: 'เกิดข้อผิดพลาด', text: err.message, icon: 'error' });
@@ -1863,3 +1939,4 @@
   </script>
 </body>
 </html>
+กำลังวิเคราะห์
