@@ -7,6 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <!-- โหลดฟอนต์ FC Mittraphap (พร้อม fallback เป็นฟอนต์ทรงใกล้เคียงหากโฮสต์ไม่ได้เปิดไฟล์ฟอนต์ภายใน) -->
+  <link href="https://fonts.cdnfonts.com/css/fc-mittraphap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
@@ -15,6 +17,16 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23182328'/%3E%3Crect x='41' y='18' width='18' height='64' rx='4' fill='%23F4C4AE'/%3E%3Crect x='22' y='35' width='56' height='17' rx='4' fill='%23F4C4AE'/%3E%3C/svg%3E">
 
   <style>
+    @font-face {
+      font-family: 'FC Mittraphap';
+      src: local('FC Mittraphap'), local('FC Mittraphap Regular'), local('FC Mittraphap Bold'),
+           url('./fonts/FCMittraphap.woff2') format('woff2'),
+           url('./fonts/FCMittraphap.ttf') format('truetype');
+      font-weight: 400 800;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
       --bg-teal: #287B94;
       --bg-slate-blue: #6495A6;
@@ -47,6 +59,31 @@
 
     .font-mono { font-family: 'JetBrains Mono', 'Sarabun', monospace; }
 
+    /* Movement Keyframes */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(0.8deg); }
+    }
+
+    @keyframes pulseBlob {
+      0%, 100% { transform: scale(1) rotate(0deg); border-radius: 44% 56% 62% 38% / 46% 42% 58% 54%; }
+      50% { transform: scale(1.07) rotate(6deg); border-radius: 54% 46% 42% 58% / 55% 48% 52% 45%; }
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes statusBlink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+
+    .view-enter {
+      animation: fadeSlideUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
     .editorial-frame {
       max-width: 1320px;
       margin: 0 auto;
@@ -57,6 +94,7 @@
       box-shadow: 0 28px 65px rgba(24, 35, 40, 0.18);
       overflow: hidden;
       position: relative;
+      transition: border-radius 0.25s ease;
     }
 
     .editorial-navbar {
@@ -68,7 +106,7 @@
       flex-wrap: wrap;
     }
 
-    /* Logo App เฉพาะชื่อแอป (ไม่ใช้ฟอนต์ Sarabun เพื่อให้คงเอกลักษณ์โลโก้แอป) */
+    /* Logo App เฉพาะชื่อแอป */
     .app-logo-brand {
       display: inline-flex;
       align-items: center;
@@ -76,6 +114,11 @@
       text-decoration: none;
       color: #FFFFFF;
       cursor: pointer;
+      transition: transform 0.22s ease;
+    }
+
+    .app-logo-brand:hover {
+      transform: translateY(-1px);
     }
 
     .app-logo-badge {
@@ -89,6 +132,11 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .app-logo-brand:hover .app-logo-badge {
+      transform: rotate(-6deg) scale(1.05);
     }
 
     .app-logo-wordmark {
@@ -125,7 +173,7 @@
       padding: 8px 16px;
       border-radius: 999px;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.22s ease;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
@@ -135,11 +183,13 @@
     .nav-link-pill:hover {
       background: rgba(255, 255, 255, 0.14);
       color: #FFFFFF;
+      transform: translateY(-1px);
     }
 
     .nav-link-pill.active {
       background: rgba(255, 255, 255, 0.24);
       color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(24, 35, 40, 0.12);
     }
 
     .nav-actions-right {
@@ -159,7 +209,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: 0.2s;
+      transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
       text-decoration: none;
     }
 
@@ -167,6 +217,7 @@
       background: #FFFFFF;
       color: var(--ink-dark);
       border-color: #FFFFFF;
+      transform: translateY(-2px) scale(1.04);
     }
 
     .btn-pill-white {
@@ -180,16 +231,23 @@
       font-weight: 700;
       box-shadow: 0 6px 18px rgba(24, 35, 40, 0.12);
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.22s ease;
       display: inline-flex;
       align-items: center;
       gap: 8px;
     }
 
     .btn-pill-white:hover {
-      transform: translateY(-1px);
+      transform: translateY(-2px);
       box-shadow: 0 10px 24px rgba(24, 35, 40, 0.18);
       background: #FAF3EE;
+    }
+
+    .btn-pill-white:active,
+    .btn-peach-cta:active,
+    .btn-outline-light-pill:active,
+    .dept-chip:active {
+      transform: scale(0.97);
     }
 
     .hero-band {
@@ -214,14 +272,25 @@
       margin-bottom: 16px;
     }
 
-    /* หัวข้อหลักตัวใหญ่: คงรูปแบบและขนาดเดิม ไม่เปลี่ยน */
+    .status-dot-live {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      display: inline-block;
+      animation: statusBlink 2.2s ease-in-out infinite;
+    }
+
+    /* หัวข้อหลักตรงจุดที่วง: ใช้ฟอนต์ FC Mittraphap */
     .hero-title {
-      font-size: clamp(1.9rem, 3.2vw, 2.85rem);
+      font-family: 'FC Mittraphap', 'Sarabun', sans-serif;
+      font-size: clamp(2.35rem, 4vw, 3.45rem);
       font-weight: 700;
-      line-height: 1.22;
+      line-height: 1.12;
       color: #FFFFFF;
       margin: 0 0 14px 0;
-      letter-spacing: -0.015em;
+      letter-spacing: -0.01em;
+      text-shadow: 0 4px 18px rgba(24, 35, 40, 0.16);
     }
 
     .hero-subtitle {
@@ -250,7 +319,7 @@
       font-size: 0.94rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.22s ease;
+      transition: all 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
       box-shadow: 0 10px 24px rgba(24, 35, 40, 0.14);
       display: inline-flex;
       align-items: center;
@@ -263,6 +332,14 @@
       box-shadow: 0 14px 28px rgba(24, 35, 40, 0.2);
     }
 
+    .btn-peach-cta i {
+      transition: transform 0.22s ease;
+    }
+
+    .btn-peach-cta:hover i {
+      transform: translateX(3px);
+    }
+
     .btn-outline-light-pill {
       background: rgba(255, 255, 255, 0.12);
       color: #FFFFFF;
@@ -273,7 +350,7 @@
       font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
-      transition: 0.2s;
+      transition: all 0.2s ease;
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -282,6 +359,7 @@
     .btn-outline-light-pill:hover {
       background: rgba(255, 255, 255, 0.24);
       color: #FFFFFF;
+      transform: translateY(-1px);
     }
 
     .hero-illustration-wrap {
@@ -296,6 +374,7 @@
       max-width: 390px;
       height: auto;
       filter: drop-shadow(0 12px 24px rgba(24, 35, 40, 0.12));
+      animation: floatSlow 5.5s ease-in-out infinite;
     }
 
     .dept-strip {
@@ -331,7 +410,7 @@
       font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
-      transition: 0.2s;
+      transition: all 0.22s ease;
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -341,6 +420,7 @@
       background: #FFFFFF;
       color: var(--ink-dark);
       border-color: #FFFFFF;
+      transform: translateY(-2px);
     }
 
     .dept-chip span.cnt {
@@ -378,6 +458,11 @@
       text-align: center;
       padding: 12px 18px;
       position: relative;
+      transition: transform 0.25s ease;
+    }
+
+    .metric-item:hover {
+      transform: translateY(-3px);
     }
 
     .metric-item:not(:last-child) {
@@ -401,6 +486,7 @@
       border-radius: 44% 56% 62% 38% / 46% 42% 58% 54%;
       z-index: 0;
       opacity: 0.85;
+      animation: pulseBlob 6.5s ease-in-out infinite;
     }
 
     .metric-ring-dot {
@@ -455,6 +541,11 @@
       padding: 24px;
       box-shadow: 0 6px 22px rgba(24, 35, 40, 0.04);
       height: 100%;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .clean-panel:hover {
+      box-shadow: 0 12px 28px rgba(24, 35, 40, 0.07);
     }
 
     .panel-title {
@@ -482,6 +573,12 @@
       background: var(--bg-cream);
       border: 1px solid rgba(24, 35, 40, 0.07);
       margin-bottom: 10px;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .workflow-step:hover {
+      transform: translateX(4px);
+      background: #F6ECE4;
     }
 
     .workflow-num {
@@ -509,6 +606,11 @@
       background: var(--bg-cream);
       margin-bottom: 8px;
       font-size: 0.92rem;
+      transition: transform 0.2s ease;
+    }
+
+    .stat-line:hover {
+      transform: translateY(-2px);
     }
 
     .editorial-search {
@@ -554,8 +656,12 @@
       color: var(--ink-dark);
     }
 
+    .editorial-table tbody tr {
+      transition: background-color 0.18s ease;
+    }
+
     .editorial-table tbody tr:hover {
-      background: rgba(244, 196, 174, 0.16);
+      background: rgba(244, 196, 174, 0.18);
     }
 
     .form-grid-container {
@@ -627,7 +733,7 @@
       font-family: 'Sarabun', sans-serif;
       font-weight: 700;
       border-radius: 999px;
-      transition: all 0.2s;
+      transition: all 0.22s ease;
     }
     .btn-primary-theme:hover {
       background-color: var(--bg-teal);
@@ -635,45 +741,9 @@
       transform: translateY(-1px);
     }
 
+    /* Mobile Bottom Navigation Bar (แสดงเฉพาะบนมือถือ) */
     .mobile-bottom-nav {
       display: none;
-      position: fixed;
-      bottom: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 24px);
-      max-width: 480px;
-      background: var(--ink-dark);
-      border: 2px solid rgba(255, 255, 255, 0.16);
-      border-radius: 999px;
-      padding: 6px;
-      justify-content: space-around;
-      align-items: center;
-      box-shadow: 0 14px 34px rgba(24, 35, 40, 0.35);
-      z-index: 1030;
-    }
-
-    .m-nav-btn {
-      border: none;
-      background: transparent;
-      color: rgba(255, 255, 255, 0.72);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-family: 'Sarabun', sans-serif;
-      font-size: 0.8rem;
-      font-weight: 600;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .m-nav-btn i { font-size: 1.05rem; }
-    .m-nav-btn.active {
-      background: var(--accent-peach);
-      color: var(--ink-dark);
     }
 
     .pdpa-swal-popup {
@@ -715,11 +785,238 @@
       }
     }
 
+    /* โหมด Mobile App เฉพาะหน้าจอมือถือ (<= 768px) */
     @media (max-width: 768px) {
-      body { padding: 10px 8px 86px 8px; }
-      .editorial-frame { border-radius: 26px; border-width: 2.5px; }
-      .nav-links-center { display: none; }
-      .mobile-bottom-nav { display: flex; }
+      body {
+        padding: 0 0 92px 0;
+        background:
+          radial-gradient(circle at 15% 5%, rgba(40, 123, 148, 0.95) 0%, transparent 52%),
+          linear-gradient(160deg, #25758E 0%, #5B8E9F 45%, #FAF3EE 45.2%, #FAF3EE 100%);
+        background-attachment: fixed;
+      }
+
+      .editorial-frame {
+        border: none;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        overflow: visible;
+      }
+
+      .editorial-navbar {
+        padding: 14px 16px 10px 16px;
+        background: linear-gradient(145deg, rgba(24, 35, 40, 0.28) 0%, rgba(40, 123, 148, 0.35) 100%);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+        position: sticky;
+        top: 0;
+        z-index: 1020;
+      }
+
+      .app-logo-badge {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+      }
+
+      .app-logo-wordmark {
+        font-size: 1.06rem;
+      }
+
+      .app-logo-sub {
+        font-size: 0.72rem;
+      }
+
+      .nav-links-center {
+        display: none;
+      }
+
+      .nav-actions-right {
+        gap: 7px;
+      }
+
+      .btn-icon-ghost {
+        width: 34px;
+        height: 34px;
+        font-size: 0.88rem;
+      }
+
+      #headerNewRegBtn {
+        display: none;
+      }
+
+      .hero-band {
+        padding: 16px 16px 22px 16px;
+        gap: 14px;
+      }
+
+      .hero-eyebrow {
+        font-size: 0.76rem;
+        padding: 5px 12px;
+        margin-bottom: 10px;
+      }
+
+      .hero-title {
+        font-size: 2.25rem;
+        line-height: 1.08;
+        margin-bottom: 10px;
+      }
+
+      .hero-subtitle {
+        font-size: 0.92rem;
+        line-height: 1.5;
+        margin-bottom: 16px;
+      }
+
+      .hero-cta-row {
+        gap: 10px;
+      }
+
+      .btn-peach-cta {
+        padding: 11px 20px;
+        font-size: 0.9rem;
+        flex: 1 1 auto;
+        justify-content: center;
+      }
+
+      .btn-outline-light-pill {
+        padding: 11px 16px;
+        font-size: 0.86rem;
+      }
+
+      .dept-strip {
+        padding: 6px 16px 18px 16px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .dept-chips-group {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+      }
+
+      .dept-chips-group::-webkit-scrollbar {
+        display: none;
+      }
+
+      .dept-chip {
+        flex-shrink: 0;
+        padding: 6px 13px;
+        font-size: 0.84rem;
+        background: rgba(24, 35, 40, 0.24);
+        border-color: rgba(255, 255, 255, 0.34);
+      }
+
+      .cream-surface {
+        margin: 0;
+        padding: 20px 14px 28px 14px;
+        border-radius: 26px 26px 0 0;
+        box-shadow: 0 -8px 28px rgba(24, 35, 40, 0.12);
+      }
+
+      .metrics-trio {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        padding-bottom: 18px;
+        margin-bottom: 18px;
+      }
+
+      .metric-item {
+        padding: 8px 4px;
+        background: #FFFFFF;
+        border-radius: 16px;
+        border: 1px solid var(--border-soft) !important;
+        box-shadow: 0 4px 12px rgba(24, 35, 40, 0.04);
+      }
+
+      .metric-blob-wrap {
+        padding: 4px 10px;
+        margin-bottom: 4px;
+      }
+
+      .metric-blob {
+        width: 44px;
+        height: 36px;
+      }
+
+      .metric-value {
+        font-size: 1.38rem;
+      }
+
+      .metric-caption {
+        font-size: 0.78rem;
+        line-height: 1.25;
+      }
+
+      .metric-subcaption {
+        display: none;
+      }
+
+      .clean-panel {
+        border-radius: 18px;
+        padding: 16px;
+      }
+
+      /* Bottom Navigator สไตล์ Mobile App */
+      .mobile-bottom-nav {
+        display: flex;
+        position: fixed;
+        bottom: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: calc(100% - 20px);
+        max-width: 440px;
+        background: rgba(24, 35, 40, 0.94);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1.5px solid rgba(255, 255, 255, 0.18);
+        border-radius: 24px;
+        padding: 6px 8px;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 14px 34px rgba(24, 35, 40, 0.36);
+        z-index: 1030;
+      }
+
+      .m-nav-btn {
+        border: none;
+        background: transparent;
+        color: rgba(255, 255, 255, 0.72);
+        padding: 7px 12px;
+        border-radius: 18px;
+        font-family: 'Sarabun', sans-serif;
+        font-size: 0.78rem;
+        font-weight: 600;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        cursor: pointer;
+        transition: all 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+        flex: 1;
+      }
+
+      .m-nav-btn i {
+        font-size: 1.12rem;
+        transition: transform 0.22s ease;
+      }
+
+      .m-nav-btn.active {
+        background: var(--accent-peach);
+        color: var(--ink-dark);
+        font-weight: 700;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 14px rgba(244, 196, 174, 0.35);
+      }
+
+      .m-nav-btn.active i {
+        transform: scale(1.1);
+      }
     }
   </style>
 </head>
@@ -768,7 +1065,7 @@
     <section class="hero-band">
       <div>
         <div class="hero-eyebrow">
-          <span class="rounded-circle bg-white d-inline-block" style="width:7px;height:7px;"></span>
+          <span class="status-dot-live"></span>
           <span id="syncStatusText">กำลังเชื่อมต่อฐานข้อมูล Google Sheets...</span>
         </div>
         <h1 class="hero-title">ระบบทะเบียนผู้เสียชีวิต<br>โรงพยาบาลคอนสาร</h1>
@@ -839,7 +1136,7 @@
     <main class="cream-surface">
 
       <!-- VIEW 1: HOME & DASHBOARD -->
-      <section id="view-home">
+      <section id="view-home" class="view-enter">
         <div class="metrics-trio">
           <div class="metric-item">
             <div class="metric-blob-wrap">
@@ -1001,7 +1298,7 @@
       </section>
 
       <!-- VIEW 2: ฟอร์มลงทะเบียนผู้เสียชีวิต -->
-      <section id="view-add" style="display:none;">
+      <section id="view-add" class="view-enter" style="display:none;">
         <div class="clean-panel">
           <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pb-3 mb-4 border-bottom">
             <div>
@@ -1167,7 +1464,7 @@
       </section>
 
       <!-- VIEW 3: ทะเบียนและการจัดการ -->
-      <section id="view-list" style="display:none;">
+      <section id="view-list" class="view-enter" style="display:none;">
         <div class="clean-panel">
           <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pb-3 mb-3 border-bottom">
             <div>
@@ -1478,7 +1775,16 @@
       function switchView(viewName) {
         ['home', 'add', 'list'].forEach(v => {
           const sec = document.getElementById('view-' + v);
-          if (sec) sec.style.display = (v === viewName) ? 'block' : 'none';
+          if (sec) {
+            if (v === viewName) {
+              sec.style.display = 'block';
+              sec.classList.remove('view-enter');
+              void sec.offsetWidth;
+              sec.classList.add('view-enter');
+            } else {
+              sec.style.display = 'none';
+            }
+          }
           const tBtn = document.getElementById('top-' + v);
           const mBtn = document.getElementById('mob-' + v);
           if (tBtn) tBtn.classList.toggle('active', v === viewName);
@@ -1492,14 +1798,12 @@
         setTimeout(() => {
           const input = document.getElementById('searchInput');
           if (input) input.focus();
-        }, 150);
+        }, 180);
       }
 
-      // แปลงวันที่ให้เป็น DD/MM/YYYY (ปี พ.ศ.) โดยไม่บวก 543 ซ้ำ
       function formatThaiDateValue(val) {
         if (val === null || val === undefined || val === '') return '';
 
-        // กรณี GViz คืนค่าเป็น Date(year, month0, day)
         if (typeof val === 'string' && val.startsWith('Date(')) {
           const parts = val.replace('Date(', '').replace(')', '').split(',').map(Number);
           if (parts.length >= 3) {
@@ -1514,7 +1818,6 @@
         const str = String(val).trim();
         if (!str) return '';
 
-        // รูปแบบ dd/mm/yyyy หรือ d/m/yyyy
         const slashMatch = str.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
         if (slashMatch) {
           const d = slashMatch[1].padStart(2, '0');
@@ -1524,7 +1827,6 @@
           return `${d}/${m}/${y}`;
         }
 
-        // รูปแบบ yyyy-mm-dd หรือ ISO date
         const isoMatch = str.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
         if (isoMatch) {
           let y = parseInt(isoMatch[1], 10);
@@ -1562,7 +1864,6 @@
         return str;
       }
 
-      // แมปคอลัมน์ตรงตามหัวตารางจริงใน Google Sheet (image_425b25.png) และรองรับชื่อฟิลด์จาก GAS
       function normalizeRecord(raw) {
         if (!raw || typeof raw !== 'object') return null;
 
@@ -1612,7 +1913,6 @@
         };
       }
 
-      // เรียงลำดับจากเลขที่ Dead ล่าสุดขึ้นก่อน (เช่น 107-2569 -> 106-2569 -> ... -> 01-2569)
       function sortRecordsLatestFirst(list) {
         return [...list].sort((a, b) => {
           const parseSeq = (str) => {
@@ -1680,7 +1980,6 @@
 
       async function callGasApi(action, data = null) {
         if (action === 'getAll') {
-          // ใช้ Google Sheet GViz ก่อนเพราะอ่านคอลัมน์ตรงตามชีตครบทุกแถว และสำรองด้วย GAS
           try {
             const gvizRows = await fetchFromGoogleSheetGviz();
             if (Array.isArray(gvizRows) && gvizRows.length > 0) {
@@ -1784,7 +2083,6 @@
         const total = allRecords.length;
         const latestId = total > 0 ? allRecords[0].id : '-';
 
-        // ใช้เดือนและปีล่าสุดจากข้อมูลในระบบเป็นหลัก หากไม่มีให้ใช้เดือนปัจจุบัน
         let refMonth = new Date().getMonth() + 1;
         let refYear = new Date().getFullYear() + 543;
         if (total > 0 && allRecords[0].date && allRecords[0].date.includes('/')) {
